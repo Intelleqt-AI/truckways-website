@@ -73,7 +73,8 @@ function Text({ id, label, value, set, type = 'text', rows }: { id: string; labe
     <div className={`field${rows ? ' tool__wide' : ''}`}>
       <label htmlFor={id}>{label}</label>
       {rows ? (
-        <textarea id={id} className="input" rows={rows} value={value} onChange={(e) => set(e.target.value)} />
+        // Browsers bring only a textarea's first line into view, so bring the whole box clear of the bar.
+        <textarea id={id} className="input" rows={rows} value={value} onChange={(e) => set(e.target.value)} onFocus={(e) => e.currentTarget.scrollIntoView({ block: 'nearest' })} />
       ) : (
         <input id={id} className="input" type={type} autoComplete="off" value={value} onChange={(e) => set(e.target.value)} />
       )}
