@@ -50,5 +50,6 @@ export const DRIVER_RULES = {
 /** Amounts on the quote and invoice templates: any may be left empty. */
 export const PAPER_RULES = {
   money: { name: 'the amount', grouped: 'R', zero: true, optional: true },
-  qty: { name: 'the quantity', zero: true, optional: true },
+  qty: { name: 'the quantity', zero: true, max: 744, optional: true },
+  days: { name: 'the number of days', max: 365, optional: true },
 } satisfies Record<string, Rule>;

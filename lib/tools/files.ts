@@ -159,13 +159,25 @@ export function xlsx(rows: Cell[][], widths: number[], name = 'Sheet1'): Uint8Ar
 /* ---------------------------------------------------------------- PDF (A4, the built-in Helvetica) */
 // Helvetica advance widths for characters 32 to 126, in thousandths of the size.
 const W = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584];
-const ansi = (s: string) =>
-  s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014\u2212]/g, '-').replace(/\u00d7/g, 'x').replace(/[\u00a0\u202f]/g, ' ').replace(/[^\x20-\x7e\u00a1-\u00ff]/g, '?');
-const width = (s: string, size: number, bold: boolean) => ([...s].reduce((n, ch) => n + (W[ch.charCodeAt(0) - 32] ?? 556), 0) / 1000) * size * (bold ? 1.06 : 1);
+const tidy = (s: string) => s.normalize('NFC').replace(/[\u00a0\u202f]/g, ' ').replace(/\u2212/g, '-').replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ');
+// The characters WinAnsi keeps at 128 to 159, among them the š of Northern Sotho.
+const WIN: Record<string, number> = { '€': 128, '‚': 130, 'ƒ': 131, '„': 132, '…': 133, '†': 134, '‡': 135, 'ˆ': 136, '‰': 137, 'Š': 138, '‹': 139, 'Œ': 140, 'Ž': 142, '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151, '˜': 152, '™': 153, 'š': 154, '›': 155, 'œ': 156, 'ž': 158, 'Ÿ': 159 };
+const WIN_WIDTH: Record<string, number> = { 'Š': 667, 'š': 500, 'Ž': 611, 'ž': 500, 'Œ': 1000, 'œ': 944, '‘': 222, '’': 222, '“': 333, '”': 333, '–': 556, '—': 1000, '…': 1000, '•': 350 };
+const byte = (ch: string) => {
+  const c = ch.charCodeAt(0);
+  return (c >= 32 && c <= 126) || (c >= 160 && c <= 255) ? ch : WIN[ch] ? String.fromCharCode(WIN[ch]) : null;
+};
+const charWidth = (ch: string) => WIN_WIDTH[ch] ?? W[ch.normalize('NFD').charCodeAt(0) - 32] ?? 556;
+const width = (s: string, size: number, bold: boolean) => ([...s].reduce((n, ch) => n + charWidth(ch), 0) / 1000) * size * (bold ? 1.06 : 1);
+// Marks the built-in font has no letter for (Tshivenda ḓ ḽ ṋ ṱ ṅ): drawn under or over the plain letter.
+const MARKS: Record<string, { glyph: string; rise: number; tall: number }> = {
+  '\u032d': { glyph: String.fromCharCode(136), rise: -0.8, tall: -0.8 },
+  '\u0307': { glyph: '.', rise: 0.64, tall: 0.82 },
+};
 
 function wrap(text: string, max: number, size: number, bold = false) {
   const out: string[] = [];
-  for (const para of text.split('\n').map(ansi)) {
+  for (const para of text.split('\n').map(tidy)) {
     let line = '';
     for (let word of para.split(' ')) {
       while (width(word, size, bold) > max) {
@@ -194,9 +206,35 @@ export function pdf(doc: Doc): Uint8Array {
   let y = 790;
   const rgb = (hex: string) => [0, 2, 4].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(3)).join(' ');
   const draw = (cmd: string) => (pages[pages.length - 1] += `${cmd}\n`);
-  const text = (s: string, x: number, at: number, size: number, color = INK, bold = false) =>
-    draw(`BT /F${bold ? 2 : 1} ${size} Tf ${rgb(color)} rg ${x.toFixed(2)} ${at.toFixed(2)} Td (${ansi(s).replace(/[\\()]/g, '\\$&')}) Tj ET`);
-  const textRight = (s: string, x: number, at: number, size: number, color = INK, bold = false) => text(s, x - width(ansi(s), size, bold), at, size, color, bold);
+  const show = (bytes: string, x: number, at: number, size: number, color: string, bold: boolean) =>
+    `BT /F${bold ? 2 : 1} ${size} Tf ${rgb(color)} rg ${x.toFixed(2)} ${at.toFixed(2)} Td (${bytes.replace(/[\\()]/g, '\\$&')}) Tj ET`;
+  const text = (s: string, x: number, at: number, size: number, color = INK, bold = false) => {
+    const clean = tidy(s);
+    let line = '';
+    let before = '';
+    const marks: string[] = [];
+    for (const ch of clean) {
+      let out = byte(ch);
+      if (out === null) {
+        const [base, ...rest] = ch.normalize('NFD');
+        out = byte(base) ?? '?';
+        for (const m of rest) {
+          const mark = MARKS[m];
+          if (!mark) continue;
+          const glyph = mark.glyph === '.' ? '.' : 'ˆ';
+          const mx = x + width(before, size, bold) + (width(base, size, bold) - width(glyph, size, bold)) / 2;
+          marks.push(show(mark.glyph, mx, at + size * (base === base.toUpperCase() ? mark.tall : mark.rise), size, color, bold));
+        }
+      }
+      line += out;
+      before += ch;
+    }
+    const cmd = [show(line, x, at, size, color, bold), ...marks].join('\n');
+    // With drawn marks, say what the words are, so copying and searching still work.
+    const hex = [...`\ufeff${clean}`].map((c) => c.charCodeAt(0).toString(16).padStart(4, '0')).join('');
+    draw(marks.length ? `/Span << /ActualText <${hex}> >> BDC\n${cmd}\nEMC` : cmd);
+  };
+  const textRight = (s: string, x: number, at: number, size: number, color = INK, bold = false) => text(s, x - width(tidy(s), size, bold), at, size, color, bold);
   const room = (h: number) => {
     if (y - h < 45) {
       pages.push('');
@@ -208,8 +246,10 @@ export function pdf(doc: Doc): Uint8Array {
   y -= 28;
   for (const [k, v] of doc.meta) {
     text(`${k}:`, L, y, 9, MUTED);
-    text(v, L + 110, y, 10);
-    y -= 15;
+    for (const part of wrap(v, R - L - 110, 10)) {
+      text(part, L + 110, y, 10);
+      y -= 15;
+    }
   }
   y -= 14;
   const colW = (R - L) / Math.max(doc.parties.length, 1);
@@ -247,7 +287,7 @@ export function pdf(doc: Doc): Uint8Array {
   doc.totals.forEach(([k, v], i) => {
     const last = i === doc.totals.length - 1;
     room(22);
-    textRight(k, R - 120, y, last ? 12 : 10, last ? INK : MUTED, last);
+    textRight(k, Math.min(R - 120, R - 18 - width(v, last ? 14 : 10, last)), y, last ? 12 : 10, last ? INK : MUTED, last);
     textRight(v, R - 6, y, last ? 14 : 10, last ? BLUE : INK, last);
     y -= last ? 24 : 16;
   });

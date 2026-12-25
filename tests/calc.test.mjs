@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import { standingTime, driverCost, tripCost, costPerKm, surcharge, tollExclVat, nightsAway, burnLoaded, cents } from '../lib/tools/calc.ts';
 import { PLAZAS, CORRIDORS, routeDefaults } from '../lib/data/tolls.ts';
 import { parseNumber, formatGrouped, check, readForm } from '../lib/tools/input.ts';
-import { PROFIT_RULES, CPK_RULES, SURCHARGE_RULES } from '../lib/tools/forms.ts';
-import { chargePaper, podDoc, budgetSheet, totalsOf } from '../lib/tools/paper.ts';
+import { PROFIT_RULES, CPK_RULES, SURCHARGE_RULES, PAPER_RULES } from '../lib/tools/forms.ts';
+import { readCharges } from '../lib/tools/input.ts';
+import { chargePaper, podDoc, budgetSheet, totalsOf, QUOTE_TERMS } from '../lib/tools/paper.ts';
 import { pdf, docx, xlsx } from '../lib/tools/files.ts';
 import { DIESEL } from '../lib/data/diesel.ts';
 import { WAGES } from '../lib/data/wages.ts';
@@ -194,9 +195,40 @@ test('downloads are well formed and carry no author details', () => {
 test('budget sheet totals match the worked budget', () => {
   const s = budgetSheet({ finance: 38000, wage: 24000, insurance: 9500, admin: 8000, licences: 1500, tracking: 600, km: 12000, litres: 46, diesel: 30.66, tyres: 2.4, maintenance: 1.8 });
   const total = s.rows.find((r) => r[0]?.v === 'Total before tolls');
-  assert.equal(total[1].v, 301243.2);
+  assert.equal(total[1].v, 301243);
+  assert.equal(total[2].v, 3614916);
 });
 
 test('a line break in a note stays a line break in the PDF', () => {
   assert.doesNotMatch(text(pdf(sample('standard').doc)), /Bank\?Account/);
+});
+
+const charges = (o) => readCharges({ transport: '', fuel: '', otherName: '', other: '', ...o }, PAPER_RULES.money, PAPER_RULES.qty, PAPER_RULES.days);
+
+test('an amount that cannot be read, is negative or is half filled is named, never dropped', () => {
+  assert.deepEqual(charges({ transport: '12 a' }).fix, ['the transport charge']);
+  assert.deepEqual(charges({ transport: '-5', tolls: 'x' }).fix, ['the transport charge', 'the tolls']);
+  assert.deepEqual(charges({ rate: '412,12' }).fix, ['the waiting hours']);
+  assert.deepEqual(charges({ hours: '4' }).fix, ['the waiting rate']);
+  assert.deepEqual(charges({ hours: 'four', rate: '400' }).fix, ['the waiting hours']);
+  assert.deepEqual(charges({ otherName: 'Escort' }).fix, ['the amount for "Escort"']);
+  assert.deepEqual(charges({ days: 'abc' }).fix, ['the days the quote is valid']);
+  assert.deepEqual(charges({}).fix, []);
+  assert.equal(charges({ hours: '4,5', rate: '400' }).hours, 5);
+});
+
+test('one standing time rule: part hours round up, and the quote terms say the same', () => {
+  const r = standingTime({ fixedPerMonth: 81600, daysPerMonth: 22, hoursPerDay: 10, hoursWaited: 6.5, freeHours: 2, marginPct: 10 });
+  assert.equal(r.chargeable, 5);
+  assert.match(QUOTE_TERMS, /loading and offloading together.*part of an hour/);
+  assert.doesNotMatch(QUOTE_TERMS, /attorney|sample/i);
+});
+
+test('South African names print in the PDF', () => {
+  const p = sample('standard');
+  p.doc.parties[0].lines = ['Tšhwane Ntšhêba é ô ë Ž', 'Ḓivhuwo Muṅwe'];
+  const out = text(pdf(p.doc));
+  assert.ok(out.includes('T\x9ahwane Nt\x9ah\xeaba \xe9 \xf4 \xeb \x8e'));
+  assert.match(out, /ActualText <feff1e12/);
+  assert.doesNotMatch(out, /\(\?|\?hwane/);
 });

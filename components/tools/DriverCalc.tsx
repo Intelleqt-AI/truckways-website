@@ -16,13 +16,14 @@ export default function DriverCalc({ stale }: { stale: boolean }) {
   const [trips, setTrips] = useState('8');
   const old = useStale(WAGES.validUntil, stale);
   const grade = WAGES.weekly.find((w) => w.id === cls) ?? WAGES.weekly[2];
-  const { values: v, problem } = readForm({
+  const { values: v, problem: unread } = readForm({
     weekly: { raw: weekly, rule: R.weekly },
     nightsSa: { raw: nightsSa, rule: R.nightsSa },
     nightsOut: { raw: nightsOut, rule: R.nightsOut },
     other: { raw: other, rule: R.other },
     trips: { raw: trips, rule: R.trips },
   });
+  const problem = unread ?? (v.nightsSa! + v.nightsOut! > 31 ? 'Check the nights away: 31 a month is the most, inside and outside South Africa together' : null);
   const r = problem
     ? null
     : driverCost({ weekly: v.weekly ?? grade.rand, nightsSa: v.nightsSa!, nightsOutside: v.nightsOut!, allowanceSa: WAGES.nightAllowance.sa, allowanceOutside: WAGES.nightAllowance.crossBorder, otherPerMonth: v.other ?? 0, tripsPerMonth: v.trips ?? 0 });

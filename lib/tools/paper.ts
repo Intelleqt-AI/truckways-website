@@ -34,7 +34,21 @@ export type Charge = {
   vat: Vat;
   totalLabel: string;
   notes: { heading: string; text: string }[];
+  /** Something typed needs fixing: keep every line and show no total. */
+  hold?: boolean;
 };
+
+/** Filled into the terms box. The advice to have it checked stays on the page, not in the file. */
+export const QUOTE_TERMS = [
+  'Payment: within 30 days of invoice.',
+  'Waiting: 2 hours free for loading and offloading together, then charged for each hour or part of an hour.',
+  'Fuel: if the official diesel price moves more than 5% before the trip, the fuel part of this quote changes by the same amount.',
+  'Tolls, border and permit charges are at the rates in force on the trip date.',
+].join('\n');
+
+/** Splits text to fit a column: one row per piece, so nothing is hidden. */
+const chunk = (text: string, n: number) =>
+  text.split('\n').flatMap((line) => (line.match(new RegExp(`.{1,${n}}(\\s|$)|\\S{1,${n}}`, 'g')) ?? ['']).map((x) => x.trim()));
 
 const BLANK = '';
 /** A party block keeps its labelled blank lines when nothing has been typed. */
@@ -49,8 +63,8 @@ export const party = (heading: string, fields: [string, string][]) => {
 /** A quote or invoice. Empty lines stay on a blank template and drop off a filled one. */
 export function chargePaper(c: Charge): Paper {
   const filled = c.lines.filter((l) => l.price !== null);
-  const lines = filled.length ? filled : c.lines;
-  const t = totalsOf(lines, c.vat);
+  const lines = !c.hold && filled.length ? filled : c.lines;
+  const t = c.hold ? null : totalsOf(lines, c.vat);
   const money = (v: number | null | undefined) => (v === null || v === undefined ? BLANK : rands(v));
   const vatLabel = c.vat === 'zero' ? 'VAT at 0%' : 'VAT at 15%';
   const totals: [string, string][] = c.vat === 'none' ? [[c.totalLabel, money(t?.total)]] : [['Total excl. VAT', money(t?.sub)], [vatLabel, money(t?.tax)], [c.totalLabel, money(t?.total)]];
@@ -70,10 +84,11 @@ export function chargePaper(c: Charge): Paper {
   };
 
   const rows: Cell[][] = [[{ v: c.title, s: 'title' }], []];
-  for (const [k, v] of c.meta) rows.push([{ v: k, s: 'muted' }, null, { v: v }]);
+  for (const [k, v] of c.meta) chunk(v, 28).forEach((part, i) => rows.push([{ v: i ? '' : k, s: 'muted' }, null, { v: part }]));
   rows.push([]);
   rows.push([{ v: c.parties[0].heading, s: 'bold' }, null, { v: c.parties[1].heading, s: 'bold' }]);
-  for (let i = 0; i < Math.max(...c.parties.map((p) => p.lines.length)); i++) rows.push([{ v: c.parties[0].lines[i] ?? '' }, null, { v: c.parties[1].lines[i] ?? '' }]);
+  const [from, to] = [c.parties[0].lines.flatMap((l) => chunk(l, 46)), c.parties[1].lines.flatMap((l) => chunk(l, 28))];
+  for (let i = 0; i < Math.max(from.length, to.length); i++) rows.push([{ v: from[i] ?? '' }, null, { v: to[i] ?? '' }]);
   rows.push([]);
   rows.push(['Description', 'Qty', 'Unit price', 'Amount'].map((v) => ({ v, s: 'head' as const })));
   const first = rows.length + 1;
@@ -100,8 +115,7 @@ export function chargePaper(c: Charge): Paper {
   for (const n of doc.notes) {
     rows.push([], [{ v: n.heading, s: 'bold' }]);
     // One row per line, so nothing is hidden in a short cell.
-    for (const line of n.text.split('\n'))
-      for (const part of line.match(/.{1,95}(\s|$)|\S+?(\s|$)/g) ?? ['']) rows.push([{ v: part.trim(), s: 'muted' }]);
+    for (const part of chunk(n.text, 95)) rows.push([{ v: part, s: 'muted' }]);
   }
   return { doc, sheet: { rows, widths: [46, 7, 15, 17] } };
 }
@@ -163,11 +177,11 @@ export function budgetSheet(b: Budget): Sheet {
   line('Office and admin share', b.admin);
   line('Licences and permits', b.licences);
   line('Tracking', b.tracking);
-  line('Diesel', c2((b.km * b.litres * b.diesel) / 100), `ROUND(${km}*${litres}/100*${price},2)`);
-  line('Tyres', c2(b.km * b.tyres), `ROUND(${km}*${tyres},2)`);
-  line('Maintenance and repairs', c2(b.km * b.maintenance), `ROUND(${km}*${maint},2)`);
+  line('Diesel', Math.round((b.km * b.litres * b.diesel) / 100), `ROUND(${km}*${litres}/100*${price},0)`);
+  line('Tyres', Math.round(b.km * b.tyres), `ROUND(${km}*${tyres},0)`);
+  line('Maintenance and repairs', Math.round(b.km * b.maintenance), `ROUND(${km}*${maint},0)`);
   const last = at() - 1;
-  const total = c2(b.finance + b.wage + b.insurance + b.admin + b.licences + b.tracking + c2((b.km * b.litres * b.diesel) / 100) + c2(b.km * b.tyres) + c2(b.km * b.maintenance));
+  const total = c2(b.finance + b.wage + b.insurance + b.admin + b.licences + b.tracking + Math.round((b.km * b.litres * b.diesel) / 100) + Math.round(b.km * b.tyres) + Math.round(b.km * b.maintenance));
   const n = at();
   rows.push([{ v: 'Total before tolls', s: 'bold' }, { f: `SUM(B${first}:B${last})`, v: total, s: 'total' }, { f: `SUM(C${first}:C${last})`, v: c2(total * 12), s: 'total' }]);
   rows.push([{ v: 'Cost per km before tolls', s: 'bold' }, { f: `IF(${km}>0,B${n}/${km},0)`, v: b.km ? c2(total / b.km) : 0, s: 'total' }]);

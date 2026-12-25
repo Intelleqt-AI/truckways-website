@@ -1,11 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { docx, pdf, xlsx } from '../../lib/tools/files';
 import { PAPER_RULES } from '../../lib/tools/forms';
-import { check } from '../../lib/tools/input';
-import { chargePaper, longDate, party, podDoc, totalsOf, amount, rands, type Line, type Paper, type Vat } from '../../lib/tools/paper';
-import { NumberField, SelectField, ToolCard } from './shared';
+import { readCharges, type ChargeRaw } from '../../lib/tools/input';
+import { QUOTE_TERMS, chargePaper, longDate, party, podDoc, totalsOf, rands, type Line, type Paper, type Vat } from '../../lib/tools/paper';
+import { NumberField, SelectField } from './shared';
 
 const TYPES = {
   pdf: 'application/pdf',
@@ -25,14 +25,45 @@ export function save(data: Uint8Array, name: string, type: keyof typeof TYPES) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
-function Downloads({ name, make, excel = true }: { name: string; make: () => Paper; excel?: boolean }) {
+/** `held` stops the filled-in files while something typed needs fixing. */
+function Downloads({ name, make, excel = true, held = false, label = 'Download' }: { name: string; make: () => Paper; excel?: boolean; held?: boolean; label?: string }) {
   return (
-    <div className="tool__downloads">
-      <button type="button" className="tool__btn" onClick={() => save(pdf(make().doc), name, 'pdf')}>Download PDF</button>
-      <button type="button" className="tool__btn" onClick={() => save(docx(make().doc), name, 'docx')}>Download Word</button>
+    <div className="tool__downloads" role="group" aria-label={label}>
+      <span>{label}</span>
+      <button type="button" className="tool__btn" disabled={held} onClick={() => save(pdf(make().doc), name, 'pdf')}>PDF</button>
+      <button type="button" className="tool__btn" disabled={held} onClick={() => save(docx(make().doc), name, 'docx')}>Word</button>
       {excel ? (
-        <button type="button" className="tool__btn" onClick={() => save(xlsx(make().sheet.rows, make().sheet.widths), name, 'xlsx')}>Download Excel</button>
+        <button type="button" className="tool__btn" disabled={held} onClick={() => save(xlsx(make().sheet.rows, make().sheet.widths), name, 'xlsx')}>Excel</button>
       ) : null}
+    </div>
+  );
+}
+
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <fieldset className="fgroup">
+      <legend>{title}</legend>
+      <div className="calc__inputs">{children}</div>
+    </fieldset>
+  );
+}
+
+/** Fields, then the page as it will download, then a download bar that stays in reach. */
+function PaperForm({ fields, paper, blank, name, total, fix, missing }: { fields: ReactNode; paper: Paper; blank: () => Paper; name: string; total: string; fix: string[]; missing?: string }) {
+  return (
+    <div className="calc__box tool paperform">
+      <div className="paperform__fields">{fields}</div>
+      <div className="paperform__page">
+        {missing ? <p className="tool__hint">{missing}</p> : null}
+        <Preview paper={paper} />
+      </div>
+      <div className="paperform__bar">
+        <div className="paperform__status" aria-live="polite">
+          {fix.length ? <span className="field__err">Still to fix: {fix.join(', ')}.</span> : <span className="tool__label">{total}</span>}
+        </div>
+        <Downloads name={name} make={() => paper} held={fix.length > 0} />
+        {fix.length ? <Downloads name={`blank-${name}`} make={blank} label="Blank template" /> : null}
+      </div>
     </div>
   );
 }
@@ -117,127 +148,144 @@ function useFields<T extends Record<string, string>>(start: T) {
   return [v, set] as const;
 }
 
-const money = (raw: string) => check(raw, PAPER_RULES.money).value;
-const qtyOf = (raw: string) => (raw.trim() ? check(raw, PAPER_RULES.qty).value : 1);
-const line = (desc: string, price: string, qty = '1'): Line => ({ desc, price: money(price), qty: qtyOf(qty) });
+const reading = (v: ChargeRaw) => readCharges(v, PAPER_RULES.money, PAPER_RULES.qty, PAPER_RULES.days);
+const line = (desc: string, price: number | null, qty: number | null = 1): Line => ({ desc, price, qty });
+const VAT_OPTIONS = [['standard', 'Add 15% VAT'], ['zero', 'Cross-border, 0% VAT'], ['none', 'Not VAT registered']] as const;
 
-const QUOTE_TERMS = [
-  'Sample wording. Have an attorney check it before you use it.',
-  'Payment: within 30 days of invoice.',
-  'Waiting: 2 hours free at loading and 2 hours free at offloading, then charged by the hour.',
-  'Fuel: if the official diesel price moves more than 5% before the trip, the fuel part of this quote changes by the same amount.',
-  'Tolls, border and permit charges are at the rates in force on the trip date.',
-].join('\n');
+const QUOTE_START = {
+  name: '', address: '', vatNo: '', contact: '', cust: '', custAddress: '', number: '', date: '', valid: '7', load: '', from: '', to: '', truck: '',
+  transport: '', tolls: '', fuel: '', otherName: '', other: '', vat: 'standard', terms: QUOTE_TERMS,
+};
+
+function quote(v: typeof QUOTE_START) {
+  const vat = v.vat as Vat;
+  const c = reading({ ...v, days: v.valid });
+  const lines = [
+    line(`Transport${v.from || v.to ? `, ${v.from || '…'} to ${v.to || '…'}` : ''}`, c.transport),
+    line('Tolls', c.tolls),
+    line('Fuel surcharge', c.fuel),
+    ...(v.otherName || v.other ? [line(v.otherName || 'Other', c.other)] : []),
+  ];
+  const hold = c.fix.length > 0;
+  const paper = chargePaper({
+    title: 'Quotation',
+    meta: [
+      ['Quote number', v.number],
+      ['Date', longDate(v.date)],
+      ['Valid for', v.valid.trim() && !hold ? `${v.valid.trim()} days` : ''],
+      ['Load', v.load],
+      ['Truck', v.truck],
+    ],
+    parties: [
+      party('From', [['Business name', v.name], ['Address', v.address], ...(vat === 'none' ? [] : ([['VAT number', v.vatNo]] as [string, string][])), ['Phone or email', v.contact]]),
+      party('To', [['Customer', v.cust], ['Address', v.custAddress]]),
+    ],
+    lines,
+    vat,
+    hold,
+    totalLabel: vat === 'none' ? 'Total' : 'Total incl. VAT',
+    notes: [{ heading: 'Terms', text: v.terms }],
+  });
+  return { paper, fix: c.fix, total: hold ? null : totalsOf(lines, vat) };
+}
 
 export function QuoteTool() {
-  const [v, set] = useFields({
-    name: '', address: '', vatNo: '', contact: '', cust: '', custAddress: '', number: '', date: '', valid: '7', load: '', from: '', to: '', truck: '',
-    transport: '', tolls: '', fuel: '', otherName: '', other: '', vat: 'standard', terms: QUOTE_TERMS,
-  });
-  const vat = v.vat as Vat;
-  const lines = [
-    line(`Transport${v.from || v.to ? `, ${v.from || '…'} to ${v.to || '…'}` : ''}`, v.transport),
-    line('Tolls', v.tolls),
-    line('Fuel surcharge', v.fuel),
-    ...(v.otherName || v.other ? [line(v.otherName || 'Other', v.other)] : []),
-  ];
-  const make = () =>
-    chargePaper({
-      title: 'Quotation',
-      meta: [
-        ['Quote number', v.number],
-        ['Date', longDate(v.date)],
-        ['Valid for', v.valid ? `${v.valid} days` : ''],
-        ['Load', v.load],
-        ['Truck', v.truck],
-      ],
-      parties: [
-        party('From', [['Business name', v.name], ['Address', v.address], ...(vat === 'none' ? [] : ([['VAT number', v.vatNo]] as [string, string][])), ['Phone or email', v.contact]]),
-        party('To', [['Customer', v.cust], ['Address', v.custAddress]]),
-      ],
-      lines,
-      vat,
-      totalLabel: vat === 'none' ? 'Total' : 'Total incl. VAT',
-      notes: [{ heading: 'Terms', text: v.terms }],
-    });
-  const t = totalsOf(lines, vat);
+  const [v, set] = useFields(QUOTE_START);
+  const now = quote(v);
   const f = (k: keyof typeof v, label: string, type?: 'date', rows?: number) => <Text id={`q-${k}`} label={label} value={v[k]} set={set(k)} type={type} rows={rows} />;
   const n = (k: keyof typeof v, label: string) => <NumberField rule={PAPER_RULES.money} label={label} unit="R, excl. VAT" value={v[k]} onChange={set(k)} />;
   return (
-    <ToolCard
-      answer={
-        <div className="tool__answer">
-          <span className="tool__label" aria-live="polite">{t ? `Quote total: ${rands(t.total)}` : 'Fill it in, or download it blank'}</span>
-          <Downloads name="transport-quote" make={make} />
-        </div>
+    <PaperForm
+      name="transport-quote"
+      paper={now.paper}
+      blank={() => quote({ ...QUOTE_START, vat: v.vat }).paper}
+      fix={now.fix}
+      total={now.total ? `Quote total: ${rands(now.total.total)}` : 'Fill it in, or download it blank'}
+      fields={
+        <>
+          <Group title="Your business">
+            {f('name', 'Your business name')}
+            {f('contact', 'Your phone or email')}
+            {f('address', 'Your address')}
+            <SelectField label="VAT" value={v.vat} onChange={set('vat')} options={VAT_OPTIONS} />
+            {v.vat === 'none' ? null : f('vatNo', 'Your VAT number')}
+          </Group>
+          <Group title="Customer">
+            {f('cust', 'Customer')}
+            {f('custAddress', 'Customer address')}
+          </Group>
+          <Group title="Load">
+            {f('number', 'Quote number')}
+            {f('date', 'Date', 'date')}
+            <NumberField rule={PAPER_RULES.days} label="Valid for" unit="days" value={v.valid} onChange={set('valid')} />
+            {f('load', 'What you will carry')}
+            {f('from', 'From')}
+            {f('to', 'To')}
+            {f('truck', 'Truck')}
+          </Group>
+          <Group title="Charges">
+            {n('transport', 'Transport charge')}
+            {n('tolls', 'Tolls')}
+            {n('fuel', 'Fuel surcharge')}
+            {f('otherName', 'Another charge')}
+            {n('other', 'Its amount')}
+          </Group>
+          <Group title="Terms">
+            {f('terms', 'Terms', undefined, 7)}
+            <p className="tool__hint tool__wide">Sample wording. Have an attorney check it before you use it.</p>
+          </Group>
+        </>
       }
-      inputs={
-        <div className="calc__inputs">
-          {f('name', 'Your business name')}
-          {f('contact', 'Your phone or email')}
-          {f('address', 'Your address')}
-          <SelectField label="VAT" value={v.vat} onChange={set('vat')} options={[['standard', 'Add 15% VAT'], ['zero', 'Cross-border, 0% VAT'], ['none', 'Not VAT registered']]} />
-          {vat === 'none' ? null : f('vatNo', 'Your VAT number')}
-          {f('cust', 'Customer')}
-          {f('custAddress', 'Customer address')}
-          {f('number', 'Quote number')}
-          {f('date', 'Date', 'date')}
-          {f('valid', 'Valid for (days)')}
-          {f('load', 'What you will carry')}
-          {f('from', 'From')}
-          {f('to', 'To')}
-          {f('truck', 'Truck')}
-          {n('transport', 'Transport charge')}
-          {n('tolls', 'Tolls')}
-          {n('fuel', 'Fuel surcharge')}
-          {f('otherName', 'Another charge')}
-          {n('other', 'Its amount')}
-          {f('terms', 'Terms', undefined, 7)}
-        </div>
-      }
-      lines={<Preview paper={make()} />}
     />
   );
 }
 
-export function InvoiceTool() {
-  const [v, set] = useFields({
-    vat: 'standard', name: '', address: '', vatNo: '', cust: '', custAddress: '', custVat: '', number: '', date: '', due: '', order: '', pod: '', load: '',
-    transport: '', hours: '', rate: '', fuel: '', otherName: '', other: '', bank: '', note: '',
-  });
+const INVOICE_START = {
+  vat: 'standard', name: '', address: '', vatNo: '', cust: '', custAddress: '', custVat: '', number: '', date: '', due: '', order: '', pod: '', load: '',
+  transport: '', hours: '', rate: '', fuel: '', otherName: '', other: '', bank: '', note: '',
+};
+
+function invoice(v: typeof INVOICE_START) {
   const vat = v.vat as Vat;
+  const c = reading(v);
   const lines = [
-    line(v.load ? `Transport: ${v.load}` : 'Transport', v.transport),
-    line('Waiting time, per hour', v.rate, v.hours),
-    line('Fuel surcharge', v.fuel),
-    ...(v.otherName || v.other ? [line(v.otherName || 'Other', v.other)] : []),
+    line(v.load ? `Transport: ${v.load}` : 'Transport', c.transport),
+    line('Waiting time, per hour', c.rate, c.hours),
+    line('Fuel surcharge', c.fuel),
+    ...(v.otherName || v.other ? [line(v.otherName || 'Other', c.other)] : []),
   ];
-  const note =
-    vat === 'none' ? 'We are not registered for VAT, so no VAT is charged.' : vat === 'zero' ? 'International transport of goods: VAT charged at 0%.' : '';
-  const make = () =>
-    chargePaper({
-      title: vat === 'none' ? 'Invoice' : 'Tax invoice',
-      meta: [
-        ['Invoice number', v.number],
-        ['Date of issue', longDate(v.date)],
-        ['Payment due', longDate(v.due)],
-        ['Order or load', v.order],
-        ['POD number', v.pod],
-      ],
-      parties: [
-        party('From', [['Business name', v.name], ['Address', v.address], ...(vat === 'none' ? [] : ([['VAT number', v.vatNo]] as [string, string][]))]),
-        party('Bill to', [['Customer', v.cust], ['Address', v.custAddress], ...(vat === 'none' ? [] : ([['VAT number', v.custVat]] as [string, string][]))]),
-      ],
-      lines,
-      vat,
-      totalLabel: 'Amount due',
-      notes: [
-        { heading: 'Pay to', text: v.bank || 'Bank: ______________   Branch code: ______________\nAccount number: ______________' },
-        { heading: 'Payment reference', text: v.number || 'Use the invoice number' },
-        { heading: 'Note', text: [note, v.note].filter(Boolean).join('\n') },
-      ],
-    });
-  const t = totalsOf(lines, vat);
+  const hold = c.fix.length > 0;
+  const note = vat === 'none' ? 'We are not registered for VAT, so no VAT is charged.' : vat === 'zero' ? 'International transport of goods: VAT charged at 0%.' : '';
+  const paper = chargePaper({
+    title: vat === 'none' ? 'Invoice' : 'Tax invoice',
+    meta: [
+      ['Invoice number', v.number],
+      ['Date of issue', longDate(v.date)],
+      ['Payment due', longDate(v.due)],
+      ['Order or load', v.order],
+      ['POD number', v.pod],
+    ],
+    parties: [
+      party('From', [['Business name', v.name], ['Address', v.address], ...(vat === 'none' ? [] : ([['VAT number', v.vatNo]] as [string, string][]))]),
+      party('Bill to', [['Customer', v.cust], ['Address', v.custAddress], ...(vat === 'none' ? [] : ([['VAT number', v.custVat]] as [string, string][]))]),
+    ],
+    lines,
+    vat,
+    hold,
+    totalLabel: 'Amount due',
+    notes: [
+      { heading: 'Pay to', text: v.bank || 'Bank: ______________   Branch code: ______________\nAccount number: ______________' },
+      { heading: 'Payment reference', text: v.number || 'Use the invoice number' },
+      { heading: 'Note', text: [note, v.note].filter(Boolean).join('\n') },
+    ],
+  });
+  return { paper, fix: c.fix, total: hold ? null : totalsOf(lines, vat) };
+}
+
+export function InvoiceTool() {
+  const [v, set] = useFields(INVOICE_START);
+  const now = invoice(v);
+  const vat = v.vat as Vat;
   const missing = [
     !v.name && 'your business name',
     !v.address && 'your address',
@@ -246,45 +294,53 @@ export function InvoiceTool() {
     !v.custAddress && 'the customer’s address',
     !v.number && 'an invoice number',
     !v.date && 'the date',
-    !t && 'an amount',
+    !now.total && !now.fix.length && 'an amount',
   ].filter(Boolean);
   const f = (k: keyof typeof v, label: string, type?: 'date', rows?: number) => <Text id={`i-${k}`} label={label} value={v[k]} set={set(k)} type={type} rows={rows} />;
   const n = (k: keyof typeof v, label: string, unit = 'R, excl. VAT') => <NumberField rule={PAPER_RULES.money} label={label} unit={unit} value={v[k]} onChange={set(k)} />;
   return (
-    <ToolCard
-      answer={
-        <div className="tool__answer">
-          <span className="tool__label" aria-live="polite">{t ? `Amount due: ${rands(t.total)}` : 'Fill it in, or download it blank'}</span>
-          <Downloads name="transport-invoice" make={make} />
-          <span className="tool__note">{missing.length ? `Still to fill in: ${missing.join(', ')}.` : 'The main details are filled in. Check them before you send.'}</span>
-        </div>
+    <PaperForm
+      name="transport-invoice"
+      paper={now.paper}
+      blank={() => invoice({ ...INVOICE_START, vat: v.vat }).paper}
+      fix={now.fix}
+      total={now.total ? `Amount due: ${rands(now.total.total)}` : 'Fill it in, or download it blank'}
+      missing={missing.length ? `Still to fill in: ${missing.join(', ')}.` : 'The main details are filled in. Check them before you send.'}
+      fields={
+        <>
+          <Group title="Your business">
+            <SelectField label="VAT" value={v.vat} onChange={set('vat')} options={VAT_OPTIONS} />
+            {f('name', 'Your business name')}
+            {f('address', 'Your address')}
+            {vat === 'none' ? null : f('vatNo', 'Your VAT number')}
+          </Group>
+          <Group title="Customer">
+            {f('cust', 'Customer')}
+            {f('custAddress', 'Customer address')}
+            {vat === 'none' ? null : f('custVat', 'Customer VAT number, if any')}
+          </Group>
+          <Group title="Invoice">
+            {f('number', 'Invoice number')}
+            {f('date', 'Date of issue', 'date')}
+            {f('order', 'Customer order or load number')}
+            {f('pod', 'POD number')}
+            {f('load', 'Load and route')}
+          </Group>
+          <Group title="Charges">
+            {n('transport', 'Transport charge')}
+            <NumberField rule={PAPER_RULES.qty} label="Waiting hours charged" unit="hours" value={v.hours} onChange={set('hours')} hint="After free time. A part hour counts as a full one." />
+            {n('rate', 'Waiting rate', 'R an hour')}
+            {n('fuel', 'Fuel surcharge')}
+            {f('otherName', 'Another charge')}
+            {n('other', 'Its amount')}
+          </Group>
+          <Group title="Terms">
+            {f('due', 'Payment due', 'date')}
+            {f('bank', 'Bank details', undefined, 3)}
+            {f('note', 'Note', undefined, 2)}
+          </Group>
+        </>
       }
-      inputs={
-        <div className="calc__inputs">
-          <SelectField label="VAT" value={v.vat} onChange={set('vat')} options={[['standard', 'Add 15% VAT'], ['zero', 'Cross-border, 0% VAT'], ['none', 'Not VAT registered']]} />
-          {f('name', 'Your business name')}
-          {f('address', 'Your address')}
-          {vat === 'none' ? null : f('vatNo', 'Your VAT number')}
-          {f('cust', 'Customer')}
-          {f('custAddress', 'Customer address')}
-          {vat === 'none' ? null : f('custVat', 'Customer VAT number, if any')}
-          {f('number', 'Invoice number')}
-          {f('date', 'Date of issue', 'date')}
-          {f('due', 'Payment due', 'date')}
-          {f('order', 'Customer order or load number')}
-          {f('pod', 'POD number')}
-          {f('load', 'Load and route')}
-          {n('transport', 'Transport charge')}
-          <NumberField rule={PAPER_RULES.qty} label="Waiting hours charged" unit="hours" value={v.hours} onChange={set('hours')} />
-          {n('rate', 'Waiting rate', 'R an hour')}
-          {n('fuel', 'Fuel surcharge')}
-          {f('otherName', 'Another charge')}
-          {n('other', 'Its amount')}
-          {f('bank', 'Bank details', undefined, 3)}
-          {f('note', 'Note', undefined, 2)}
-        </div>
-      }
-      lines={<Preview paper={make()} />}
     />
   );
 }

@@ -107,7 +107,8 @@ export function standingTime(i: StandingInput) {
   const perDay = cents(i.fixedPerMonth / i.daysPerMonth);
   const perHour = cents(i.fixedPerMonth / i.daysPerMonth / i.hoursPerDay);
   const ratePerHour = cents(perHour / (1 - i.marginPct / 100));
-  const chargeable = Math.max(i.hoursWaited - i.freeHours, 0);
+  // Free hours cover loading and offloading together; a part hour after them counts as a full one.
+  const chargeable = Math.max(Math.ceil(i.hoursWaited - i.freeHours - 1e-9), 0);
   return { perDay, perHour, ratePerHour, chargeable, cost: cents(chargeable * perHour), charge: cents(chargeable * ratePerHour) };
 }
 

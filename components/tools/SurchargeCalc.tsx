@@ -76,8 +76,8 @@ export default function SurchargeCalc({ stale }: { stale: boolean }) {
         r && !old ? (
           <>
             <CopyBox
-              title="Sample fuel clause"
-              text={`Sample wording, to be checked by an attorney. The rate of ${money(v.rate!)} excluding VAT is based on the official ${where} 50 ppm diesel price of ${money(basePrice!)} a litre (${baseWhen}). If the official price in force on the trip date is different ${trigger}, the rate changes by the percentage change in the price multiplied by a fuel share of ${show(v.share!)}%, up or down.`}
+              title="Sample clause (have an attorney check it)"
+              text={`The rate of ${money(v.rate!)} excluding VAT is based on the official ${where} 50 ppm diesel price of ${money(basePrice!)} a litre (${baseWhen}). If the official price in force on the trip date is different ${trigger}, the rate changes by the percentage change in the price multiplied by a fuel share of ${show(v.share!)}%, up or down.`}
             />
             <CopyBox
               title="Message to your client"
