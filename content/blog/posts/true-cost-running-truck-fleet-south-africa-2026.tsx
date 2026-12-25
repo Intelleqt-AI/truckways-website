@@ -54,7 +54,7 @@ const post: Post = {
   sources: [
     SRC.dmprPrices,
     SRC.dmprSep,
-    SRC.citizenSep, SRC.fiasa,
+    SRC.fiasa,
     S.sarbSep,
     S.moneywebPrime,
     S.sarsIn47,
@@ -177,8 +177,8 @@ const post: Post = {
       <ul>
         <li>
           <strong>First Wednesday of every month:</strong> the regulated diesel price changes (<A s={SRC.dmprPrices}>DMPR</A>). On 2 September
-          2026, 50 ppm diesel rose by 314,90 cents a litre (<A s={SRC.dmprSep}>DMPR</A>), to R&nbsp;30,05 a litre inland (
-          <A s={SRC.citizenSep}>The Citizen</A>). From 2 December 2026 it is R&nbsp;30,66 (<A s={SRC.fiasa}>FIASA</A>). Check the new price each month before you quote.
+          2026, 50 ppm diesel rose by 314,90 cents a litre (<A s={SRC.dmprSep}>DMPR</A>), to R&nbsp;29,56 a litre inland (
+          <A s={SRC.fiasa}>FIASA</A>). From 2 December 2026 it is R&nbsp;30,66 (<A s={SRC.fiasa}>FIASA</A>). Check the new price each month before you quote.
         </li>
         <li>
           <strong>1 March:</strong> SANRAL&apos;s current toll tariffs took effect on 1 March 2026 (<A s={SRC.sanralPoster}>SANRAL</A>), and the

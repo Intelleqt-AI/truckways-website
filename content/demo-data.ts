@@ -5,7 +5,7 @@
  * demo" ("Karoo Line Logistics (Pty) Ltd", fictional, customers included) and
  * matches the real screenshots in public/product. Source: the final capture's
  * FIGURES.json (one database, one session, Wed 30 Sep 2026 15:00 SAST; diesel
- * R 30,05/L 50ppm inland, FIASA, effective 2 Sep). The S-number next to a
+ * R 29,56/L 50ppm inland, FIASA, effective 2 Sep). The S-number next to a
  * block is the screenshot it matches.
  *
  * Invoice numbers are the demo company's own (KL-INV-NNNNN, as the real

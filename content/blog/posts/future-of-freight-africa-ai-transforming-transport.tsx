@@ -42,7 +42,7 @@ const post: Post = {
   reviewed: '2026-12-25',
   readingMinutes: 5,
   related: { href: '/product', label: 'What TruckWys does, from quote to cash' },
-  sources: [S.sanewsToc, S.ov, S.ertAct, S.dticAfcfta, S.sanewsBma, S.chirundu, S.sarsVatMod, SRC.dmprSep, SRC.citizenSep, SRC.fiasa],
+  sources: [S.sanewsToc, S.ov, S.ertAct, S.dticAfcfta, S.sanewsBma, S.chirundu, S.sarsVatMod, SRC.dmprSep, SRC.fiasa,],
   faq: [
     {
       q: 'Will private freight trains take work away from road hauliers?',
@@ -163,7 +163,7 @@ const post: Post = {
       <h2>Diesel stays volatile</h2>
       <p>
         <strong>What is happening.</strong> On 2 September 2026, 50 ppm diesel rose by 314,90 cents a litre (<A s={SRC.dmprSep}>DMPR</A>),
-        taking the inland price to R&nbsp;30,05 (<A s={SRC.citizenSep}>The Citizen</A>). From 2 December 2026 it is R&nbsp;30,66 (<A s={SRC.fiasa}>FIASA</A>). The price is set again on the first Wednesday of every month, so a rate agreed today can be out of date within a month.
+        taking the inland price to R&nbsp;29,56 (<A s={SRC.fiasa}>FIASA</A>). From 2 December 2026 it is R&nbsp;30,66 (<A s={SRC.fiasa}>FIASA</A>). The price is set again on the first Wednesday of every month, so a rate agreed today can be out of date within a month.
       </p>
       <p>
         <strong>What to do now.</strong> Reprice with each month&apos;s diesel, and put a fuel clause in longer contracts. Our{' '}

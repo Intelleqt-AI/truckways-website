@@ -24,7 +24,7 @@ Everything else (the index page, the table of contents, JSON-LD, the sitemap, th
 
 ## House rules (the copy check enforces most of them)
 
-- South African formats: `R&nbsp;4&nbsp;499`, `R&nbsp;30,05`, `0,25%`. "R" never wraps away from its figure.
+- South African formats: `R&nbsp;4&nbsp;499`, `R&nbsp;29,56`, `0,25%`. "R" never wraps away from its figure.
 - No em dashes. No "AI" label; say "language model" or "statistical model". No hype words.
 - No invented statistics, customers or quotes. A number is either sourced and dated, or a worked
   example with its inputs stated as example inputs.

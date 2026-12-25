@@ -20,10 +20,6 @@ export const SRC = {
     url: 'https://www.dmpr.gov.za/Media-Centre/ArtMID/1168/ArticleID/1030/MEDIA-STATEMENT-FUEL-PRICE-ADJUSTMENTS-EFFECTIVE-FROM-THE-2ND-OF-SEPTEMBER-2026',
   },
   dmprPrices: { name: 'DMPR: fuel prices (monthly price documents)', url: 'https://www.dmpr.gov.za/Branches/Petroleum-Resources/Fuel-Prices' },
-  citizenSep: {
-    name: 'The Citizen, 31 Aug 2026: petrol and diesel prices for September',
-    url: 'https://www.citizen.co.za/motoring/petrol-and-diesel-september-heres-what-youll-pay/',
-  },
   sanralPoster: {
     name: 'SANRAL toll tariffs 2026 poster (Government Gazette 54087 and 54088)',
     url: 'https://www.nra.co.za/uploads/17/SANRAL%20Toll%20Tariff%202026%20A3%20Poster%20v2.pdf',

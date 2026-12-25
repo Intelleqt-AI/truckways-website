@@ -48,7 +48,7 @@ const post: Post = {
       <p>
         The official wholesale price changes on the first Wednesday of each month. On 2 September 2026 the Department of Mineral and
         Petroleum Resources raised 50 ppm diesel by 314,90 cents a litre (<A s={SRC.dmprSep}>DMPR</A>), which put inland 50 ppm diesel at
-        R&nbsp;30,05 a litre. From 2 December 2026, 50 ppm diesel is R&nbsp;30,66 a litre inland and R&nbsp;29,79 at the coast (<A s={SRC.fiasa}>FIASA</A>). Use the price for your own region, or
+        R&nbsp;29,56 a litre. From 2 December 2026, 50 ppm diesel is R&nbsp;30,66 a litre inland and R&nbsp;29,79 at the coast (<A s={SRC.fiasa}>FIASA</A>). Use the price for your own region, or
         what you actually pay at your depot.
       </p>
       <p>

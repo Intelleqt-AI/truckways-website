@@ -38,7 +38,7 @@ const post: Post = {
       a: "Agree a base diesel price and the fuel share of the rate. The surcharge is this month's price minus the base price, divided by the base price, times the fuel share. Put the formula in the contract.",
     },
   ],
-  sources: [SRC.dmprSep, SRC.dmprPrices, SRC.citizenSep, SRC.fiasa, SRC.sarsBudget, SRC.rafLevy, SRC.levyRelief, SRC.levyReliefDec, SRC.dieselRefund, S.structure, S.bfp],
+  sources: [SRC.dmprSep, SRC.dmprPrices, SRC.fiasa, SRC.sarsBudget, SRC.rafLevy, SRC.levyRelief, SRC.levyReliefDec, SRC.dieselRefund, S.structure, S.bfp],
   body: (
     <>
       <p>
@@ -53,7 +53,7 @@ const post: Post = {
       </p>
       <p>
         From 2 September 2026, 50 ppm diesel went up by 314,90 cents a litre and 500 ppm by 293,90 cents (<A s={SRC.dmprSep}>DMPR</A>).
-        That took 50 ppm diesel to R&nbsp;30,05 a litre inland, with the coastal price a little lower (<A s={SRC.citizenSep}>The Citizen</A>). From 2 December 2026,
+        That took 50 ppm diesel to R&nbsp;29,56 a litre inland, with R&nbsp;28,68 at the coast (<A s={SRC.fiasa}>FIASA</A>). From 2 December 2026,
         50 ppm diesel is R&nbsp;30,66 a litre inland (<A s={SRC.fiasa}>FIASA</A>).
       </p>
 
