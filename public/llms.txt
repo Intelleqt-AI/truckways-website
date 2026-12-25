@@ -66,3 +66,7 @@ Articles for South African transporters. Every figure is sourced and dated.
 - Fuel surcharge calculator: https://www.truckwys.com/tools/fuel-surcharge-calculator
 - Cost per km calculator: https://www.truckwys.com/blog/sa-fleet-operators-real-cost-per-kilometre
 - Diesel price: https://www.truckwys.com/tools/diesel-price
+- Standing time calculator: https://www.truckwys.com/tools/standing-time-calculator
+- Transport quote template: https://www.truckwys.com/tools/transport-quote-template
+- Transport invoice template: https://www.truckwys.com/tools/transport-invoice-template
+- Truck driver cost calculator: https://www.truckwys.com/tools/truck-driver-cost-calculator

@@ -219,6 +219,31 @@ const post: Post = {
         </li>
       </ul>
 
+      <h2>One load invoice, three ways</h2>
+      <p>
+        A transporter&apos;s invoice of R&nbsp;34&nbsp;500 on 60-day terms. All rates below are example inputs, not offers from anyone.
+      </p>
+      <table className="wide">
+        <caption>What getting paid sooner costs on one load (example inputs)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Way</th>
+            <th scope="col">Cash early</th>
+            <th scope="col">Cost</th>
+            <th scope="col">What to watch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Factoring: 80% advance, 1,5% per 30 days, 1% service fee</td><td>R&nbsp;27&nbsp;600</td><td>R&nbsp;1&nbsp;173</td><td>Recourse, customer notice</td></tr>
+          <tr><td>2% discount for payment in 10 days</td><td>R&nbsp;33&nbsp;810</td><td>R&nbsp;690</td><td>Customer must agree and pay on time</td></tr>
+          <tr><td>Overdraft at 14% a year on R&nbsp;27&nbsp;600 for 60 days</td><td>R&nbsp;27&nbsp;600</td><td>About R&nbsp;635</td><td>Needs a facility and security</td></tr>
+        </tbody>
+      </table>
+      <p>
+        For a haulier the paperwork decides how fast any of these moves: a signed <a href="/blog/proof-of-delivery-invoice-on-delivery">proof of delivery</a>{' '}
+        and a correct <a href="/tools/transport-invoice-template">invoice</a> with the customer&apos;s order number.
+      </p>
+
       <h2>What your customers will see</h2>
       <p>
         With disclosed factoring, your customers get a notice to pay the provider, and the provider&apos;s collections team may contact

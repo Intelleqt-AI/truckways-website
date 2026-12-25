@@ -1,4 +1,8 @@
 import { SRC } from '../sources';
+import BudgetDownload from '../../../components/tools/BudgetDownload';
+import '../../../components/tools/tools.css';
+import { WAGES } from '../../../lib/data/wages';
+import { rands } from '../../../lib/tools/paper';
 import { A, type Post, type Source } from '../types';
 
 /** Sources only this post cites. Checked 1 Oct 2026. */
@@ -146,6 +150,28 @@ const post: Post = {
         to you, not only the wage: allowances, overtime, and the employer contributions to the council&apos;s funds.
       </p>
 
+      <table>
+        <caption>Council minimum wages a week, general freight, 1 March 2026 to 28 February 2027</caption>
+        <thead>
+          <tr>
+            <th scope="col">Driver</th>
+            <th scope="col">A week, at least</th>
+          </tr>
+        </thead>
+        <tbody>
+          {WAGES.weekly.map((w) => (
+            <tr key={w.id}>
+              <td>{w.label}</td>
+              <td>{rands(w.rand)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        Source: <a href={WAGES.source.url}>the council&apos;s circular</a>. The <a href="/tools/truck-driver-cost-calculator">driver cost calculator</a>{' '}
+        adds the night allowances.
+      </p>
+
       <h2>Licences, operator card, COF and PrDP</h2>
       <p>The compliance costs are small next to diesel, but missing one can stop a truck.</p>
       <ul>
@@ -250,6 +276,7 @@ const post: Post = {
           <tr><th scope="row">Total before tolls</th><td><strong>R&nbsp;301&nbsp;243</strong></td><td><strong>R&nbsp;3&nbsp;614&nbsp;916</strong></td></tr>
         </tbody>
       </table>
+      <BudgetDownload />
       <p>
         Tolls are left out on purpose: they depend entirely on your lanes and vehicle class, so add them per route. Over 144&nbsp;000 km a
         year the total works out to R&nbsp;25,10 per km, the same figure as in the per-km guide.

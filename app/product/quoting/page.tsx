@@ -146,7 +146,8 @@ export default function QuotingPage() {
             <p style={{ marginTop: 20 }}>
               Try the sums free: <a className="ulink" href="/tools/load-profit-calculator">load profit</a>,{' '}
               <a className="ulink" href="/tools/truck-toll-calculator">tolls</a> and{' '}
-              <a className="ulink" href="/tools/fuel-surcharge-calculator">fuel surcharge</a>.
+              <a className="ulink" href="/tools/fuel-surcharge-calculator">fuel surcharge</a>, or fill in a{' '}
+              <a className="ulink" href="/tools/transport-quote-template">quote template</a>.
             </p>
           </Split>
         </div>

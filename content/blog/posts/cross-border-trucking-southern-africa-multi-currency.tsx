@@ -48,7 +48,7 @@ const post: Post = {
         official source for each.
       </p>
       <p>
-        Charges change. The figures below were checked on 1 October 2026; confirm them with the authority before you quote.
+        Charges change. The figures below were checked on 25 December 2026; confirm them with the authority before you quote.
       </p>
 
       <h2>Your South African permit</h2>
@@ -67,7 +67,7 @@ const post: Post = {
 
       <h2>Charges country by country</h2>
       <table className="wide">
-        <caption>Road charges for a heavy truck, as published (checked 30 Sep 2026)</caption>
+        <caption>Road charges for a heavy truck, as published (checked 25 Dec 2026)</caption>
         <thead>
           <tr>
             <th scope="col">Country</th>
@@ -125,6 +125,31 @@ const post: Post = {
           </tr>
         </tbody>
       </table>
+
+      <h2>Zimbabwe: transit fees by vehicle</h2>
+      <p>
+        ZINARA charges foreign vehicles over 2&nbsp;300 kg net mass per 100 km, or part of it, collected at the port of entry (
+        <A s={S.zinara}>ZINARA</A>). South African trucks fall under &quot;rest of region&quot;.
+      </p>
+      <table className="wide">
+        <caption>Zimbabwe transit fees per 100 km (read 25 Dec 2026)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Registered in</th>
+            <th scope="col">Multiple axle</th>
+            <th scope="col">Rigid</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Rest of the region, including South Africa</td><td>US$&nbsp;10</td><td>US$&nbsp;8</td></tr>
+          <tr><td>Malawi</td><td>US$&nbsp;18</td><td>US$&nbsp;14</td></tr>
+          <tr><td>Mozambique</td><td>US$&nbsp;25</td><td>US$&nbsp;25</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Example: a South African multiple-axle truck covering 650 km in Zimbabwe pays for 7 blocks of 100 km, so US$&nbsp;70 one way, plus
+        the road tolls. Use your own distance.
+      </p>
 
       <h2>Time is a cost too</h2>
       <p>
