@@ -7,12 +7,12 @@ const post: Post = {
   title: "How to work out your truck's real cost per kilometre",
   seoTitle: 'Truck cost per kilometre in South Africa (2026)',
   description:
-    'What each kilometre really costs your truck: diesel, tolls, tyres, maintenance and fixed costs, worked out at the September 2026 diesel price.',
+    'What each kilometre really costs your truck: diesel, tolls, tyres, maintenance and fixed costs, worked out at the December 2026 diesel price.',
   summary: 'Diesel, tolls, tyres and fixed costs, turned into one rand figure per kilometre, with a worked example.',
   category: 'Costs',
   keyword: 'truck cost per kilometre South Africa',
   published: '2026-02-13',
-  reviewed: '2026-10-01',
+  reviewed: '2026-12-25',
   readingMinutes: 7,
   related: { href: '/product/quoting', label: 'How TruckWys prices a load from these costs' },
   faq: [
@@ -29,7 +29,7 @@ const post: Post = {
       a: 'Update diesel every month, when the price changes on the first Wednesday, tolls every March when SANRAL tariffs change, and fixed costs whenever a finance deal, insurance premium or wage agreement changes.',
     },
   ],
-  sources: [SRC.dmprSep, SRC.citizenSep, SRC.sanralPoster, SRC.rfa, SRC.nbcrfli, SRC.dieselRefund],
+  sources: [SRC.dmprSep, SRC.fiasa, SRC.sanralPoster, SRC.rfa, SRC.nbcrfli, SRC.dieselRefund],
   body: (
     <>
       <p>
@@ -48,7 +48,7 @@ const post: Post = {
       <p>
         The official wholesale price changes on the first Wednesday of each month. On 2 September 2026 the Department of Mineral and
         Petroleum Resources raised 50 ppm diesel by 314,90 cents a litre (<A s={SRC.dmprSep}>DMPR</A>), which put inland 50 ppm diesel at
-        R&nbsp;30,05 a litre, with the coast a little lower (<A s={SRC.citizenSep}>The Citizen</A>). Use the price for your own region, or
+        R&nbsp;30,05 a litre. From 2 December 2026, 50 ppm diesel is R&nbsp;30,66 a litre inland and R&nbsp;29,79 at the coast (<A s={SRC.fiasa}>FIASA</A>). Use the price for your own region, or
         what you actually pay at your depot.
       </p>
       <p>
@@ -58,16 +58,16 @@ const post: Post = {
         Johannesburg to Durban lane, at 37,3 litres per 100 km.)
       </p>
       <div className="b-calc">
-        <p>0,46 L/km × R&nbsp;30,05/L = <strong>R&nbsp;13,82 per km</strong> for diesel</p>
+        <p>0,46 L/km × R&nbsp;30,66/L = <strong>R&nbsp;14,10 per km</strong> for diesel</p>
       </div>
       <p>
         Work this out per truck, not as a fleet average. Say three interlinks each run 12&nbsp;000 km a month at 44, 46 and 52 litres per
-        100 km (example inputs). The fleet average is 47,3 litres per 100 km, or R&nbsp;14,22 per km. But the thirsty truck really costs
-        R&nbsp;15,63 per km in diesel and the best one R&nbsp;13,22.
+        100 km (example inputs). The fleet average is 47,3 litres per 100 km, or R&nbsp;14,50 per km. But the thirsty truck really costs
+        R&nbsp;15,94 per km in diesel and the best one R&nbsp;13,49.
       </p>
       <div className="b-calc">
-        <p>0,52 L/km × R&nbsp;30,05 = R&nbsp;15,63 per km, against the fleet average of R&nbsp;14,22</p>
-        <p>R&nbsp;1,40 per km × 570 km = about <strong>R&nbsp;800 under-costed</strong> on one Johannesburg to Durban trip</p>
+        <p>0,52 L/km × R&nbsp;30,66 = R&nbsp;15,94 per km, against the fleet average of R&nbsp;14,50</p>
+        <p>R&nbsp;1,44 per km × 570 km = about <strong>R&nbsp;800 under-costed</strong> on one Johannesburg to Durban trip</p>
       </div>
       <p>
         Quote that truck on the average and you lose about R&nbsp;800 a trip before you start. Quote the efficient truck on the average and you
@@ -108,7 +108,7 @@ const post: Post = {
       <h3>Kilometres decide the fixed cost per km</h3>
       <p>
         The R&nbsp;81&nbsp;600 does not change when the truck runs less, so the cost per kilometre does. Here is the same truck at different
-        monthly distances, with the variable costs above (diesel R&nbsp;13,82, tyres R&nbsp;2,40, maintenance R&nbsp;1,80: R&nbsp;18,02 per km).
+        monthly distances, with the variable costs above (diesel R&nbsp;14,10, tyres R&nbsp;2,40, maintenance R&nbsp;1,80: R&nbsp;18,30 per km).
       </p>
       <table className="wide">
         <caption>Fixed cost per km at different monthly kilometres (example inputs)</caption>
@@ -120,10 +120,10 @@ const post: Post = {
           </tr>
         </thead>
         <tbody>
-          <tr><td>8&nbsp;000</td><td>R&nbsp;10,20</td><td>R&nbsp;28,22</td></tr>
-          <tr><td>10&nbsp;000</td><td>R&nbsp;8,16</td><td>R&nbsp;26,18</td></tr>
-          <tr><td>12&nbsp;000</td><td>R&nbsp;6,80</td><td>R&nbsp;24,82</td></tr>
-          <tr><td>14&nbsp;000</td><td>R&nbsp;5,83</td><td>R&nbsp;23,85</td></tr>
+          <tr><td>8&nbsp;000</td><td>R&nbsp;10,20</td><td>R&nbsp;28,50</td></tr>
+          <tr><td>10&nbsp;000</td><td>R&nbsp;8,16</td><td>R&nbsp;26,46</td></tr>
+          <tr><td>12&nbsp;000</td><td>R&nbsp;6,80</td><td>R&nbsp;25,10</td></tr>
+          <tr><td>14&nbsp;000</td><td>R&nbsp;5,83</td><td>R&nbsp;24,13</td></tr>
         </tbody>
       </table>
       <p>
@@ -141,27 +141,27 @@ const post: Post = {
           </tr>
         </thead>
         <tbody>
-          <tr><td>Diesel</td><td>R&nbsp;13,82</td></tr>
+          <tr><td>Diesel</td><td>R&nbsp;14,10</td></tr>
           <tr><td>Tyres</td><td>R&nbsp;2,40</td></tr>
           <tr><td>Maintenance</td><td>R&nbsp;1,80</td></tr>
           <tr><td>Fixed costs</td><td>R&nbsp;6,80</td></tr>
-          <tr><th scope="row">Cost per km, before tolls</th><td><strong>R&nbsp;24,82</strong></td></tr>
+          <tr><th scope="row">Cost per km, before tolls</th><td><strong>R&nbsp;25,10</strong></td></tr>
           <tr><td>N3 tolls, Johannesburg to Durban, excl. VAT</td><td>R&nbsp;1,94</td></tr>
-          <tr><th scope="row">Cost per km on that lane</th><td><strong>R&nbsp;26,76</strong></td></tr>
+          <tr><th scope="row">Cost per km on that lane</th><td><strong>R&nbsp;27,04</strong></td></tr>
         </tbody>
       </table>
 
       <h2>4. From cost per km to a minimum rate per loaded km</h2>
       <p>
         The figures above are per kilometre driven. Customers pay for loaded kilometres. If one kilometre in five is empty, your cost per
-        paid kilometre is R&nbsp;24,82 ÷ 0,8 = <strong>R&nbsp;31,03</strong> before tolls. This is the number that decides whether a lane
+        paid kilometre is R&nbsp;25,10 ÷ 0,8 = <strong>R&nbsp;31,38</strong> before tolls. This is the number that decides whether a lane
         works, and it is the one most often left out.
       </p>
       <p>On a tolled lane, add the tolls first, then spread the empty running over the loaded kilometres:</p>
       <div className="b-calc">
         <p>Cost per km on the lane ÷ share of kilometres loaded = minimum rate per loaded km</p>
-        <p>R&nbsp;26,76 ÷ 0,8 = <strong>R&nbsp;33,45 per loaded km</strong> on the N3 example</p>
-        <p>570 loaded km × R&nbsp;33,45 = <strong>R&nbsp;19&nbsp;066,50</strong>, excl. VAT, before any margin</p>
+        <p>R&nbsp;27,04 ÷ 0,8 = <strong>R&nbsp;33,80 per loaded km</strong> on the N3 example</p>
+        <p>570 loaded km × R&nbsp;33,80 = <strong>R&nbsp;19&nbsp;266,00</strong>, excl. VAT, before any margin</p>
       </div>
       <p>
         This assumes the empty kilometres run on the same tolled road. If the truck comes back on a different route, work out that

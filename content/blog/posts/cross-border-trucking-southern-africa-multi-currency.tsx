@@ -22,7 +22,7 @@ const post: Post = {
   category: 'Costs',
   keyword: 'cross-border trucking costs South Africa',
   published: '2026-02-10',
-  reviewed: '2026-10-01',
+  reviewed: '2026-12-25',
   readingMinutes: 6,
   related: { href: '/product/quoting', label: 'How TruckWys adds cross-border fees to a quote' },
   faq: [
@@ -39,7 +39,7 @@ const post: Post = {
       a: 'Quote in the currency your contract uses. Record foreign charges in the currency you paid them in, convert at the rate on the day, and agree up front who carries the exchange risk.',
     },
   ],
-  sources: [SRC.cbrta, S.cbrtaFees, SRC.botswana, SRC.namibia, SRC.trac, SRC.eswatini, SRC.lesotho, S.zinara, S.nrfa, SRC.citizenSep, SRC.sanralPoster, SRC.vat404, SRC.sarsVat],
+  sources: [SRC.cbrta, S.cbrtaFees, SRC.botswana, SRC.namibia, SRC.trac, SRC.eswatini, SRC.lesotho, S.zinara, S.nrfa, SRC.fiasa, SRC.sanralPoster, SRC.vat404, SRC.sarsVat],
   body: (
     <>
       <p>
@@ -147,8 +147,8 @@ const post: Post = {
       <ul>
         <li>Distance: 580 km each way, via the N12 to eMalahleni and then the N4 through Lebombo and Ressano Garcia (example; check the plazas on your own route)</li>
         <li>
-          Diesel: 46 L per 100 km loaded, 38 L empty, all bought in South Africa at the September 2026 inland price of R&nbsp;30,05 for 50 ppm (
-          <A s={SRC.citizenSep}>The Citizen</A>)
+          Diesel: 46 L per 100 km loaded, 38 L empty, all bought in South Africa at the December 2026 inland price of R&nbsp;30,66 for 50 ppm (
+          <A s={SRC.fiasa}>FIASA</A>)
         </li>
         <li>Tyres and maintenance R&nbsp;4,20 per km; fixed costs R&nbsp;6,80 per km</li>
         <li>
@@ -173,18 +173,18 @@ const post: Post = {
           </tr>
         </thead>
         <tbody>
-          <tr><td>Diesel</td><td>R&nbsp;8&nbsp;017,34</td><td>R&nbsp;6&nbsp;623,02</td></tr>
+          <tr><td>Diesel</td><td>R&nbsp;8&nbsp;180,09</td><td>R&nbsp;6&nbsp;757,46</td></tr>
           <tr><td>South African tolls, excl. VAT</td><td>R&nbsp;1&nbsp;303,48</td><td>R&nbsp;1&nbsp;303,48</td></tr>
           <tr><td>Mozambican tolls</td><td>R&nbsp;671,43</td><td>R&nbsp;671,43</td></tr>
           <tr><td>Tyres and maintenance</td><td>R&nbsp;2&nbsp;436,00</td><td>R&nbsp;2&nbsp;436,00</td></tr>
           <tr><td>Fixed costs</td><td>R&nbsp;3&nbsp;944,00</td><td>R&nbsp;3&nbsp;944,00</td></tr>
-          <tr><th scope="row">Subtotal</th><td>R&nbsp;16&nbsp;372,25</td><td>R&nbsp;14&nbsp;977,93</td></tr>
+          <tr><th scope="row">Subtotal</th><td>R&nbsp;16&nbsp;535,00</td><td>R&nbsp;15&nbsp;112,37</td></tr>
           <tr><td>Permit share, allowance and border time</td><td colSpan={2}>R&nbsp;5&nbsp;585,80</td></tr>
-          <tr><th scope="row">Round trip cost</th><td colSpan={2}><strong>R&nbsp;36&nbsp;935,98</strong></td></tr>
+          <tr><th scope="row">Round trip cost</th><td colSpan={2}><strong>R&nbsp;37&nbsp;233,17</strong></td></tr>
         </tbody>
       </table>
       <p>
-        A price of <strong>R&nbsp;42&nbsp;000</strong> leaves R&nbsp;5&nbsp;064,02 over the round trip cost, a margin of 12,1%. If you are
+        A price of <strong>R&nbsp;42&nbsp;360</strong> leaves R&nbsp;5&nbsp;126,83 over the round trip cost, a margin of 12,1%. If you are
         contracted for the whole journey, the load is zero-rated, so the invoice carries VAT at 0% (see below). Notice how much of the cost
         is the empty return and the border day: a backload from Maputo, or a faster crossing, changes the picture more than any toll.
       </p>

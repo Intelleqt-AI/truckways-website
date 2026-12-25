@@ -22,7 +22,7 @@ const post: Post = {
   category: 'Running the business',
   keyword: 'fleet management software South Africa',
   published: '2026-02-05',
-  reviewed: '2026-10-01',
+  reviewed: '2026-12-25',
   readingMinutes: 5,
   related: { href: '/integrations', label: 'What TruckWys connects to' },
   sources: [S.popia, S.awsRegions, SRC.sanralPoster, SRC.sarsVat, SRC.nbcrfli],
@@ -164,7 +164,7 @@ const post: Post = {
       <h3>How long is the contract?</h3>
       <p>
         Tracking contracts in particular can run for years, sometimes tied to the hardware. Read the term, the notice period and what
-        happens to the units when you leave. TruckWys is month to month, with 30 days&apos; written notice.
+        happens to the units when you leave. TruckWys is month to month, and you cancel online in Settings.
       </p>
 
       <h3>Does it understand South Africa?</h3>

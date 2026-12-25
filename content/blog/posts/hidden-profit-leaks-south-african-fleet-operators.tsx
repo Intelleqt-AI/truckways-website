@@ -12,7 +12,7 @@ const post: Post = {
   category: 'Getting paid',
   keyword: 'transport business losing money',
   published: '2026-01-27',
-  reviewed: '2026-10-01',
+  reviewed: '2026-12-25',
   readingMinutes: 6,
   related: { href: '/product/debtors', label: 'How TruckWys shows who owes you' },
   faq: [
@@ -29,7 +29,7 @@ const post: Post = {
       a: 'If your contract allows it, yes, at the agreed rate. Where no rate is agreed, the prescribed rate of interest applies. It is the repo rate plus 3,5% a year, so it changes when the repo rate does.',
     },
   ],
-  sources: [SRC.sanralPoster, SRC.dmprSep, SRC.prescribedAct, SRC.repoSep, SRC.vat404],
+  sources: [SRC.sanralPoster, SRC.dmprSep, SRC.prescribedAct, SRC.repoSep, SRC.vat404, SRC.fiasa],
   body: (
     <>
       <p>
@@ -49,16 +49,17 @@ const post: Post = {
       </p>
       <p>
         <strong>Worked check:</strong> the most expensive miss is usually the way home. In the quoting guide&apos;s example, an interlink
-        from Johannesburg to Pietermaritzburg costs R&nbsp;14&nbsp;071,53 for the loaded leg and R&nbsp;26&nbsp;115,10 for the round
-        trip. Quote R&nbsp;16&nbsp;000 as if there were a backload when there is none, and the load loses R&nbsp;10&nbsp;115,10 instead of
-        making R&nbsp;1&nbsp;928,47. Those are example inputs, not benchmarks, but the shape holds for any lane.
+        from Johannesburg to Pietermaritzburg costs R&nbsp;14&nbsp;209,02 for the loaded leg and R&nbsp;26&nbsp;366,17 for the round
+        trip. Quote R&nbsp;16&nbsp;160 as if there were a backload when there is none, and the load loses R&nbsp;10&nbsp;206,17 instead of
+        making R&nbsp;1&nbsp;950,98. Those are example inputs, not benchmarks, but the shape holds for any lane.
       </p>
 
       <h2>2. Diesel went up, the rate did not</h2>
       <p>
         On 2 September 2026, 50 ppm diesel went up by 314,90 cents a litre (<A s={SRC.dmprSep}>DMPR</A>). For a truck using 46 litres per
         100 km, that is about R&nbsp;1,45 more on every kilometre, from one Wednesday to the next. A rate agreed in August no longer covers
-        the same costs.
+        the same costs: from 2 December 2026 the inland price is R&nbsp;30,66, still R&nbsp;4,25 a litre more than in August (
+        <A s={SRC.fiasa}>FIASA</A>).
       </p>
       <p>
         <strong>Check:</strong> for each regular customer, when was the rate last changed, and what was diesel then?

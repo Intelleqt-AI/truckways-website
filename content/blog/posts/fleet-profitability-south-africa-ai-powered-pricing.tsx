@@ -13,10 +13,10 @@ const post: Post = {
   category: 'Pricing',
   keyword: 'freight pricing strategy',
   published: '2026-01-06',
-  reviewed: '2026-10-01',
+  reviewed: '2026-12-25',
   readingMinutes: 6,
   related: { href: '/product/quoting', label: 'How TruckWys prices each quote from your costs' },
-  sources: [SRC.citizenSep, SRC.dmprSep, SRC.sanralBooklet],
+  sources: [SRC.fiasa, SRC.dmprSep, SRC.sanralBooklet],
   faq: [
     {
       q: 'What is the minimum rate I should charge for a load?',
@@ -55,21 +55,21 @@ const post: Post = {
         distance and the chance of a backload differ.
       </p>
       <p>
-        Start from your cost per kilometre driven. Our cost guide works out <strong>R&nbsp;24,82 per km</strong> before tolls for an example
-        interlink, with diesel at the September 2026 inland price of R&nbsp;30,05 a litre for 50 ppm (<A s={SRC.citizenSep}>The Citizen</A>).
+        Start from your cost per kilometre driven. Our cost guide works out <strong>R&nbsp;25,10 per km</strong> before tolls for an example
+        interlink, with diesel at the December 2026 inland price of R&nbsp;30,66 a litre for 50 ppm (<A s={SRC.fiasa}>FIASA</A>).
         Then count the kilometres the job really makes you drive, not the kilometres on the delivery note.
       </p>
       <div className="b-calc">
         <p>Example lane: 400 km each way, no backload, so 800 km driven</p>
-        <p>800 km × R&nbsp;24,82 = R&nbsp;19&nbsp;856,00</p>
+        <p>800 km × R&nbsp;25,10 = R&nbsp;20&nbsp;080,00</p>
         <p>+ tolls both ways, excl. VAT (example) R&nbsp;1&nbsp;600,00 + driver allowance (example) R&nbsp;700,00</p>
         <p>
-          Floor = <strong>R&nbsp;22&nbsp;156,00</strong>, or R&nbsp;55,39 per loaded km
+          Floor = <strong>R&nbsp;22&nbsp;380,00</strong>, or R&nbsp;55,95 per loaded km
         </p>
       </div>
       <p>
         This is a full-cost floor: it includes the finance, insurance and wages the truck carries whether it moves or not. Add your margin on
-        top. For a 12% margin on the price, divide by 0,88: R&nbsp;22&nbsp;156 ÷ 0,88 = R&nbsp;25&nbsp;177,27 excl. VAT. Use your own
+        top. For a 12% margin on the price, divide by 0,88: R&nbsp;22&nbsp;380 ÷ 0,88 = R&nbsp;25&nbsp;431,82 excl. VAT. Use your own
         figures; the empty-return diesel is a little lower than this simple version assumes, which the quoting guide shows.
       </p>
 
@@ -90,10 +90,10 @@ const post: Post = {
           </tr>
         </thead>
         <tbody>
-          <tr><td>Lane 1</td><td>R&nbsp;33,50</td><td>R&nbsp;26,82</td><td>R&nbsp;6,68</td><td>19,9%</td></tr>
-          <tr><td>Lane 2</td><td>R&nbsp;29,00</td><td>R&nbsp;26,02</td><td>R&nbsp;2,98</td><td>10,3%</td></tr>
-          <tr><td>Lane 3</td><td>R&nbsp;26,40</td><td>R&nbsp;25,72</td><td>R&nbsp;0,68</td><td>2,6%</td></tr>
-          <tr><td>Lane 4</td><td>R&nbsp;24,10</td><td>R&nbsp;26,42</td><td>−R&nbsp;2,32</td><td>−9,6%</td></tr>
+          <tr><td>Lane 1</td><td>R&nbsp;33,50</td><td>R&nbsp;27,10</td><td>R&nbsp;6,40</td><td>19,1%</td></tr>
+          <tr><td>Lane 2</td><td>R&nbsp;29,00</td><td>R&nbsp;26,30</td><td>R&nbsp;2,70</td><td>9,3%</td></tr>
+          <tr><td>Lane 3</td><td>R&nbsp;26,40</td><td>R&nbsp;26,00</td><td>R&nbsp;0,40</td><td>1,5%</td></tr>
+          <tr><td>Lane 4</td><td>R&nbsp;24,10</td><td>R&nbsp;26,70</td><td>−R&nbsp;2,60</td><td>−10,8%</td></tr>
         </tbody>
       </table>
       <p>
@@ -117,14 +117,14 @@ const post: Post = {
       </p>
       <div className="b-calc">
         <p>Example: 400 km home. Loaded 46 L per 100 km, empty 38 L per 100 km (example inputs)</p>
-        <p>Extra diesel: 400 km × 0,08 L/km = 32 L × R&nbsp;30,05 = R&nbsp;961,60</p>
+        <p>Extra diesel: 400 km × 0,08 L/km = 32 L × R&nbsp;30,66 = R&nbsp;981,12</p>
         <p>+ extra allowance for loading time (example) R&nbsp;350,00</p>
         <p>
-          Extra cost of the backload = <strong>R&nbsp;1&nbsp;311,60</strong>
+          Extra cost of the backload = <strong>R&nbsp;1&nbsp;331,12</strong>
         </p>
       </div>
       <p>
-        Anything above about R&nbsp;1&nbsp;312 adds to the profit on that round trip. That is your walk-away point, not your asking price:
+        Anything above about R&nbsp;1&nbsp;332 adds to the profit on that round trip. That is your walk-away point, not your asking price:
         quote a normal rate for the lane and negotiate down only if you must. Two traps:
       </p>
       <ul>
@@ -198,7 +198,7 @@ const post: Post = {
         </li>
         <li>
           <strong>Win chance.</strong> A statistical model can estimate the chance of winning at a given price from your own history. With
-          little data it is noisy, so TruckWys only shows it once there are about 40 won and lost outcomes.
+          little data it is noisy, so TruckWys only shows it once there are 200 won and 200 lost quotes to learn from.
         </li>
         <li>
           <strong>Drafting and questions.</strong> A language model can draft a quote from a plain sentence or answer questions about your own

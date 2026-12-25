@@ -12,7 +12,7 @@ const post: Post = {
   category: 'Pricing',
   keyword: 'how to quote a transport load South Africa',
   published: '2026-02-03',
-  reviewed: '2026-10-01',
+  reviewed: '2026-12-25',
   readingMinutes: 7,
   related: { href: '/product/quoting', label: 'See how TruckWys builds the same quote' },
   faq: [
@@ -33,7 +33,7 @@ const post: Post = {
       a: 'Diesel changes on the first Wednesday of every month, so give every quote a validity date, usually before the next adjustment, or include a fuel clause for longer contracts.',
     },
   ],
-  sources: [SRC.citizenSep, SRC.vat404, SRC.sanralPoster, SRC.sanralBooklet, SRC.etolls, SRC.sarsVat, SRC.nbcrfli, SRC.sarsThreshold],
+  sources: [SRC.fiasa, SRC.vat404, SRC.sanralPoster, SRC.sanralBooklet, SRC.etolls, SRC.sarsVat, SRC.nbcrfli, SRC.sarsThreshold],
   body: (
     <>
       <p>
@@ -49,8 +49,8 @@ const post: Post = {
 
       <h2>Step 1: diesel for the loaded leg</h2>
       <p>
-        Distance times consumption gives litres: 490 km × 46 L per 100 km = 225,40 L. At the September 2026 inland price of R&nbsp;30,05 a
-        litre for 50 ppm diesel (<A s={SRC.citizenSep}>The Citizen</A>), that is <strong>R&nbsp;6&nbsp;773,27</strong>.
+        Distance times consumption gives litres: 490 km × 46 L per 100 km = 225,40 L. At the December 2026 inland price of R&nbsp;30,66 a
+        litre for 50 ppm diesel (<A s={SRC.fiasa}>FIASA</A>), that is <strong>R&nbsp;6&nbsp;910,76</strong>.
       </p>
       <p>
         Diesel is zero-rated for VAT as a fuel levy good (<A s={SRC.vat404}>SARS VAT 404</A>, section 6.3.2), so it goes into the quote
@@ -98,13 +98,13 @@ const post: Post = {
           </tr>
         </thead>
         <tbody>
-          <tr><td>Diesel</td><td>R&nbsp;6&nbsp;773,27</td><td>R&nbsp;5&nbsp;595,31</td></tr>
+          <tr><td>Diesel</td><td>R&nbsp;6&nbsp;910,76</td><td>R&nbsp;5&nbsp;708,89</td></tr>
           <tr><td>Tolls, excl. VAT</td><td>R&nbsp;1&nbsp;058,26</td><td>R&nbsp;1&nbsp;058,26</td></tr>
           <tr><td>Driver allowance</td><td>R&nbsp;850,00</td><td>R&nbsp;0,00</td></tr>
           <tr><td>Tyres and maintenance</td><td>R&nbsp;2&nbsp;058,00</td><td>R&nbsp;2&nbsp;058,00</td></tr>
           <tr><td>Fixed costs</td><td>R&nbsp;3&nbsp;332,00</td><td>R&nbsp;3&nbsp;332,00</td></tr>
-          <tr><th scope="row">Subtotal</th><td>R&nbsp;14&nbsp;071,53</td><td>R&nbsp;12&nbsp;043,57</td></tr>
-          <tr><th scope="row">Round trip cost</th><td colSpan={2}><strong>R&nbsp;26&nbsp;115,10</strong></td></tr>
+          <tr><th scope="row">Subtotal</th><td>R&nbsp;14&nbsp;209,02</td><td>R&nbsp;12&nbsp;157,15</td></tr>
+          <tr><th scope="row">Round trip cost</th><td colSpan={2}><strong>R&nbsp;26&nbsp;366,17</strong></td></tr>
         </tbody>
       </table>
       <p>
@@ -114,8 +114,8 @@ const post: Post = {
 
       <h2>Step 6: margin, then VAT</h2>
       <p>
-        Now add your margin. A price of <strong>R&nbsp;29&nbsp;700 excl. VAT</strong> leaves R&nbsp;3&nbsp;584,90 over the round trip cost,
-        a margin of 12,1%. Then VAT at 15% (<A s={SRC.sarsVat}>SARS</A>): R&nbsp;4&nbsp;455, for an invoice total of R&nbsp;34&nbsp;155.
+        Now add your margin. A price of <strong>R&nbsp;29&nbsp;950 excl. VAT</strong> leaves R&nbsp;3&nbsp;583,83 over the round trip cost,
+        a margin of 12,0%. Then VAT at 15% (<A s={SRC.sarsVat}>SARS</A>): R&nbsp;4&nbsp;492,50, for an invoice total of R&nbsp;34&nbsp;442,50.
       </p>
 
       <h2>Step 7: put a date on it</h2>
@@ -127,7 +127,7 @@ const post: Post = {
 
       <h2>With a backload</h2>
       <p>
-        Say you have a load back from Pietermaritzburg to Johannesburg. The return leg&apos;s R&nbsp;12&nbsp;043,57 is then priced into
+        Say you have a load back from Pietermaritzburg to Johannesburg. The return leg&apos;s R&nbsp;12&nbsp;157,15 is then priced into
         that backload&apos;s own quote, and the outbound quote only has to carry the loaded leg. In this example we keep the full
         R&nbsp;850 allowance on the outbound load; you could split it between the two loads instead. Same inputs as above, example
         figures, not benchmarks.
@@ -142,12 +142,12 @@ const post: Post = {
           </tr>
         </thead>
         <tbody>
-          <tr><td>Cost carried by this load</td><td>R&nbsp;26&nbsp;115,10</td><td>R&nbsp;14&nbsp;071,53</td></tr>
-          <tr><td>Price, excl. VAT</td><td>R&nbsp;29&nbsp;700,00</td><td>R&nbsp;16&nbsp;000,00</td></tr>
-          <tr><td>Margin</td><td>R&nbsp;3&nbsp;584,90</td><td>R&nbsp;1&nbsp;928,47</td></tr>
-          <tr><td>Margin, % of price</td><td>12,1%</td><td>12,1%</td></tr>
-          <tr><td>VAT at 15%</td><td>R&nbsp;4&nbsp;455,00</td><td>R&nbsp;2&nbsp;400,00</td></tr>
-          <tr><th scope="row">Invoice total</th><td>R&nbsp;34&nbsp;155,00</td><td>R&nbsp;18&nbsp;400,00</td></tr>
+          <tr><td>Cost carried by this load</td><td>R&nbsp;26&nbsp;366,17</td><td>R&nbsp;14&nbsp;209,02</td></tr>
+          <tr><td>Price, excl. VAT</td><td>R&nbsp;29&nbsp;950,00</td><td>R&nbsp;16&nbsp;160,00</td></tr>
+          <tr><td>Margin</td><td>R&nbsp;3&nbsp;583,83</td><td>R&nbsp;1&nbsp;950,98</td></tr>
+          <tr><td>Margin, % of price</td><td>12,0%</td><td>12,1%</td></tr>
+          <tr><td>VAT at 15%</td><td>R&nbsp;4&nbsp;492,50</td><td>R&nbsp;2&nbsp;424,00</td></tr>
+          <tr><th scope="row">Invoice total</th><td>R&nbsp;34&nbsp;442,50</td><td>R&nbsp;18&nbsp;584,00</td></tr>
         </tbody>
       </table>
       <p>
@@ -170,8 +170,8 @@ const post: Post = {
         <li>You must not charge VAT or issue a tax invoice. Your price is the total.</li>
       </ul>
       <p>
-        In the example, the tolls add R&nbsp;317,48 over the round trip (we assume the tyre and maintenance figures already include the VAT you paid; if yours exclude it, add 15% to them too), for a cost of R&nbsp;26&nbsp;432,58. A price of
-        R&nbsp;30&nbsp;100 leaves R&nbsp;3&nbsp;667,42, a margin of 12,2%, and that is the amount on the invoice. Check your own position
+        In the example, the tolls add R&nbsp;317,48 over the round trip (we assume the tyre and maintenance figures already include the VAT you paid; if yours exclude it, add 15% to them too), for a cost of R&nbsp;26&nbsp;683,65. A price of
+        R&nbsp;30&nbsp;350 leaves R&nbsp;3&nbsp;666,35, a margin of 12,1%, and that is the amount on the invoice. Check your own position
         with a tax practitioner, especially as you get close to the threshold.
       </p>
 
@@ -190,15 +190,15 @@ const post: Post = {
         </thead>
         <tbody>
           <tr><td>Customer</td><td>Name, address, VAT number, contact person</td></tr>
-          <tr><td>Quote number and date</td><td>Q-0412, 15 September 2026</td></tr>
+          <tr><td>Quote number and date</td><td>Q-0412, 15 December 2026</td></tr>
           <tr><td>Route</td><td>Johannesburg to Pietermaritzburg via the N3, one way, 490 km</td></tr>
           <tr><td>Vehicle type</td><td>Interlink, class 4 for tolls</td></tr>
           <tr><td>Load</td><td>What it is, weight or pallet count, loading and delivery addresses</td></tr>
-          <tr><td>Rate, excl. VAT</td><td>R&nbsp;29&nbsp;700,00</td></tr>
-          <tr><td>VAT at 15%</td><td>R&nbsp;4&nbsp;455,00</td></tr>
-          <tr><td>Total</td><td>R&nbsp;34&nbsp;155,00</td></tr>
+          <tr><td>Rate, excl. VAT</td><td>R&nbsp;29&nbsp;950,00</td></tr>
+          <tr><td>VAT at 15%</td><td>R&nbsp;4&nbsp;492,50</td></tr>
+          <tr><td>Total</td><td>R&nbsp;34&nbsp;442,50</td></tr>
           <tr><td>Valid until</td><td>6 October 2026, the day before the next diesel adjustment</td></tr>
-          <tr><td>Fuel clause</td><td>Rate based on 50 ppm inland diesel at R&nbsp;30,05 a litre (September 2026); the diesel portion moves with the monthly price</td></tr>
+          <tr><td>Fuel clause</td><td>Rate based on 50 ppm inland diesel at R&nbsp;30,66 a litre (December 2026); the diesel portion moves with the monthly price</td></tr>
           <tr><td>Payment terms</td><td>30 days from invoice date, invoice raised on delivery with the signed POD</td></tr>
           <tr><td>Not included</td><td>Waiting time beyond the free time you agree, at your hourly rate; extra drops; cross-border costs</td></tr>
         </tbody>

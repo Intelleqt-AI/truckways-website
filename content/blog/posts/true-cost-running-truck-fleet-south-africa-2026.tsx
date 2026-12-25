@@ -48,13 +48,13 @@ const post: Post = {
   category: 'Costs',
   keyword: 'cost of running a truck in South Africa 2026',
   published: '2026-01-13',
-  reviewed: '2026-10-01',
+  reviewed: '2026-12-25',
   readingMinutes: 7,
   related: { href: '/product/reports', label: 'How TruckWys reports profit by lane and month' },
   sources: [
     SRC.dmprPrices,
     SRC.dmprSep,
-    SRC.citizenSep,
+    SRC.citizenSep, SRC.fiasa,
     S.sarbSep,
     S.moneywebPrime,
     S.sarsIn47,
@@ -71,7 +71,7 @@ const post: Post = {
   faq: [
     {
       q: 'How much does it cost to run an interlink truck per month in South Africa?',
-      a: 'It depends on your finance deal, kilometres and consumption. With the example inputs in this guide (12\u00a0000 km a month, 46 litres per 100 km, diesel at R\u00a030,05 a litre) the total comes to about R\u00a0297\u00a0876 a month before tolls. Use your own figures.',
+      a: 'It depends on your finance deal, kilometres and consumption. With the example inputs in this guide (12\u00a0000 km a month, 46 litres per 100 km, diesel at R\u00a030,66 a litre) the total comes to about R\u00a0301\u00a0243 a month before tolls. Use your own figures.',
     },
     {
       q: 'Which truck costs are fixed and which are variable?',
@@ -178,7 +178,7 @@ const post: Post = {
         <li>
           <strong>First Wednesday of every month:</strong> the regulated diesel price changes (<A s={SRC.dmprPrices}>DMPR</A>). On 2 September
           2026, 50 ppm diesel rose by 314,90 cents a litre (<A s={SRC.dmprSep}>DMPR</A>), to R&nbsp;30,05 a litre inland (
-          <A s={SRC.citizenSep}>The Citizen</A>). Check the new price each month before you quote.
+          <A s={SRC.citizenSep}>The Citizen</A>). From 2 December 2026 it is R&nbsp;30,66 (<A s={SRC.fiasa}>FIASA</A>). Check the new price each month before you quote.
         </li>
         <li>
           <strong>1 March:</strong> SANRAL&apos;s current toll tariffs took effect on 1 March 2026 (<A s={SRC.sanralPoster}>SANRAL</A>), and the
@@ -223,7 +223,7 @@ const post: Post = {
       <p>
         These are <strong>example inputs, not benchmarks</strong>, the same ones as in our cost per kilometre guide: finance R&nbsp;38&nbsp;000
         a month, driver R&nbsp;24&nbsp;000, insurance R&nbsp;9&nbsp;500, share of admin R&nbsp;8&nbsp;000, licences and permits R&nbsp;1&nbsp;500, tracking
-        R&nbsp;600, 12&nbsp;000 km a month at 46 litres per 100 km, diesel at the September 2026 inland price of R&nbsp;30,05, tyres R&nbsp;2,40 per km and
+        R&nbsp;600, 12&nbsp;000 km a month at 46 litres per 100 km, diesel at the December 2026 inland price of R&nbsp;30,66, tyres R&nbsp;2,40 per km and
         maintenance R&nbsp;1,80 per km.
       </p>
       <table>
@@ -243,19 +243,19 @@ const post: Post = {
           <tr><td>Licences and permits</td><td>R&nbsp;1&nbsp;500</td><td>R&nbsp;18&nbsp;000</td></tr>
           <tr><td>Tracking</td><td>R&nbsp;600</td><td>R&nbsp;7&nbsp;200</td></tr>
           <tr><th scope="row">Fixed costs</th><td><strong>R&nbsp;81&nbsp;600</strong></td><td><strong>R&nbsp;979&nbsp;200</strong></td></tr>
-          <tr><td>Diesel (5&nbsp;520 litres a month)</td><td>R&nbsp;165&nbsp;876</td><td>R&nbsp;1&nbsp;990&nbsp;512</td></tr>
+          <tr><td>Diesel (5&nbsp;520 litres a month)</td><td>R&nbsp;169&nbsp;243</td><td>R&nbsp;2&nbsp;030&nbsp;916</td></tr>
           <tr><td>Tyres</td><td>R&nbsp;28&nbsp;800</td><td>R&nbsp;345&nbsp;600</td></tr>
           <tr><td>Maintenance and repairs</td><td>R&nbsp;21&nbsp;600</td><td>R&nbsp;259&nbsp;200</td></tr>
-          <tr><th scope="row">Variable costs</th><td><strong>R&nbsp;216&nbsp;276</strong></td><td><strong>R&nbsp;2&nbsp;595&nbsp;312</strong></td></tr>
-          <tr><th scope="row">Total before tolls</th><td><strong>R&nbsp;297&nbsp;876</strong></td><td><strong>R&nbsp;3&nbsp;574&nbsp;512</strong></td></tr>
+          <tr><th scope="row">Variable costs</th><td><strong>R&nbsp;219&nbsp;643</strong></td><td><strong>R&nbsp;2&nbsp;635&nbsp;716</strong></td></tr>
+          <tr><th scope="row">Total before tolls</th><td><strong>R&nbsp;301&nbsp;243</strong></td><td><strong>R&nbsp;3&nbsp;614&nbsp;916</strong></td></tr>
         </tbody>
       </table>
       <p>
         Tolls are left out on purpose: they depend entirely on your lanes and vehicle class, so add them per route. Over 144&nbsp;000 km a
-        year the total works out to R&nbsp;24,82 per km, the same figure as in the per-km guide.
+        year the total works out to R&nbsp;25,10 per km, the same figure as in the per-km guide.
       </p>
       <div className="b-calc">
-        <p>R&nbsp;3&nbsp;574&nbsp;512 ÷ 144&nbsp;000 km = <strong>R&nbsp;24,82 per km</strong>, before tolls and empty kilometres</p>
+        <p>R&nbsp;3&nbsp;614&nbsp;916 ÷ 144&nbsp;000 km = <strong>R&nbsp;25,10 per km</strong>, before tolls and empty kilometres</p>
       </div>
       <p>
         Two things stand out. Diesel is more than half of the total, so a one-rand move in the price is worth about R&nbsp;66&nbsp;000 a year
@@ -270,8 +270,8 @@ const post: Post = {
         flat either. They rise in steps, usually when you hire your first dispatcher or admin person and move to a proper yard.
       </p>
       <p>
-        Here is the same interlink in a five-truck fleet. All five run like the truck above, so each one costs R&nbsp;289&nbsp;876 a month in
-        its own lines (the R&nbsp;297&nbsp;876 total less the R&nbsp;8&nbsp;000 overhead share). The overheads below are{' '}
+        Here is the same interlink in a five-truck fleet. All five run like the truck above, so each one costs R&nbsp;293&nbsp;243 a month in
+        its own lines (the R&nbsp;301&nbsp;243 total less the R&nbsp;8&nbsp;000 overhead share). The overheads below are{' '}
         <strong>example inputs, not benchmarks</strong>.
       </p>
       <table>
@@ -303,14 +303,14 @@ const post: Post = {
           </tr>
         </thead>
         <tbody>
-          <tr><td>The truck&apos;s own costs (R&nbsp;289&nbsp;876 × 12)</td><td>R&nbsp;3&nbsp;478&nbsp;512</td><td>R&nbsp;3&nbsp;478&nbsp;512</td></tr>
+          <tr><td>The truck&apos;s own costs (R&nbsp;293&nbsp;243 × 12)</td><td>R&nbsp;3&nbsp;518&nbsp;916</td><td>R&nbsp;3&nbsp;518&nbsp;916</td></tr>
           <tr><td>Share of overheads</td><td>R&nbsp;96&nbsp;000</td><td>R&nbsp;108&nbsp;000</td></tr>
-          <tr><th scope="row">Total per truck</th><td><strong>R&nbsp;3&nbsp;574&nbsp;512</strong></td><td><strong>R&nbsp;3&nbsp;586&nbsp;512</strong></td></tr>
-          <tr><td>Per km, at 144&nbsp;000 km a year</td><td>R&nbsp;24,82</td><td>R&nbsp;24,91</td></tr>
+          <tr><th scope="row">Total per truck</th><td><strong>R&nbsp;3&nbsp;614&nbsp;916</strong></td><td><strong>R&nbsp;3&nbsp;626&nbsp;916</strong></td></tr>
+          <tr><td>Per km, at 144&nbsp;000 km a year</td><td>R&nbsp;25,10</td><td>R&nbsp;25,19</td></tr>
         </tbody>
       </table>
       <p>
-        The whole five-truck fleet costs R&nbsp;17&nbsp;932&nbsp;560 a year in this example (5 × R&nbsp;3&nbsp;478&nbsp;512 plus R&nbsp;540&nbsp;000 of overheads).
+        The whole five-truck fleet costs R&nbsp;18&nbsp;134&nbsp;580 a year in this example (5 × R&nbsp;3&nbsp;518&nbsp;916 plus R&nbsp;540&nbsp;000 of overheads).
         The lesson is in the small difference: in these inputs, each truck in the five-truck fleet costs R&nbsp;12&nbsp;000 a year more than the
         single truck, because the R&nbsp;8&nbsp;000 for one truck leaves out the owner&apos;s own time, and the bigger fleet pays people and
         systems to do that work. Scale does not make a truck cheap. What moves cost per truck far more is kilometres, consumption and empty running.

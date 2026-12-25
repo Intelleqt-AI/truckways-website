@@ -7,6 +7,14 @@
 export type Source = { readonly name: string; readonly url: string };
 
 export const SRC = {
+  fiasa: {
+    name: 'FIASA: fuel prices, current and past (wholesale list prices)',
+    url: 'https://fuelsindustry.org.za/consumer-information/fuel-prices-current-past/',
+  },
+  levyReliefDec: {
+    name: 'SARS, 6 Nov 2026: temporary fuel levy relief, 2 December 2026 to 5 January 2027 (notice R.8156)',
+    url: 'https://www.sars.gov.za/wp-content/uploads/2026/Legal-LSec-CE-TA-2026-85-R8156-GG-55680-Sch1-P5A-1-5a-188-Fuel-levy-relief-petrol-and-diesel-from-2-Dec-2026-to-5-Jan-2027-6-November-2026.pdf',
+  },
   dmprSep: {
     name: 'DMPR media statement: fuel price adjustments effective 2 September 2026',
     url: 'https://www.dmpr.gov.za/Media-Centre/ArtMID/1168/ArticleID/1030/MEDIA-STATEMENT-FUEL-PRICE-ADJUSTMENTS-EFFECTIVE-FROM-THE-2ND-OF-SEPTEMBER-2026',
