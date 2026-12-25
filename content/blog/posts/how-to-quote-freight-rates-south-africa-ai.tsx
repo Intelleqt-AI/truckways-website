@@ -3,9 +3,9 @@ import { A, type Post } from '../types';
 
 const post: Post = {
   slug: 'how-to-quote-freight-rates-south-africa-ai',
-  h1: { a: 'How to quote a load.', b: 'Line by line, diesel to VAT.' },
-  title: 'How to quote a transport load in South Africa, line by line',
-  seoTitle: 'How to quote a transport load in South Africa',
+  h1: { a: 'How to quote a transport job.', b: 'Line by line.' },
+  title: 'How to quote a transport job in South Africa, line by line',
+  seoTitle: 'How to quote a transport job in South Africa',
   description:
     'Build a load quote from diesel, SANRAL tolls, allowance, fixed costs and the empty return, then margin and VAT. Worked N3 example to Pietermaritzburg.',
   summary: 'Diesel, tolls, allowance, fixed costs and the return leg, then margin and VAT. A worked Johannesburg to Pietermaritzburg quote.',
@@ -45,6 +45,11 @@ const post: Post = {
         The running costs used below come from our{' '}
         <a href="/blog/sa-fleet-operators-real-cost-per-kilometre">cost per kilometre guide</a>. They are example inputs, not
         benchmarks.
+      </p>
+
+      <p>
+        Free tools for the sums: <a href="/tools/load-profit-calculator">load profit</a>,{' '}
+        <a href="/tools/truck-toll-calculator">tolls by plaza</a> and <a href="/tools/fuel-surcharge-calculator">fuel surcharge</a>.
       </p>
 
       <h2>Step 1: diesel for the loaded leg</h2>

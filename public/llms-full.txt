@@ -18,7 +18,7 @@
 - Integrations: Cartrack (connect with your Cartrack API username and password, from Fleetweb under Settings, API Settings) and CtrlFleet, API keys and signed webhooks, Excel and CSV import. Xero and QuickBooks: coming soon.
 - Six user roles: Admin, Manager, Operator, Dispatcher, Viewer, Driver.
 - Mobile apps: iPhone (https://apps.apple.com/za/app/truckwys/id6796449044) and Android (https://play.google.com/store/apps/details?id=za.co.truckwys.mobile). Sign in with a TruckWys account created on the web.
-- Try it: the demo company is open to everyone at https://app.truckwys.com/login (press "View demo"). No sign-up, no call.
+- Try it: the demo company is open to everyone at https://truckwys.com/demo. No sign-up, no call.
 - Company: TruckWys (Pty) Ltd, registration 2025/773091/07, 12 Keurboom Road, Claremont, Cape Town, 7800.
 
 ## How a load moves through TruckWys
@@ -98,3 +98,10 @@ Articles for South African transporters. Every figure is sourced and dated.
 - [Six places transport businesses lose money between the load and the bank](https://www.truckwys.com/blog/hidden-profit-leaks-south-african-fleet-operators): Missed costs, late invoices, missing PODs, unchased debtors, VAT on unpaid invoices and diesel increases not passed on.
 - [Fleet management software in South Africa: the four kinds, what each does, and how to choose](https://www.truckwys.com/blog/fleet-management-software-south-africa-2026): The four kinds of software a South African transport business runs, what each one is for, how they fit together, and a checklist for choosing.
 - [The future of road freight in South Africa: what is actually changing](https://www.truckwys.com/blog/future-of-freight-africa-ai-transforming-transport): Private trains on Transnet lines, rebuilt border posts, continental free trade, digital VAT and volatile diesel: what is happening, what it could mean, and what to do now.
+
+## Free tools
+- Load profit calculator: https://truckwys.com/tools/load-profit-calculator
+- Truck toll calculator: https://truckwys.com/tools/truck-toll-calculator
+- Fuel surcharge calculator: https://truckwys.com/tools/fuel-surcharge-calculator
+- Cost per km calculator: https://truckwys.com/blog/sa-fleet-operators-real-cost-per-kilometre
+- Diesel price: https://truckwys.com/tools/diesel-price

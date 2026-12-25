@@ -9,7 +9,7 @@ const S = {
   },
   ov: {
     name: 'National Treasury and the Presidency: Operation Vulindlela Phase II progress report, Q1 2026/27',
-    url: 'https://www.treasury.gov.za/comm_media/press/2026/Operation%20Vulindlela%20Progress%20Report%20Q1%20-%202026.pdf',
+    url: 'https://archive.treasury.gov.za/comm_media/press/2026/Operation%20Vulindlela%20Progress%20Report%20Q1%20-%202026.pdf',
   },
   ertAct: {
     name: 'South African Government: Economic Regulation of Transport Act 6 of 2024',

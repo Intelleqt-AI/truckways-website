@@ -10,7 +10,7 @@ function CostLines({ compact }: { compact?: boolean }) {
     ? [
         [<>Fuel · {num(q.burn, 1)}&nbsp;L/100&nbsp;km at {c(q.dieselPerL)}/L</>, q.fuel],
         [<>Tolls · {N3_PLAZAS.length} N3 plazas, class {q.tollClass}</>, q.tolls],
-        ['Driver allowance', q.allowance],
+        ['Allowance, own rate', q.allowance],
         [<>Base rate · {c(q.ratePerKm)}/km</>, q.base],
         ['Markup to the suggested price', q.markup],
       ]
@@ -33,7 +33,7 @@ function CostLines({ compact }: { compact?: boolean }) {
           </>,
           q.tolls,
         ],
-        ['Driver allowance', q.allowance],
+        ['Allowance, own rate', q.allowance],
         [
           <>
             Base rate ({q.vehicle} · {c(q.ratePerKm)}/km)

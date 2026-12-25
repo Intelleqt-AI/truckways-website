@@ -15,7 +15,7 @@ import { graph, breadcrumbSchema, faqSchema } from '../../../lib/schema';
 const PATH = '/product/invoicing';
 export const metadata = pageMeta({
   path: PATH,
-  title: 'Trucking invoicing software: invoice on delivery',
+  title: 'Transport invoicing software South Africa',
   description:
     'The invoice is raised when the load is marked delivered, by you or your TMS: 15% VAT, your terms, bank details and the invoice number as EFT reference.',
   og: 'invoicing',
@@ -56,7 +56,7 @@ export default function InvoicingPage() {
       <FeatureHero
         crumbs={CRUMBS}
         page="invoicing"
-        eyebrow="Invoicing"
+        eyebrow="Transport invoicing software"
         a="Delivered means"
         b="invoiced."
         lead="When a load is marked delivered, in TruckWys or from your TMS, the invoice is raised with 15% VAT and your payment terms, ready to send."

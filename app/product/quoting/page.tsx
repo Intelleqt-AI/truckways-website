@@ -16,7 +16,7 @@ import { graph, breadcrumbSchema, faqSchema } from '../../../lib/schema';
 const PATH = '/product/quoting';
 export const metadata = pageMeta({
   path: PATH,
-  title: 'Transport quote software for South Africa',
+  title: 'Transport quoting software South Africa',
   description: `Price every load from this month's FIASA diesel, tolls by class, border fees and your rates, per load or per tonne.`,
   og: 'quoting',
   ogAlt: "TruckWys quoting: quote from real costs, not last year's rate.",
@@ -54,7 +54,7 @@ export default function QuotingPage() {
       <FeatureHero
         crumbs={CRUMBS}
         page="quoting"
-        eyebrow="Quoting"
+        eyebrow="Transport quoting software"
         a="Price what it costs,"
         b="not last year's rate."
         lead="Pick the customer, truck and route. TruckWys adds up diesel, tolls, allowance and your rate, and flags a quote under your target margin before you send it."
@@ -143,6 +143,11 @@ export default function QuotingPage() {
                 ['Win chance', `A percentage needs ${FACTS.winChance.won} won and ${FACTS.winChance.lost} lost quotes to learn from. Until then, on lanes with enough history, it says Likely, Even chance or Less likely.`],
               ]}
             />
+            <p>
+              Try the sums free: <a className="ulink" href="/tools/load-profit-calculator">load profit</a>,{' '}
+              <a className="ulink" href="/tools/truck-toll-calculator">tolls</a> and{' '}
+              <a className="ulink" href="/tools/fuel-surcharge-calculator">fuel surcharge</a>.
+            </p>
           </Split>
         </div>
       </section>

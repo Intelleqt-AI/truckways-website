@@ -1,14 +1,18 @@
 import { SRC } from '../sources';
 import { A, type Post } from '../types';
+import CpkCalc from '../../../components/tools/CpkCalc';
+import { todaySA } from '../../../components/tools/today';
+import { DIESEL } from '../../../lib/data/diesel';
+import '../../../components/tools/tools.css';
 
 const post: Post = {
   slug: 'sa-fleet-operators-real-cost-per-kilometre',
-  h1: { a: "Your truck's real cost per kilometre.", b: 'Worked out line by line.' },
-  title: "How to work out your truck's real cost per kilometre",
-  seoTitle: 'Truck cost per kilometre in South Africa (2026)',
+  h1: { a: 'Truck running costs per km.', b: 'Work out yours.' },
+  title: 'Truck running costs per km: work out yours',
+  seoTitle: 'Truck cost per km calculator South Africa',
   description:
-    'What each kilometre really costs your truck: diesel, tolls, tyres, maintenance and fixed costs, worked out at the December 2026 diesel price.',
-  summary: 'Diesel, tolls, tyres and fixed costs, turned into one rand figure per kilometre, with a worked example.',
+    'Work out your truck’s cost per kilometre at this month’s diesel price: a free calculator, then every line explained with a worked example.',
+  summary: 'Put in your own figures for one rand figure per kilometre, then see how each line is worked out.',
   category: 'Costs',
   keyword: 'truck cost per kilometre South Africa',
   published: '2026-02-13',
@@ -30,8 +34,13 @@ const post: Post = {
     },
   ],
   sources: [SRC.dmprSep, SRC.fiasa, SRC.sanralPoster, SRC.rfa, SRC.nbcrfli, SRC.dieselRefund],
+  tool: <CpkCalc stale={todaySA() > DIESEL.validUntil} />,
   body: (
     <>
+      <p>
+        The calculator starts with an example truck: change the figures to yours. Nothing you type is sent to us. For one load, use the{' '}
+        <a href="/tools/load-profit-calculator">load profit calculator</a>.
+      </p>
       <p>
         Your cost per kilometre is the one number every quote should start from. If you know it, you know the lowest rate you can
         take on a lane without losing money. If you guess it, the diesel price, a toll plaza or an empty return will decide your margin
@@ -81,7 +90,7 @@ const post: Post = {
       <h3>Tolls</h3>
       <p>
         Tolls depend on the lane, so work them out per route rather than as an average. SANRAL publishes its tariffs by vehicle class;
-        class 4 covers vehicles with five or more axles, such as an interlink. From 1 March 2026 a class 4 truck pays R&nbsp;1&nbsp;274 at the
+        class 4 covers vehicles with five or more axles, such as an interlink (see the <a href="/tools/truck-toll-calculator">toll calculator</a>). From 1 March 2026 a class 4 truck pays R&nbsp;1&nbsp;274 at the
         five N3 mainline plazas between Johannesburg and Durban: De Hoek, Wilge, Tugela, Mooi and Mariannhill (
         <A s={SRC.sanralPoster}>SANRAL</A>).
       </p>

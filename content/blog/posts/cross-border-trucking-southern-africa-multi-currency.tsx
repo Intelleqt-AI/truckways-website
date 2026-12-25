@@ -7,7 +7,7 @@ const S = {
     name: 'C-BRTA: permit fees from 1 April 2026 (Government Gazette 54229, 27 Feb 2026)',
     url: 'https://www.cbrta.co.za/uploads/files/2026-C-BRTA-PERMIT-FEES.pdf',
   },
-  nrfa: { name: 'National Road Fund Agency (Zambia): National Road Tolling Programme', url: 'https://www.nrfa.org.zm/e-tolling/' },
+  nrfa: { name: 'National Road Fund Agency (Zambia): National Road Tolling Programme', url: 'https://nrfa.org.zm/e-tolling/' },
   zinara: { name: 'ZINARA (Zimbabwe): transit fees', url: 'https://zinara.co.zw/services/transit-fees/' },
 } as const satisfies Record<string, Source>;
 
@@ -120,8 +120,8 @@ const post: Post = {
           </tr>
           <tr>
             <td>Botswana</td>
-            <td>A single transit permit from the Department of Road Transport and Safety, also issued at the border. Fees per the gazetted schedule.</td>
-            <td><A s={SRC.botswana}>Government of Botswana</A></td>
+            <td>A single-trip or return transit permit, which can be bought at the point of entry. Fees per the gazetted schedule.</td>
+            <td><A s={SRC.botswana}>Botswana Trade Portal</A></td>
           </tr>
         </tbody>
       </table>

@@ -25,7 +25,7 @@ export const SUBJECT = {
 };
 
 export const HERO_COPY = {
-  eyebrow: 'Load-to-cash software for South African transporters',
+  eyebrow: 'Trucking software for South African fleets',
   a: 'Your trucks are tracked.',
   b: 'Your money isn’t.',
   lead: 'TruckWys tracks the money on every load: priced from real diesel and toll costs, invoiced the moment it delivers, and followed until it’s paid.',

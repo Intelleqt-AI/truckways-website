@@ -6,6 +6,9 @@
  * A null value means the owner has not confirmed it yet. scripts/check-copy.mjs
  * fails if a page renders copy that depends on a null value.
  */
+import { DIESEL } from './data/diesel';
+import { WAGES } from './data/wages';
+
 export const FACTS = {
   price: {
     monthly: 4499,
@@ -44,9 +47,9 @@ export const FACTS = {
   ],
   // FIASA, wholesale list price, 50 ppm, effective 2 Dec 2026 (read 25 Dec 2026):
   // https://fuelsindustry.org.za/consumer-information/fuel-prices-current-past/
-  diesel: { inland: 30.66, coast: 29.79, effective: '2 December 2026', effectiveShort: '2 Dec' },
+  diesel: { inland: Math.round(DIESEL.current.inland.ppm50 * 100) / 100, coast: Math.round(DIESEL.current.coast.ppm50 * 100) / 100, effective: '2 December 2026', effectiveShort: '2 Dec' },
   // NBCRFLI night-out minimums from 1 Mar 2026 (clauses 36A and 36B); backend migration 0158.
-  nightAllowance: { sa: 'R\u00a0243,63', crossBorder: 'R\u00a0487,05', effective: '1 March 2026' },
+  nightAllowance: { sa: `R\u00a0${WAGES.nightAllowance.sa.toFixed(2).replace('.', ',')}`, crossBorder: `R\u00a0${WAGES.nightAllowance.crossBorder.toFixed(2).replace('.', ',')}`, effective: '1 March 2026' },
   // Backend WIN_MODEL_MIN_ACCEPTED / _REJECTED, 25 Dec 2026.
   winChance: { won: 200, lost: 200 },
   // Backend core/services/border_schedule.py, 25 Dec 2026. Zambia is priced on the route via Zimbabwe.

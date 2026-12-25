@@ -15,13 +15,15 @@ import { QuoteCard, N3Tolls } from '../components/fragments/Quote';
 import {
   InvoiceRow, NeedsYouCard, LaneRanking, Findings, Stats,
 } from '../components/fragments/Money';
+import { TOOL_LINKS } from '../lib/tools/list';
+import '../components/tools/tools.css';
 import { FACTS, PRICE, FEE_LINE, NO_VAT, CANCELLATION } from '../lib/facts';
 import { signupUrl, jsonLd, SITE_URL, DEMO_LINE, OG_BASE } from '../lib/site';
 import { graph, softwareSchema, offerSchema, faqSchema } from '../lib/schema';
 import { FEE_EXAMPLE } from '../content/demo-data';
 import { rand } from '../lib/format';
 
-const TITLE = 'TruckWys: quoting, invoicing and debtors for SA transporters';
+const TITLE = 'TruckWys: trucking software for South African fleets';
 const DESCRIPTION =
   "Load-to-cash software for South African transporters. Price loads from FIASA diesel and SANRAL tolls, invoice on delivery and chase what's owed.";
 
@@ -130,6 +132,21 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* 1c. Free tools. */}
+      <section className="sec" aria-labelledby="tools-h">
+        <div className="wrap">
+          <SectionHeader id="tools-h" a="Free tools." b="No sign-up." />
+          <div className="toolcards">
+            {TOOL_LINKS.slice(0, 3).map((t) => (
+              <a key={t.href} href={t.href} className="toolcard">
+                <h3>{t.name}</h3>
+                <p>{t.line}</p>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 

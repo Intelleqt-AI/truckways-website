@@ -39,7 +39,7 @@ export const SRC = {
     name: 'SARS: Budget 2026 frequently asked questions (fuel levies)',
     url: 'https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/',
   },
-  rafLevy: { name: 'Freight News: Road Accident Fund levy amendments', url: 'https://www.freightnews.co.za/article/road-accident-fund-raf-levy-tariff-amendments' },
+  rafLevy: { name: 'Freight News: Road Accident Fund levy amendments', url: 'https://freightnews.co.za/article/road-accident-fund-raf-levy-tariff-amendments' },
   levyRelief: {
     name: 'National Treasury, 28 Apr 2026: extension of short-term fuel price relief',
     url: 'https://www.gov.za/news/media-statements/national-treasury-extension-short-term-relief-measures-address-fuel-price',
@@ -57,7 +57,7 @@ export const SRC = {
     url: 'https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/september',
   },
   cbrta: { name: 'Cross-Border Road Transport Agency: permits', url: 'https://www.cbrta.co.za/permits' },
-  botswana: { name: 'Government of Botswana: single transit permit', url: 'https://www.gov.bw/transport-permits/single-transit-permit' },
+  botswana: { name: 'Botswana Trade Portal: road transport permits', url: 'https://botswanatradeportal.org.bw/index.php?id=187&r=site%2Fdisplay' },
   namibia: { name: 'Road Fund Administration (Namibia): fees and tariffs', url: 'https://rfanam.com.na/fees-tariffs/' },
   trac: { name: 'TRAC N4: toll plazas and toll fees', url: 'https://tracn4.co.za/toll-plazas-toll-fees/' },
   eswatini: { name: 'Eswatini Tourism Authority: how to get there (road toll)', url: 'https://www.thekingdomofeswatini.com/how-to-get-there/' },

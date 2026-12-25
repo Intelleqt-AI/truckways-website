@@ -12,14 +12,18 @@ import { graph, breadcrumbSchema } from '../../lib/schema';
  * SoftwareApplication featureList or Offer (lib/schema.ts, scripts/check-copy.mjs).
  */
 const PATH = '/insurance';
-export const metadata = pageMeta({
+export const metadata = {
+  // Kept out of search until there is a product to describe.
+  robots: { index: false, follow: true },
+  ...pageMeta({
   path: PATH,
   title: 'Insurance: coming soon',
   description:
     'Insurance from TruckWys is being built for South African transporters. What it covers and what it costs are published before it goes live.',
   og: 'insurance',
   ogAlt: 'TruckWys Insurance: coming soon.',
-});
+  }),
+};
 
 const CRUMBS = [
   { name: 'Home', path: '/' },

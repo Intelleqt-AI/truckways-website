@@ -3,7 +3,7 @@ import { A, type Post, type Source } from '../types';
 
 /** Sources only this post cites. Checked 1 Oct 2026. */
 const S = {
-  structure: { name: 'DMPR: fuel price structure', url: 'https://www.dmpr.gov.za/Services/Petroleum-Resources/Fuel-Price-Structure' },
+  structure: { name: 'DMPR: fuel price structure', url: 'https://www.dmpr.gov.za/Branches/Petroleum-Resources/Fuel-Price-Structure' },
   bfp: {
     name: 'SAnews, 1 Apr 2026: how the basic fuel price is calculated',
     url: 'https://www.sanews.gov.za/features-south-africa/how-basic-fuel-price-calculated-breakdown',
@@ -12,14 +12,14 @@ const S = {
 
 const post: Post = {
   slug: 'fuel-cost-management-sa-fleets-strategies',
-  h1: { a: 'Diesel costs for South African fleets.', b: 'What you can control.' },
-  title: 'Diesel costs for South African fleets: what you pay for, and what you can control',
-  seoTitle: 'Diesel price for trucks in South Africa (2026)',
+  h1: { a: 'Truck fuel costs.', b: 'What you can control.' },
+  title: 'How to cut truck fuel costs in South Africa',
+  seoTitle: 'How to cut truck fuel costs in South Africa',
   description:
-    "What is in the 2026 diesel price, how the monthly adjustment works, why road freight gets no refund, and how to pass rises on with a fuel clause.",
-  summary: 'The levies in the price, the monthly adjustment, the diesel refund question and a simple fuel surcharge formula.',
+    'What you can control on truck fuel: litres per truck, empty kilometres, fuel slips and a fuel clause that passes price changes on.',
+  summary: 'Use less, price the rest properly and pass changes on: what a fleet owner can do about diesel.',
   category: 'Costs',
-  keyword: 'diesel price trucks South Africa',
+  keyword: 'reduce truck fuel costs South Africa',
   published: '2026-02-07',
   reviewed: '2026-12-25',
   readingMinutes: 6,
@@ -46,15 +46,20 @@ const post: Post = {
         customers rather than your margin.
       </p>
 
+      <h2>What you can control</h2>
+      <ul>
+        <li>Measure consumption per truck from fuel slips or tracking, and look at the worst truck first.</li>
+        <li>Price the empty kilometres. A return leg with no load still burns diesel.</li>
+        <li>Give every quote a validity date that ends before the next adjustment, or include the fuel clause.</li>
+        <li>Keep fuel receipts per truck and per trip, so your cost per kilometre comes from facts.</li>
+      </ul>
       <h2>How the price is set</h2>
       <p>
         South Africa&apos;s wholesale diesel price is regulated and adjusted once a month, taking effect on the first Wednesday. The
         Department of Mineral and Petroleum Resources publishes the adjustment a few days before (<A s={SRC.dmprPrices}>DMPR</A>).
       </p>
       <p>
-        From 2 September 2026, 50 ppm diesel went up by 314,90 cents a litre and 500 ppm by 293,90 cents (<A s={SRC.dmprSep}>DMPR</A>).
-        That took 50 ppm diesel to R&nbsp;29,56 a litre inland, with R&nbsp;28,68 at the coast (<A s={SRC.fiasa}>FIASA</A>). From 2 December 2026,
-        50 ppm diesel is R&nbsp;30,66 a litre inland (<A s={SRC.fiasa}>FIASA</A>).
+        For this month&apos;s wholesale price, inland and coast, see <a href="/tools/diesel-price">the diesel price page</a>.
       </p>
 
       <h2>What is in a litre</h2>
@@ -84,14 +89,6 @@ const post: Post = {
       <p>
         The diesel refund is limited to certain primary and marine activities, rail freight and large power plants. Road freight is not on
         the list (<A s={SRC.dieselRefund}>SARS</A>), so a haulier pays the levies in full and should price them in.
-      </p>
-
-      <h2>Inland or coastal</h2>
-      <p>
-        Inland diesel costs more because of the cost of moving fuel from the coast. From 2 December 2026, 50 ppm diesel is R&nbsp;29,79 a
-        litre at the coast against R&nbsp;30,66 inland, a gap of 87 cents. For 500 ppm the prices are R&nbsp;29,50 and R&nbsp;30,37, also 87 cents
-        apart (<A s={SRC.fiasa}>FIASA</A>). If you refuel at both ends of a long route, price each leg at the price you will
-        actually pay.
       </p>
 
       <h2>What a rand a litre does to one truck</h2>
@@ -171,6 +168,9 @@ const post: Post = {
         </li>
       </ul>
       <p>Then adjust the rate when diesel moves:</p>
+      <p>
+        The <a href="/tools/fuel-surcharge-calculator">fuel surcharge calculator</a> does this sum for you.
+      </p>
       <div className="b-calc">
         <p>Surcharge = (this month&apos;s price − base price) ÷ base price × fuel share of the rate</p>
       </div>
@@ -180,13 +180,6 @@ const post: Post = {
         formula in writing.
       </p>
 
-      <h2>What you can control</h2>
-      <ul>
-        <li>Measure consumption per truck from fuel slips or tracking, and look at the worst truck first.</li>
-        <li>Price the empty kilometres. A return leg with no load still burns diesel.</li>
-        <li>Give every quote a validity date that ends before the next adjustment, or include the fuel clause.</li>
-        <li>Keep fuel receipts per truck and per trip, so your cost per kilometre comes from facts.</li>
-      </ul>
       <p>
         Diesel is one line in the <a href="/blog/sa-fleet-operators-real-cost-per-kilometre">cost per kilometre</a>. To see how each
         month&apos;s price flows into a load price, read the <a href="/blog/how-to-quote-freight-rates-south-africa-ai">worked quote</a>.

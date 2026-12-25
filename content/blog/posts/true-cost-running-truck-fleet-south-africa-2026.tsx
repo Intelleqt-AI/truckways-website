@@ -38,9 +38,9 @@ const S = {
 
 const post: Post = {
   slug: 'true-cost-running-truck-fleet-south-africa-2026',
-  h1: { a: 'What it costs to run a truck in 2026.', b: 'The full annual budget.' },
-  title: 'The true cost of running a truck and a small fleet in South Africa in 2026',
-  seoTitle: 'Cost of running a truck in South Africa (2026)',
+  h1: { a: 'Truck fleet budget.', b: 'By the month and the year.' },
+  title: 'Truck fleet budget: monthly and yearly costs in South Africa',
+  seoTitle: 'Truck fleet budget: monthly and yearly costs',
   description:
     'The full 2026 budget to own and run a heavy truck in South Africa: finance, driver, insurance, COF, diesel, tyres, overheads, and when each cost changes.',
   summary:

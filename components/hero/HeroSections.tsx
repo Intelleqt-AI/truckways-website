@@ -20,7 +20,7 @@ const CELLS: Cell[] = [
     rows: [
       { name: 'Diesel', sub: `${num(QUOTE.burn, 1)} L/100 km at ${rand(QUOTE.dieselPerL, { cents: true })}/L`, value: rand(QUOTE.fuel) },
       { name: 'Tolls', sub: `5 N3 plazas, class ${QUOTE.tollClass}`, value: rand(QUOTE.tolls) },
-      { name: 'Driver allowance', sub: 'Per trip', value: rand(QUOTE.allowance) },
+      { name: 'Driver allowance', sub: 'Your own rate', value: rand(QUOTE.allowance) },
     ],
     keyLabel: 'Quote price, excl. VAT',
     keyValue: rand(QUOTE.quotePrice),

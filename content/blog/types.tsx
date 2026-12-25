@@ -40,6 +40,8 @@ export type Post = {
   sources: Source[];
   /** Questions people really ask about the topic. Rendered after the body and as FAQPage JSON-LD. Plain text answers. */
   faq?: { q: string; a: string }[];
+  /** A calculator shown under the byline, in place of the cover photo. */
+  tool?: ReactNode;
   body: ReactNode;
 };
 

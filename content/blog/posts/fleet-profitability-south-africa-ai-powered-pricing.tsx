@@ -3,15 +3,15 @@ import { A, type Post } from '../types';
 
 const post: Post = {
   slug: 'fleet-profitability-south-africa-ai-powered-pricing',
-  h1: { a: 'How to price loads for profit.', b: 'Floors, lanes and when to say no.' },
-  title: 'How to price loads for profit: floors, lanes and when to say no',
-  seoTitle: 'Freight pricing strategy: how to price loads',
+  h1: { a: 'Return loads.', b: 'What to charge on the way home.' },
+  title: 'Return load rates: how to price a backload',
+  seoTitle: 'Return load rates: how to price a backload',
   description:
-    'A freight pricing strategy for SA hauliers: a minimum rate per lane, which lanes and customers pay, how to price backloads and when to walk away.',
+    'What to charge for a return load: the extra cost it really adds, your walk-away price, waiting time, and the floor for the lane out.',
   summary:
-    'Set a floor for every lane, find out which lanes and customers really make money, price backloads on the extra cost they add, and know when to say no.',
+    'Price a backload on the extra cost it adds, then make sure the lane out still pays for itself.',
   category: 'Pricing',
-  keyword: 'freight pricing strategy',
+  keyword: 'return load rates',
   published: '2026-01-06',
   reviewed: '2026-12-25',
   readingMinutes: 6,
@@ -38,16 +38,43 @@ const post: Post = {
   body: (
     <>
       <p>
-        A pricing strategy for a small haulier comes down to a few decisions: the lowest rate you will accept on each lane, which lanes and
-        customers deserve your trucks, what a backload is worth, and when to walk away. Get those right and each quote becomes a quick
-        calculation rather than a guess.
+        A return load is worth more than nothing as soon as it pays more than the extra it costs to carry. That walk-away figure is
+        usually low, which is why backloads get given away. Know it, ask more than it, and keep the outbound rate able to stand on its own.
       </p>
       <p>
-        This guide is about those decisions. For building a single quote line by line, see{' '}
-        <a href="/blog/how-to-quote-freight-rates-south-africa-ai">how to quote a transport load</a>. For the cost figure everything here
-        starts from, see <a href="/blog/sa-fleet-operators-real-cost-per-kilometre">your truck&apos;s real cost per kilometre</a>. All figures
-        below are example inputs, not benchmarks.
+        All figures below are example inputs, not benchmarks. To test a real load, use the{' '}
+        <a href="/tools/load-profit-calculator">load profit calculator</a>, and see{' '}
+        <a href="/blog/how-to-quote-freight-rates-south-africa-ai">how to quote a transport job</a> for the line-by-line quote.
       </p>
+
+      <h2>Price backloads on the extra cost they add</h2>
+      <p>
+        Once a truck has delivered, the trip home happens anyway. Its fixed costs and the tolls are already on the outbound load. So the
+        question for a backload is: how much more does it cost to come home loaded than empty?
+      </p>
+      <div className="b-calc">
+        <p>Example: 400 km home. Loaded 46 L per 100 km, empty 38 L per 100 km (example inputs)</p>
+        <p>Extra diesel: 400 km × 0,08 L/km = 32 L × R&nbsp;30,66 = R&nbsp;981,12</p>
+        <p>+ extra allowance for loading time (example) R&nbsp;350,00</p>
+        <p>
+          Extra cost of the backload = <strong>R&nbsp;1&nbsp;331,12</strong>
+        </p>
+      </div>
+      <p>
+        Anything above about R&nbsp;1&nbsp;332 adds to the profit on that round trip. That is your walk-away point, not your asking price:
+        quote a normal rate for the lane and negotiate down only if you must. Two traps:
+      </p>
+      <ul>
+        <li>
+          <strong>Waiting.</strong> If the backload means a day standing, that is a day the truck cannot earn. Price in at least a day of
+          fixed-cost recovery: with the cost guide&apos;s example of R&nbsp;81&nbsp;600 a month over 22 working days, that is
+          R&nbsp;3&nbsp;709,09, which turns a cheap backload into a loss.
+        </li>
+        <li>
+          <strong>Habit.</strong> If cheap backloads become regular, they must be in your lane maths. Otherwise the outbound customer is paying
+          for a return you are also selling.
+        </li>
+      </ul>
 
       <h2>Set a floor for every lane</h2>
       <p>
@@ -109,35 +136,6 @@ const post: Post = {
         <a href="/blog/hidden-profit-leaks-south-african-fleet-operators">where transport businesses lose money</a> covers the cost of slow
         payment.
       </p>
-
-      <h2>Price backloads on the extra cost they add</h2>
-      <p>
-        Once a truck has delivered, the trip home happens anyway. Its fixed costs and the tolls are already on the outbound load. So the
-        question for a backload is: how much more does it cost to come home loaded than empty?
-      </p>
-      <div className="b-calc">
-        <p>Example: 400 km home. Loaded 46 L per 100 km, empty 38 L per 100 km (example inputs)</p>
-        <p>Extra diesel: 400 km × 0,08 L/km = 32 L × R&nbsp;30,66 = R&nbsp;981,12</p>
-        <p>+ extra allowance for loading time (example) R&nbsp;350,00</p>
-        <p>
-          Extra cost of the backload = <strong>R&nbsp;1&nbsp;331,12</strong>
-        </p>
-      </div>
-      <p>
-        Anything above about R&nbsp;1&nbsp;332 adds to the profit on that round trip. That is your walk-away point, not your asking price:
-        quote a normal rate for the lane and negotiate down only if you must. Two traps:
-      </p>
-      <ul>
-        <li>
-          <strong>Waiting.</strong> If the backload means a day standing, that is a day the truck cannot earn. Price in at least a day of
-          fixed-cost recovery: with the cost guide&apos;s example of R&nbsp;81&nbsp;600 a month over 22 working days, that is
-          R&nbsp;3&nbsp;709,09, which turns a cheap backload into a loss.
-        </li>
-        <li>
-          <strong>Habit.</strong> If cheap backloads become regular, they must be in your lane maths. Otherwise the outbound customer is paying
-          for a return you are also selling.
-        </li>
-      </ul>
 
       <h2>Know when to walk away</h2>
       <p>A simple rule set, using the numbers above:</p>

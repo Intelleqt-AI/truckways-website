@@ -14,10 +14,7 @@ const nextConfig = {
       { source: '/get-started', destination: `${APP}/signup?ref=site-redirect`, permanent: false },
       { source: '/signup', destination: `${APP}/signup?ref=site-redirect`, permanent: false },
       { source: '/login', destination: `${APP}/login`, permanent: false },
-      // TODO: point at `${APP}/demo?ref=website` once truckwyas-frontend #123 is
-      // deployed (flip DEMO_DEEP_LINK_LIVE in lib/site.ts at the same time).
-      // Until then the login page's "View demo" button opens the demo company.
-      { source: '/demo', destination: `${APP}/login?ref=site-redirect`, permanent: false },
+      { source: '/demo', destination: `${APP}/demo?ref=website`, permanent: false },
       // Legacy v0 routes
       { source: '/dashboard', destination: '/', permanent: true },
       { source: '/dashboard/:path*', destination: '/', permanent: true },
