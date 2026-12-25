@@ -106,7 +106,7 @@ export default function DebtorsPage() {
             <FeatureRow
               title="Reminders in three tones"
               body="Send a reminder from any overdue invoice. Its tone, gentle, firm or final, follows how late the invoice is and how many reminders went before. You see a preview first, and nothing is sent on its own."
-              points={['Gentle before the due date', 'Firm once it is overdue, or after one reminder', 'Final after 30 days overdue, or after three reminders']}
+              points={['Gentle before the due date', 'Firm once it is overdue', 'Final only after an earlier reminder, once 30 days overdue or three reminders sent']}
             >
               <Stage label="Needs you: overdue invoices, largest first, each with the customer, amount, days late and a Chase button, above the debtors age strip.">
                 <NeedsYouCard />

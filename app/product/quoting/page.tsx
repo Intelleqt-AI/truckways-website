@@ -16,8 +16,8 @@ import { graph, breadcrumbSchema, faqSchema } from '../../../lib/schema';
 const PATH = '/product/quoting';
 export const metadata = pageMeta({
   path: PATH,
-  title: 'Transport quote software for South Africa',
-  description: `Price every load from this month's FIASA diesel, ${FACTS.tollPlazas} SANRAL toll plazas by class, border fees and your rates, and a Caution flag under a 12% margin.`,
+  title: 'Transport quoting software South Africa',
+  description: `Price every load from this month's FIASA diesel, tolls by class, border fees and your rates, per load or per tonne.`,
   og: 'quoting',
   ogAlt: "TruckWys quoting: quote from real costs, not last year's rate.",
 });
@@ -37,7 +37,7 @@ const FAQ: QA[] = [
   {
     id: 'quoting-etolls',
     q: 'Are Gauteng e-tolls included?',
-    a: 'No. Road users stopped paying Gauteng e-tolls on 11 April 2024, so they are left out. Only SANRAL mainline plazas are priced.',
+    a: 'No. Road users stopped paying Gauteng e-tolls on 11 April 2024, so they are left out. Toll plazas and ramps on the national toll roads are priced.',
   },
   {
     id: 'quoting-override',
@@ -54,10 +54,10 @@ export default function QuotingPage() {
       <FeatureHero
         crumbs={CRUMBS}
         page="quoting"
-        eyebrow="Quoting"
+        eyebrow="Transport quoting software"
         a="Price what it costs,"
         b="not last year's rate."
-        lead="Pick the customer, truck and route. TruckWys adds up diesel, tolls, allowance and your rate, and flags a quote under a 12% margin before you send it."
+        lead="Pick the customer, truck and route. TruckWys adds up diesel, tolls, allowance and your rate, and flags a quote under your target margin before you send it."
         frame={
           <Stage photo="n1-midrand" label="The TruckWys quote builder for a Johannesburg to Durban load: the typed description, the filled form and the cost breakdown with fuel, tolls, driver allowance and base rate adding up to the quote price.">
             <div className="cq">
@@ -75,8 +75,8 @@ export default function QuotingPage() {
           <SectionHeader id="answers-h" a="What it answers." b="Before you send a price." />
           <Answers
             items={[
-              { q: 'What does this load cost me?', fig: rand(QUOTE.costs), note: `${QUOTE.from} to ${QUOTE.to}, before your margin`, a: 'Diesel, tolls, cross-border fees and driver allowance, line by line, for the truck you pick.' },
-              { q: 'Am I charging enough?', fig: `${QUOTE.marginPct}%`, note: 'margin at the suggested price', a: 'A "Caution" flag under a 12% margin and "At risk" under 5%, with the increase in rand that gets it back to 10%.' },
+              { q: 'What does this load cost me?', fig: rand(QUOTE.costs), note: `${QUOTE.from} to ${QUOTE.to}, before your margin`, a: 'Diesel, tolls, cross-border fees and driver nights, line by line, for the truck you pick.' },
+              { q: 'Am I charging enough?', fig: `${QUOTE.marginPct}%`, note: 'margin at the suggested price', a: 'A flag when the price is below your costs or under your target margin (10% unless you set another), with the price that gets you there.' },
               { q: 'Will they accept?', fig: `${PIPELINE.winRate}%`, note: 'win rate on your quotes board', a: 'Your customer accepts or declines from a link, and the quote moves to Accepted or Declined on your board.' },
             ]}
           />
@@ -130,17 +130,24 @@ export default function QuotingPage() {
           <Split id="spec-h" a="In the product today." line="Each line below is live now, on the one plan.">
             <DL
               rows={[
-                ['Tolls', `${FACTS.tollPlazas} SANRAL mainline plazas on the N1, N2, N3, N4, N17 and R30, by class 1 to 4, at the tariffs effective 1 March 2026, named plaza by plaza. Excl. VAT. Gauteng e-tolls are left out: they ended in April 2024.`],
-                ['Driver allowance', 'At your own rates, on its own line. No bargaining council tables are built in.'],
+                ['Tolls', `${FACTS.tollPlazas[0].toUpperCase() + FACTS.tollPlazas.slice(1)} South African plazas and ramps on the N1, N2, N3, N4, N17 and R30, by class 1 to 4, at the tariffs effective 1 March 2026, named plaza by plaza. Excl. VAT. Gauteng e-tolls are left out: they ended in April 2024.`],
+                ['Driver nights', `Nights away times your own rate. No rate set? The NBCRFLI minimum is used: ${FACTS.nightAllowance.sa} a night in South Africa, ${FACTS.nightAllowance.crossBorder} on cross-border trips (from ${FACTS.nightAllowance.effective}). You can change the figure on any quote.`],
+                ['Per tonne', 'Price per load, or set a rate per tonne with a minimum per load. The invoice uses the tonnes carried. Volume contracts draw down load by load.'],
+                ['Fuel price clause', 'The quote can say that if the official diesel price moves more than 5% (you choose the figure) before the trip, the fuel part changes by the same amount, up or down, and the invoice follows.'],
                 ['Rate per km', 'A base rate per vehicle type, editable on every quote.'],
                 ['Trip', 'One way by default. Switch to round and the distance costs double, labelled on the quote.'],
-                ['Cross-border', 'Border, permit and foreign toll fees for Botswana, Namibia, Lesotho, Eswatini and Mozambique, on their own line. Switch cross-border work on in your company settings.'],
+                ['Cross-border', `Border, permit and foreign road charges for ${FACTS.crossBorder}, on their own lines. Figures without a confirmed published tariff are marked as estimates for you to check. Switch cross-border work on in your company settings.`],
                 ['Valid until', 'A validity date on every quote.'],
                 ['Your customer', 'A link to accept or decline, shared by copy or WhatsApp, and a PDF with your logo and details.'],
                 ['Typed quotes', 'Type or say the load in plain words and the form fills. A language model reads the words; the price comes from your costs.'],
-                ['Win chance', 'After about 40 quote outcomes, with both wins and losses, a trained model estimates your chance of winning at the suggested price.'],
+                ['Win chance', `A percentage needs ${FACTS.winChance.won} won and ${FACTS.winChance.lost} lost quotes to learn from. Until then, on lanes with enough history, it says Likely, Even chance or Less likely.`],
               ]}
             />
+            <p style={{ marginTop: 20 }}>
+              Try the sums free: <a className="ulink" href="/tools/load-profit-calculator">load profit</a>,{' '}
+              <a className="ulink" href="/tools/truck-toll-calculator">tolls</a> and{' '}
+              <a className="ulink" href="/tools/fuel-surcharge-calculator">fuel surcharge</a>.
+            </p>
           </Split>
         </div>
       </section>

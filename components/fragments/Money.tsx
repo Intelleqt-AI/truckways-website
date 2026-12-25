@@ -1,4 +1,4 @@
-import { CircleCheck, Info, ChevronRight, Paperclip, MessageSquareText, Database } from 'lucide-react';
+import { CircleCheck, Info, ChevronRight, Paperclip, MessageSquareText } from 'lucide-react';
 import {
   INVOICE, OVERDUE, LANES, FLEET_AVG_PER_KM, FINDINGS, KPIS, OVER_60, COPILOT, COMPANY, AGEING,
 } from '../../content/demo-data';
@@ -161,10 +161,6 @@ export function CopilotPanel({ float }: { float?: boolean }) {
         <div className="cop__a">
           <b>{COPILOT.answerLead}</b>
           {COPILOT.answerDetail}
-        </div>
-        <div className="cop__src">
-          <Database strokeWidth={S} aria-hidden="true" />
-          {COPILOT.source}
         </div>
         <div className="cop__actions">
           <span className="tw-btn tw-btn--sm">View invoice</span>

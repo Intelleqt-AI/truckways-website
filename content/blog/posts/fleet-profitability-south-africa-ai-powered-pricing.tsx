@@ -3,20 +3,20 @@ import { A, type Post } from '../types';
 
 const post: Post = {
   slug: 'fleet-profitability-south-africa-ai-powered-pricing',
-  h1: { a: 'How to price loads for profit.', b: 'Floors, lanes and when to say no.' },
-  title: 'How to price loads for profit: floors, lanes and when to say no',
-  seoTitle: 'Freight pricing strategy: how to price loads',
+  h1: { a: 'Return loads.', b: 'What to charge on the way home.' },
+  title: 'Return load rates: how to price a backload',
+  seoTitle: 'Return load rates: how to price a backload',
   description:
-    'A freight pricing strategy for SA hauliers: a minimum rate per lane, which lanes and customers pay, how to price backloads and when to walk away.',
+    'What to charge for a return load: the extra cost it really adds, your walk-away price, waiting time, and the floor for the lane out.',
   summary:
-    'Set a floor for every lane, find out which lanes and customers really make money, price backloads on the extra cost they add, and know when to say no.',
+    'Price a backload on the extra cost it adds, then make sure the lane out still pays for itself.',
   category: 'Pricing',
-  keyword: 'freight pricing strategy',
+  keyword: 'return load rates',
   published: '2026-01-06',
-  reviewed: '2026-10-01',
+  reviewed: '2026-12-25',
   readingMinutes: 6,
   related: { href: '/product/quoting', label: 'How TruckWys prices each quote from your costs' },
-  sources: [SRC.citizenSep, SRC.dmprSep, SRC.sanralBooklet],
+  sources: [SRC.fiasa, SRC.dmprSep, SRC.sanralBooklet],
   faq: [
     {
       q: 'What is the minimum rate I should charge for a load?',
@@ -38,16 +38,43 @@ const post: Post = {
   body: (
     <>
       <p>
-        A pricing strategy for a small haulier comes down to a few decisions: the lowest rate you will accept on each lane, which lanes and
-        customers deserve your trucks, what a backload is worth, and when to walk away. Get those right and each quote becomes a quick
-        calculation rather than a guess.
+        A return load is worth more than nothing as soon as it pays more than the extra it costs to carry. That walk-away figure is
+        usually low, which is why backloads get given away. Know it, ask more than it, and keep the outbound rate able to stand on its own.
       </p>
       <p>
-        This guide is about those decisions. For building a single quote line by line, see{' '}
-        <a href="/blog/how-to-quote-freight-rates-south-africa-ai">how to quote a transport load</a>. For the cost figure everything here
-        starts from, see <a href="/blog/sa-fleet-operators-real-cost-per-kilometre">your truck&apos;s real cost per kilometre</a>. All figures
-        below are example inputs, not benchmarks.
+        All figures below are example inputs, not benchmarks. To test a real load, use the{' '}
+        <a href="/tools/load-profit-calculator">load profit calculator</a>, and see{' '}
+        <a href="/blog/how-to-quote-freight-rates-south-africa-ai">how to quote a transport job</a> for the line-by-line quote.
       </p>
+
+      <h2>Price backloads on the extra cost they add</h2>
+      <p>
+        Once a truck has delivered, the trip home happens anyway. Its fixed costs and the tolls are already on the outbound load. So the
+        question for a backload is: how much more does it cost to come home loaded than empty?
+      </p>
+      <div className="b-calc">
+        <p>Example: 400 km home. Loaded 46 L per 100 km, empty 38 L per 100 km (example inputs)</p>
+        <p>Extra diesel: 400 km × 0,08 L/km = 32 L × R&nbsp;30,66 = R&nbsp;981,12</p>
+        <p>+ extra allowance for loading time (example) R&nbsp;350,00</p>
+        <p>
+          Extra cost of the backload = <strong>R&nbsp;1&nbsp;331,12</strong>
+        </p>
+      </div>
+      <p>
+        Anything above about R&nbsp;1&nbsp;332 adds to the profit on that round trip. That is your walk-away point, not your asking price:
+        quote a normal rate for the lane and negotiate down only if you must. Two traps:
+      </p>
+      <ul>
+        <li>
+          <strong>Waiting.</strong> If the backload means a day standing, that is a day the truck cannot earn. Price in at least a day of
+          fixed-cost recovery: with the cost guide&apos;s example of R&nbsp;81&nbsp;600 a month over 22 working days, that is
+          R&nbsp;3&nbsp;709,09, which turns a cheap backload into a loss.
+        </li>
+        <li>
+          <strong>Habit.</strong> If cheap backloads become regular, they must be in your lane maths. Otherwise the outbound customer is paying
+          for a return you are also selling.
+        </li>
+      </ul>
 
       <h2>Set a floor for every lane</h2>
       <p>
@@ -55,21 +82,21 @@ const post: Post = {
         distance and the chance of a backload differ.
       </p>
       <p>
-        Start from your cost per kilometre driven. Our cost guide works out <strong>R&nbsp;24,82 per km</strong> before tolls for an example
-        interlink, with diesel at the September 2026 inland price of R&nbsp;30,05 a litre for 50 ppm (<A s={SRC.citizenSep}>The Citizen</A>).
+        Start from your cost per kilometre driven. Our cost guide works out <strong>R&nbsp;25,10 per km</strong> before tolls for an example
+        interlink, with diesel at the December 2026 inland price of R&nbsp;30,66 a litre for 50 ppm (<A s={SRC.fiasa}>FIASA</A>).
         Then count the kilometres the job really makes you drive, not the kilometres on the delivery note.
       </p>
       <div className="b-calc">
         <p>Example lane: 400 km each way, no backload, so 800 km driven</p>
-        <p>800 km × R&nbsp;24,82 = R&nbsp;19&nbsp;856,00</p>
+        <p>800 km × R&nbsp;25,10 = R&nbsp;20&nbsp;080,00</p>
         <p>+ tolls both ways, excl. VAT (example) R&nbsp;1&nbsp;600,00 + driver allowance (example) R&nbsp;700,00</p>
         <p>
-          Floor = <strong>R&nbsp;22&nbsp;156,00</strong>, or R&nbsp;55,39 per loaded km
+          Floor = <strong>R&nbsp;22&nbsp;380,00</strong>, or R&nbsp;55,95 per loaded km
         </p>
       </div>
       <p>
         This is a full-cost floor: it includes the finance, insurance and wages the truck carries whether it moves or not. Add your margin on
-        top. For a 12% margin on the price, divide by 0,88: R&nbsp;22&nbsp;156 ÷ 0,88 = R&nbsp;25&nbsp;177,27 excl. VAT. Use your own
+        top. For a 12% margin on the price, divide by 0,88: R&nbsp;22&nbsp;380 ÷ 0,88 = R&nbsp;25&nbsp;431,82 excl. VAT. Use your own
         figures; the empty-return diesel is a little lower than this simple version assumes, which the quoting guide shows.
       </p>
 
@@ -90,10 +117,10 @@ const post: Post = {
           </tr>
         </thead>
         <tbody>
-          <tr><td>Lane 1</td><td>R&nbsp;33,50</td><td>R&nbsp;26,82</td><td>R&nbsp;6,68</td><td>19,9%</td></tr>
-          <tr><td>Lane 2</td><td>R&nbsp;29,00</td><td>R&nbsp;26,02</td><td>R&nbsp;2,98</td><td>10,3%</td></tr>
-          <tr><td>Lane 3</td><td>R&nbsp;26,40</td><td>R&nbsp;25,72</td><td>R&nbsp;0,68</td><td>2,6%</td></tr>
-          <tr><td>Lane 4</td><td>R&nbsp;24,10</td><td>R&nbsp;26,42</td><td>−R&nbsp;2,32</td><td>−9,6%</td></tr>
+          <tr><td>Lane 1</td><td>R&nbsp;33,50</td><td>R&nbsp;27,10</td><td>R&nbsp;6,40</td><td>19,1%</td></tr>
+          <tr><td>Lane 2</td><td>R&nbsp;29,00</td><td>R&nbsp;26,30</td><td>R&nbsp;2,70</td><td>9,3%</td></tr>
+          <tr><td>Lane 3</td><td>R&nbsp;26,40</td><td>R&nbsp;26,00</td><td>R&nbsp;0,40</td><td>1,5%</td></tr>
+          <tr><td>Lane 4</td><td>R&nbsp;24,10</td><td>R&nbsp;26,70</td><td>−R&nbsp;2,60</td><td>−10,8%</td></tr>
         </tbody>
       </table>
       <p>
@@ -109,35 +136,6 @@ const post: Post = {
         <a href="/blog/hidden-profit-leaks-south-african-fleet-operators">where transport businesses lose money</a> covers the cost of slow
         payment.
       </p>
-
-      <h2>Price backloads on the extra cost they add</h2>
-      <p>
-        Once a truck has delivered, the trip home happens anyway. Its fixed costs and the tolls are already on the outbound load. So the
-        question for a backload is: how much more does it cost to come home loaded than empty?
-      </p>
-      <div className="b-calc">
-        <p>Example: 400 km home. Loaded 46 L per 100 km, empty 38 L per 100 km (example inputs)</p>
-        <p>Extra diesel: 400 km × 0,08 L/km = 32 L × R&nbsp;30,05 = R&nbsp;961,60</p>
-        <p>+ extra allowance for loading time (example) R&nbsp;350,00</p>
-        <p>
-          Extra cost of the backload = <strong>R&nbsp;1&nbsp;311,60</strong>
-        </p>
-      </div>
-      <p>
-        Anything above about R&nbsp;1&nbsp;312 adds to the profit on that round trip. That is your walk-away point, not your asking price:
-        quote a normal rate for the lane and negotiate down only if you must. Two traps:
-      </p>
-      <ul>
-        <li>
-          <strong>Waiting.</strong> If the backload means a day standing, that is a day the truck cannot earn. Price in at least a day of
-          fixed-cost recovery: with the cost guide&apos;s example of R&nbsp;81&nbsp;600 a month over 22 working days, that is
-          R&nbsp;3&nbsp;709,09, which turns a cheap backload into a loss.
-        </li>
-        <li>
-          <strong>Habit.</strong> If cheap backloads become regular, they must be in your lane maths. Otherwise the outbound customer is paying
-          for a return you are also selling.
-        </li>
-      </ul>
 
       <h2>Know when to walk away</h2>
       <p>A simple rule set, using the numbers above:</p>
@@ -198,7 +196,7 @@ const post: Post = {
         </li>
         <li>
           <strong>Win chance.</strong> A statistical model can estimate the chance of winning at a given price from your own history. With
-          little data it is noisy, so TruckWys only shows it once there are about 40 won and lost outcomes.
+          little data it is noisy, so TruckWys only shows it once there are 200 won and 200 lost quotes to learn from.
         </li>
         <li>
           <strong>Drafting and questions.</strong> A language model can draft a quote from a plain sentence or answer questions about your own

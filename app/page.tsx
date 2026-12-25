@@ -15,13 +15,15 @@ import { QuoteCard, N3Tolls } from '../components/fragments/Quote';
 import {
   InvoiceRow, NeedsYouCard, LaneRanking, Findings, Stats,
 } from '../components/fragments/Money';
+import { TOOL_LINKS } from '../lib/tools/list';
+import '../components/tools/tools.css';
 import { FACTS, PRICE, FEE_LINE, NO_VAT, CANCELLATION } from '../lib/facts';
 import { signupUrl, jsonLd, SITE_URL, DEMO_LINE, OG_BASE } from '../lib/site';
 import { graph, softwareSchema, offerSchema, faqSchema } from '../lib/schema';
 import { FEE_EXAMPLE } from '../content/demo-data';
 import { rand } from '../lib/format';
 
-const TITLE = 'TruckWys: quoting, invoicing and debtors for SA transporters';
+const TITLE = 'TruckWys: trucking software for South African fleets';
 const DESCRIPTION =
   "Load-to-cash software for South African transporters. Price loads from FIASA diesel and SANRAL tolls, invoice on delivery and chase what's owed.";
 
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
 
 
 const FACTS_ROW = [
-  { fig: String(FACTS.tollPlazas), label: 'SANRAL mainline toll plazas, priced by vehicle class at 2026 tariffs' },
+  { fig: FACTS.tollPlazasShort, label: 'South African toll plazas and ramps, priced by vehicle class at 2026 tariffs' },
   { fig: String(FACTS.reports), label: 'Reports, all reconciled to your invoices, payments and expenses' },
   { fig: String(FACTS.roles.length), label: 'User roles, with unlimited users on one plan' },
   { fig: '0,25%', label: 'Only on loads that deliver. Nothing on quotes you lose.' },
@@ -50,7 +52,7 @@ const FACTS_ROW = [
 const STEPS = [
   {
     title: 'Quote from real costs',
-    body: `This month's FIASA diesel, the ${FACTS.tollPlazas} SANRAL mainline plazas at your truck's class, border fees, allowance and your rate, with a warning in rand when a quote is below cost.`,
+    body: `This month's FIASA diesel, tolls at your truck's class, border fees, driver nights and your rate, per load or per tonne, with a warning in rand when a quote is below cost.`,
     href: '/product/quoting',
     link: 'How quoting works',
   },
@@ -75,7 +77,7 @@ const STEPS = [
 ];
 
 const CARDS = [
-  { icon: Calculator, name: 'Quoting', line: 'Priced from diesel, tolls and your costs', href: '/product/quoting', fact: `FIASA diesel · ${FACTS.tollPlazas} toll plazas` },
+  { icon: Calculator, name: 'Quoting', line: 'Priced from diesel, tolls and your costs', href: '/product/quoting', fact: `FIASA diesel · ${FACTS.tollPlazasShort} toll plazas` },
   { icon: Receipt, name: 'Invoicing', line: 'Raised when the load delivers', href: '/product/invoicing', fact: '15% VAT · EFT reference' },
   { icon: Users, name: 'Debtors', line: 'Who owes you, and reminders after a preview', href: '/product/debtors', fact: 'By age · statements' },
   { icon: FileBarChart, name: 'Reports', line: 'P&L, VAT and margin by lane', href: '/product/reports', fact: `${FACTS.reports} reports · CSV export` },
@@ -87,7 +89,7 @@ const CARDS = [
 const FAQ: QA[] = [
   { id: 'tms', q: 'Is TruckWys a TMS?', a: 'No. It does not dispatch, route or schedule. It works next to your TMS, your spreadsheets and your tracking, and handles the money on each load.' },
   { id: 'try', q: 'Can I try it first?', a: `Yes. Open the demo: a working company with its quotes, invoices and reports. ${DEMO_LINE}` },
-  { id: 'prices', q: 'Where do diesel and toll prices come from?', a: `Diesel from FIASA, inland or coastal. Tolls from the SANRAL tariffs effective 1 March 2026, for ${FACTS.tollPlazas} mainline plazas, by vehicle class.` },
+  { id: 'prices', q: 'Where do diesel and toll prices come from?', a: `Diesel from FIASA, inland or coastal. Tolls from the SANRAL tariffs effective 1 March 2026, for ${FACTS.tollPlazas} South African plazas and ramps, by vehicle class.` },
   { id: 'cartrack', q: 'Does it work with Cartrack?', a: 'Yes. Connect with your Cartrack API username and password (in Fleetweb under Settings, API Settings), not your normal login, and vehicle location, speed and ignition status flow in. CtrlFleet connects too.' },
   // Q11 (data pooling wording) is held until the owner approves it.
   {
@@ -130,6 +132,21 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* 1c. Free tools. */}
+      <section className="sec" aria-labelledby="tools-h">
+        <div className="wrap">
+          <SectionHeader id="tools-h" a="Free tools." b="No sign-up." />
+          <div className="toolcards">
+            {TOOL_LINKS.slice(0, 3).map((t) => (
+              <a key={t.href} href={t.href} className="toolcard">
+                <h3>{t.name}</h3>
+                <p>{t.line}</p>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -235,11 +252,11 @@ export default function Home() {
             <ul className="sa__rows list-reset reveal">
               <li>
                 Tolls go into the quote excl. VAT, because you claim the VAT back.
-                <span>The {FACTS.tollPlazas} SANRAL mainline plazas on the N1, N2, N3, N4, N17 and R30, at your truck&apos;s class.</span>
+                <span>{FACTS.tollPlazas[0].toUpperCase() + FACTS.tollPlazas.slice(1)} plazas and ramps on the N1, N2, N3, N4, N17 and R30, at your truck&apos;s class.</span>
               </li>
               <li>
                 Border, permit and foreign toll fees for SADC loads.
-                <span>Botswana, Namibia, Lesotho, Eswatini and Mozambique.</span>
+                <span>{FACTS.crossBorder}.</span>
               </li>
               <li>
                 R&nbsp;20&nbsp;505,65 and 5&nbsp;Apr&nbsp;2026, not $20,505.65 and 04/05/26.

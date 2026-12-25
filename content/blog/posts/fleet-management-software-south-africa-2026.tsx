@@ -22,7 +22,7 @@ const post: Post = {
   category: 'Running the business',
   keyword: 'fleet management software South Africa',
   published: '2026-02-05',
-  reviewed: '2026-10-01',
+  reviewed: '2026-12-25',
   readingMinutes: 5,
   related: { href: '/integrations', label: 'What TruckWys connects to' },
   sources: [S.popia, S.awsRegions, SRC.sanralPoster, SRC.sarsVat, SRC.nbcrfli],

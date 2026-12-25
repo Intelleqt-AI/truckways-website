@@ -15,9 +15,9 @@ const S = {
 
 const post: Post = {
   slug: 'invoice-factoring-vs-ai-cash-advances-sa-transport',
-  h1: { a: 'Invoice factoring, explained.', b: 'And the other ways to get paid sooner.' },
+  h1: { a: 'Invoice factoring', b: 'for transport companies.' },
   title: 'Invoice factoring and other ways to get paid sooner: a guide for South African transporters',
-  seoTitle: 'Invoice factoring in South Africa for hauliers',
+  seoTitle: 'Invoice factoring for transport companies SA',
   description:
     'Invoice factoring, discounting, single-invoice and supply-chain finance for SA transporters: how fees work, how to compare the cost, and contract traps.',
   summary:

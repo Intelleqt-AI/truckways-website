@@ -29,13 +29,16 @@ const CRUMBS = [
 
 /** Where TruckWys does not use a model: each one is a rule or a formula (same input, same answer). */
 const RULES = [
-  { t: 'Tolls', d: `The SANRAL tariff for each of the ${FACTS.tollPlazas} mainline plazas on the route, at the truck's class, excl. VAT.` },
+  { t: 'Tolls', d: "The published tariff for each toll plaza and ramp on the route, at the truck's class, excl. VAT." },
   { t: 'Diesel', d: "This month's FIASA price, inland or coastal, for the litres the trip needs." },
   { t: 'VAT', d: '15% on the invoice, worked out from the charges. Never estimated.' },
-  { t: 'The margin warning', d: 'A "Caution" flag under a 12% margin and "At risk" under 5%, with the increase in rand that gets it back to 10%.' },
+  { t: 'The margin warning', d: 'A flag when the price is below your costs or under your target margin (10% unless you set another), with the price that gets you there.' },
   { t: 'Reminders', d: 'Fixed templates in three tones, gentle, firm and final. You send each one after a preview.' },
   { t: 'Payment risk profile', d: 'A formula: how often a customer pays late, how late, and how much they owe you now.' },
 ];
+
+const DATA_ANSWER =
+  'The language models come from OpenAI and Anthropic, outside South Africa. To answer, Copilot sends them your question and a summary of your company’s records, which can include customer contact details, driver details, quotes and invoices. A typed or spoken load is sent to be read. Under our agreements with them, your data is not used to train their models. Our own win chance model does learn from your won and lost quotes.';
 
 const FAQ: QA[] = [
   {
@@ -50,23 +53,22 @@ const FAQ: QA[] = [
   },
   {
     id: 'ai-data',
-    q: 'Is my data used to train the models?',
-    a: 'No. The language models come from Anthropic and OpenAI. Under our agreements with them, your data is not used to train their models, and only the data a request needs is sent.',
+    q: 'Where does my data go?',
+    a: DATA_ANSWER,
     rich: (
       <>
-        No. The language models come from Anthropic and OpenAI. Under our agreements with them, your data is not used to train their
-        models, and only the data a request needs is sent. Section 6 of our{' '}
+        {DATA_ANSWER} Section 6 of our{' '}
         <a className="ulink" href="/privacy">
           Privacy Policy
         </a>{' '}
-        has the detail.
+        covers this.
       </>
     ),
   },
   {
     id: 'ai-win',
     q: 'Why does win chance say it needs more outcomes?',
-    a: 'It is trained on your own quotes. Until about 40 of them are marked won or lost, with both wins and losses, it shows how many outcomes it still needs instead of guessing.',
+    a: `A percentage needs ${FACTS.winChance.won} won and ${FACTS.winChance.lost} lost quotes to learn from. Until then you see Likely, Even chance or Less likely on lanes with enough to compare with, not a percentage. It learns from won and lost quotes.`,
   },
 ];
 
@@ -83,7 +85,7 @@ export default function AiPage() {
         b="You sign off."
         lead="TruckWys uses a model in three places: Copilot, a load you type in plain words, and your win chance. The price, the tolls and the VAT never come from a model."
         frame={
-          <Stage photo="n1-midrand" label="Copilot answering who owes the most right now from the company's invoices, with the source and buttons to view the invoice or draft a reminder.">
+          <Stage photo="n1-midrand" label="Copilot answering who owes the most right now from the company's invoices, with buttons to view the invoice or draft a reminder.">
             <div className="b-aistage">
               <CopilotPanel />
             </div>
@@ -102,8 +104,8 @@ export default function AiPage() {
           {/* R7: Copilot is the hero's screen; here it is one line, and two rows for the other two jobs. */}
           <div className="b-modelnote b-modelnote--top" id="copilot">
             <p>
-              <b>Copilot.</b> Ask about cash, quotes or your fleet in plain words. It answers from your own company&apos;s data, shows where
-              the answer came from, and drafts quotes and customers for you to confirm. Nothing is sent on its own.
+              <b>Copilot.</b> Ask about cash, quotes or your fleet in plain words. It answers from your own company&apos;s data and drafts
+              quotes and customers for you to confirm. Nothing is sent on its own.
             </p>
           </div>
           <div className="b-rows">
@@ -126,8 +128,8 @@ export default function AiPage() {
               flip
               id="win-chance"
               title="Win chance"
-              body="After about 40 quote outcomes, with both wins and losses, a trained model estimates your chance of winning at the suggested price. Until then, it shows how many outcomes it still needs."
-              points={['Trained on your own won and lost quotes', 'Shown under the price, not in it']}
+              body={`A trained model estimates your chance of winning at the suggested price. A percentage needs ${FACTS.winChance.won} won and ${FACTS.winChance.lost} lost quotes to learn from. Until then it says Likely, Even chance or Less likely on lanes with enough to compare with.`}
+              points={['Learns from won and lost quotes', 'Shown under the price, not in it']}
             >
               <Stage label="A quote's cost breakdown: fuel, tolls, driver allowance, base rate and markup, the quote price, then costs, margin and the win chance at that price.">
                 <CostBreakdown />

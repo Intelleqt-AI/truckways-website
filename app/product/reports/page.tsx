@@ -61,7 +61,7 @@ export default function ReportsPage() {
         eyebrow="Reports and insights"
         a="P&L, margin by lane"
         b="and output VAT."
-        lead="Profit, margin per kilometre on every lane and the VAT you charged, from your own invoices, payments and approved expenses, so every report agrees with the others."
+        lead="Profit, margin per kilometre on every lane and your output VAT, from your own invoices, payments and expenses, so every report agrees with the others."
         frame={
           <Stage photo="n3-gillitts" label="The reports library: nine reports, each with the question it answers, a 12-month figure and the latest entry.">
             <ReportsIndex />
@@ -74,7 +74,7 @@ export default function ReportsPage() {
           <SectionHeader id="answers-h" a="What it answers." b="Before year end." />
           <Answers
             items={[
-              { q: 'Did we make money this month?', fig: `${num(SEP_MARGIN, 1)}%`, note: 'net margin, September 2026', a: 'Profit and loss by month, with gross and net margin, on a cash basis.' },
+              { q: 'Did we make money this month?', fig: `${num(SEP_MARGIN, 1)}%`, note: 'net margin, September 2026', a: 'Profit and loss by month, with gross and net margin, on a cash or invoiced basis.' },
               { q: 'Which lanes pay?', fig: `${rand(LANES[0].perKm, { cents: true })}/km`, note: `${LANES[0].lane}, the best lane`, a: 'Revenue per kilometre by lane against your fleet average, with how many trips each lane has.' },
               { q: 'How much VAT did we charge?', fig: rand(VAT_ROWS[2].vat), note: `output VAT, ${VAT_ROWS[2].m}`, a: 'Output VAT by month, on the invoice or payments basis, for your VAT return.' },
             ]}
@@ -90,13 +90,13 @@ export default function ReportsPage() {
             id="detail-h"
             a={`${FACTS.reports} reports.`}
             b="One set of numbers."
-            line="Every report is built from the same invoices, payments and approved expenses, and names its basis and period."
+            line="Every report is built from the same invoices, payments and expenses, and names its basis and period."
           />
           <div className="b-rows">
             <FeatureRow
               title="Profit and loss, month by month"
               body="Revenue, direct costs, gross profit, overheads and net profit, for this month, a quarter, a year or any dates you choose."
-              points={['Cash basis, excl. VAT', 'Only approved expenses count as costs', 'Export CSV or print']}
+              points={['Cash or invoiced basis, excl. VAT', 'Costs exclude the input VAT you can claim', 'Export CSV or print']}
             >
               <div className="b-pnlmore">
                 <Stage label="Profit and loss for three months, totals only: sales, total direct costs, gross profit and margin, total overheads, net profit and net margin, with a total column.">
@@ -116,7 +116,7 @@ export default function ReportsPage() {
             <FeatureRow
               flip
               title="A VAT report that checks itself"
-              body="Output VAT by month, on the invoice or payments basis. It checks that excl. VAT plus output VAT equals the total incl. VAT. Input VAT is not captured on expenses yet, so it shows what you charged, not what you owe."
+              body="Output VAT by month, on the invoice or payments basis. It checks that excl. VAT plus output VAT equals the total incl. VAT. It also shows input VAT from the tax code on each expense, and the net of the two."
               points={['Invoice basis or payments basis', 'Invoice count per month', 'Export CSV for your VAT return']}
             >
               <Stage label="VAT report on the invoice basis for three months: invoices, amount excluding VAT, output VAT and amount including VAT, with a check line.">
@@ -172,9 +172,9 @@ export default function ReportsPage() {
               rows={[
                 ['Reports', FACTS.reportNames.join(', ')],
                 ['Periods', 'This month, last month, 3, 6 or 12 months, year to date or custom dates.'],
-                ['Basis', 'Every report names its basis and period. P&L on a cash basis; VAT on the invoice or payments basis.'],
+                ['Basis', 'Every report names its basis and period. P&L on a cash or invoiced basis; VAT on the invoice or payments basis.'],
                 ['Export', 'CSV and print on every report.'],
-                ['Expenses', 'Add an expense, attach it to a truck and approve it: fuel, tolls, maintenance, driver cost, insurance, overhead or other. Only approved expenses count in profit and loss.'],
+                ['Expenses', 'Add an expense, attach it to a truck and approve it: fuel, tolls, maintenance, driver cost, insurance, overhead or other. On the cash basis only approved expenses count; on the invoiced basis, every expense that is not rejected.'],
               ]}
             />
           </Split>

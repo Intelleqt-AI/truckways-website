@@ -7,15 +7,19 @@
 export type Source = { readonly name: string; readonly url: string };
 
 export const SRC = {
+  fiasa: {
+    name: 'FIASA: fuel prices, current and past (wholesale list prices)',
+    url: 'https://fuelsindustry.org.za/consumer-information/fuel-prices-current-past/',
+  },
+  levyReliefDec: {
+    name: 'SARS, 6 Nov 2026: temporary fuel levy relief, 2 December 2026 to 5 January 2027 (notice R.8156)',
+    url: 'https://www.sars.gov.za/wp-content/uploads/2026/Legal-LSec-CE-TA-2026-85-R8156-GG-55680-Sch1-P5A-1-5a-188-Fuel-levy-relief-petrol-and-diesel-from-2-Dec-2026-to-5-Jan-2027-6-November-2026.pdf',
+  },
   dmprSep: {
     name: 'DMPR media statement: fuel price adjustments effective 2 September 2026',
     url: 'https://www.dmpr.gov.za/Media-Centre/ArtMID/1168/ArticleID/1030/MEDIA-STATEMENT-FUEL-PRICE-ADJUSTMENTS-EFFECTIVE-FROM-THE-2ND-OF-SEPTEMBER-2026',
   },
   dmprPrices: { name: 'DMPR: fuel prices (monthly price documents)', url: 'https://www.dmpr.gov.za/Branches/Petroleum-Resources/Fuel-Prices' },
-  citizenSep: {
-    name: 'The Citizen, 31 Aug 2026: petrol and diesel prices for September',
-    url: 'https://www.citizen.co.za/motoring/petrol-and-diesel-september-heres-what-youll-pay/',
-  },
   sanralPoster: {
     name: 'SANRAL toll tariffs 2026 poster (Government Gazette 54087 and 54088)',
     url: 'https://www.nra.co.za/uploads/17/SANRAL%20Toll%20Tariff%202026%20A3%20Poster%20v2.pdf',
@@ -35,7 +39,7 @@ export const SRC = {
     name: 'SARS: Budget 2026 frequently asked questions (fuel levies)',
     url: 'https://www.sars.gov.za/about/sars-tax-and-customs-system/budget/budget-2026-frequently-asked-questions/',
   },
-  rafLevy: { name: 'Freight News: Road Accident Fund levy amendments', url: 'https://www.freightnews.co.za/article/road-accident-fund-raf-levy-tariff-amendments' },
+  rafLevy: { name: 'Freight News: Road Accident Fund levy amendments', url: 'https://freightnews.co.za/article/road-accident-fund-raf-levy-tariff-amendments' },
   levyRelief: {
     name: 'National Treasury, 28 Apr 2026: extension of short-term fuel price relief',
     url: 'https://www.gov.za/news/media-statements/national-treasury-extension-short-term-relief-measures-address-fuel-price',
@@ -53,7 +57,7 @@ export const SRC = {
     url: 'https://www.resbank.co.za/en/home/publications/publication-detail-pages/statements/monetary-policy-statements/2026/september',
   },
   cbrta: { name: 'Cross-Border Road Transport Agency: permits', url: 'https://www.cbrta.co.za/permits' },
-  botswana: { name: 'Government of Botswana: single transit permit', url: 'https://www.gov.bw/transport-permits/single-transit-permit' },
+  botswana: { name: 'Botswana Trade Portal: road transport permits', url: 'https://botswanatradeportal.org.bw/index.php?id=187&r=site%2Fdisplay' },
   namibia: { name: 'Road Fund Administration (Namibia): fees and tariffs', url: 'https://rfanam.com.na/fees-tariffs/' },
   trac: { name: 'TRAC N4: toll plazas and toll fees', url: 'https://tracn4.co.za/toll-plazas-toll-fees/' },
   eswatini: { name: 'Eswatini Tourism Authority: how to get there (road toll)', url: 'https://www.thekingdomofeswatini.com/how-to-get-there/' },

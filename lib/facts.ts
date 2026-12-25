@@ -6,6 +6,9 @@
  * A null value means the owner has not confirmed it yet. scripts/check-copy.mjs
  * fails if a page renders copy that depends on a null value.
  */
+import { DIESEL } from './data/diesel';
+import { WAGES } from './data/wages';
+
 export const FACTS = {
   price: {
     monthly: 4499,
@@ -24,7 +27,9 @@ export const FACTS = {
     basis: 'delivered load invoice value, incl. VAT',
     onVatInclusiveTotal: true,
   },
-  tollPlazas: 31,
+  // Counted 25 Dec 2026. Said as "more than 70" so it stays true when plazas are added.
+  tollPlazas: 'more than 70',
+  tollPlazasShort: '70+',
   tollTariffEffective: '2026-03-01',
   tollGazette: ['GG 54087', 'GG 54088'],
   reports: 9,
@@ -39,12 +44,22 @@ export const FACTS = {
     'Expense report',
     'VAT report',
   ],
+  // FIASA, wholesale list price, 50 ppm, effective 2 Dec 2026 (read 25 Dec 2026):
+  // https://fuelsindustry.org.za/consumer-information/fuel-prices-current-past/
+  diesel: { inland: Math.round(DIESEL.current.inland.ppm50 * 100) / 100, coast: Math.round(DIESEL.current.coast.ppm50 * 100) / 100, effective: '2 December 2026', effectiveShort: '2 Dec' },
+  // NBCRFLI night-out minimums from 1 Mar 2026 (clauses 36A and 36B).
+  nightAllowance: { sa: `R\u00a0${WAGES.nightAllowance.sa.toFixed(2).replace('.', ',')}`, crossBorder: `R\u00a0${WAGES.nightAllowance.crossBorder.toFixed(2).replace('.', ',')}`, effective: '1 March 2026' },
+  // Quotes needed before a percentage shows, checked 25 Dec 2026.
+  winChance: { won: 200, lost: 200 },
+  // Checked 25 Dec 2026. Zambia is priced on the route via Zimbabwe.
+  crossBorder: 'Botswana, Namibia, Zimbabwe, Mozambique, Lesotho, Eswatini and Zambia (by way of Zimbabwe)',
+  // Set to true to switch the whole site to "live".
+  accountingLive: false as boolean,
   roles: ['Admin', 'Manager', 'Operator', 'Dispatcher', 'Viewer', 'Driver'],
   comingSoon: ['Fast Pay', 'Insurance'],
   integrations: {
     cartrack: 'live',
     ctrlfleet: 'live',
-    xero: null as null | 'live' /* TODO(owner) Q4 */,
     api: 'live',
     csv: 'live',
   },
@@ -89,3 +104,7 @@ export const PRICE_AND_FEE = `${PRICE_LINE}, plus ${FEE_LINE}. ${NO_VAT}`;
 export const PRICE_SHORT = `${PRICE_LINE}, plus 0,25% per delivered load.`;
 /** Owner decision: Terms 6 stands (30 days' written notice). Use this wording wherever cancellation comes up. */
 export const CANCELLATION = "Month to month. Cancel with 30\u00a0days' written notice.";
+/** Alternative wording for cancelling in the app. Not used on any page. */
+export const CANCELLATION_ONLINE = 'Month to month. Cancel online in Settings.';
+export const CANCEL_ONLINE_HOW =
+  "In the web app, go to Settings, then Billing, and press Cancel plan. You aren't charged again, you keep full access until the end of the period you've paid for, and you can undo it before then.";

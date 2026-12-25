@@ -163,11 +163,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               </span>
               <span>{g.readingMinutes} min read</span>
             </p>
-            {cover ? (
+            {g.tool ? <div className={s.tool}>{g.tool}</div> : (cover ? (
               <figure className={s.cover}>
                 <img {...coverImg} alt={cover.alt} fetchPriority="high" decoding="async" />
               </figure>
-            ) : null}
+            ) : null)}
 
             <div className={s.body}>{out}</div>
 

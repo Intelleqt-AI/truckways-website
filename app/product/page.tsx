@@ -222,7 +222,7 @@ export default function ProductPage() {
                       .
                     </>,
                   ],
-                  ['Hosting', `${FACTS.hosting}. Your data stays in South Africa.`],
+                  ['Hosting', `${FACTS.hosting}. Some features, such as Copilot and email, send what they need to providers outside South Africa: see the Privacy policy.`],
                 ]}
               />
             </div>
