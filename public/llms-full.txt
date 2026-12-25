@@ -32,7 +32,7 @@
 
 - Reading a typed load description to fill the quote form (language model).
 - Copilot, which answers from your own data and drafts records you confirm (language model).
-- Win chance, from a trained model. A percentage needs 200 won and 200 lost quotes to learn from. Before that it says Likely, Even chance or Less likely on lanes with enough to compare with. Pooled results from other companies are used only if a company switches sharing on.
+- Win chance, from a trained model. A percentage needs 200 won and 200 lost quotes to learn from. Before that it says Likely, Even chance or Less likely on lanes with enough to compare with.
 - Not a model: tolls, diesel, VAT, the below-cost warning, reminders and the payment score.
 
 ## FAQ

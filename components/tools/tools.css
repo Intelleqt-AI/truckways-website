@@ -63,7 +63,7 @@
   .tool--split > .tool__inputs { grid-column: 1; grid-row: 2; }
   .tool--split > .tool__result { display: block; grid-column: 2; grid-row: 2; padding: 24px; border-radius: var(--radius-control); background: var(--bg-deep); }
   .tool--split .tool__stick { display: block; position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow: auto; }
-  .tool--split .tool__answer { margin-bottom: 0; }
+  .tool--split .tool__answer { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
   .tool--split > .tool__after { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .tool--split .calc__out > .calc__total { padding-bottom: 0; }
   .tool--pair { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
@@ -71,3 +71,11 @@
   .tool--pair > .tool__answer { border-bottom: 0; margin: 0; padding: 0; }
   .tool--pair > .tool__hint { grid-column: 1 / -1; margin-top: 16px; }
 }
+/* Half a card is too narrow for two inputs side by side until 1280. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .tool--split .calc__inputs { grid-template-columns: minmax(0, 1fr); }
+}
+/* Wide enough for the longest route name in either column. */
+@media (min-width: 1280px) { .tool--split { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
+@media (max-width: 389px) { .tool select.input { padding-right: 33px; } }
+@media (max-width: 374px) { .tool select.input { font-size: 15px; padding-right: 32px; } }

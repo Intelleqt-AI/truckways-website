@@ -18,8 +18,8 @@ export const CPK_RULES = {
   km: { name: 'your kilometres a month', grouped: 'km' },
   burn: { name: 'your fuel use' },
   fixed: { name: 'your fixed costs', grouped: 'R' },
-  tyres: { name: 'your tyre cost' },
-  maint: { name: 'your maintenance cost' },
+  tyres: { name: 'your tyre cost', zero: true },
+  maint: { name: 'your maintenance cost', zero: true },
   loaded: { name: 'the share of kilometres loaded', max: 100 },
 } satisfies Record<string, Rule>;
 

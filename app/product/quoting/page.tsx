@@ -143,7 +143,7 @@ export default function QuotingPage() {
                 ['Win chance', `A percentage needs ${FACTS.winChance.won} won and ${FACTS.winChance.lost} lost quotes to learn from. Until then, on lanes with enough history, it says Likely, Even chance or Less likely.`],
               ]}
             />
-            <p>
+            <p style={{ marginTop: 20 }}>
               Try the sums free: <a className="ulink" href="/tools/load-profit-calculator">load profit</a>,{' '}
               <a className="ulink" href="/tools/truck-toll-calculator">tolls</a> and{' '}
               <a className="ulink" href="/tools/fuel-surcharge-calculator">fuel surcharge</a>.
