@@ -164,7 +164,7 @@ const post: Post = {
       <h3>How long is the contract?</h3>
       <p>
         Tracking contracts in particular can run for years, sometimes tied to the hardware. Read the term, the notice period and what
-        happens to the units when you leave. TruckWys is month to month, and you cancel online in Settings.
+        happens to the units when you leave. TruckWys is month to month, with 30 days&apos; written notice.
       </p>
 
       <h3>Does it understand South Africa?</h3>

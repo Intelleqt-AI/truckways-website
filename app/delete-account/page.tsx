@@ -96,7 +96,8 @@ export default function DeleteAccountPage() {
       <h2>A note for team members</h2>
       <p>
         Deactivating your own account removes your access; it does not close your company&apos;s TruckWys
-        account. To stop paying for the company account, an administrator can cancel in the web app under Settings, Billing.
+        account. If you need the whole company account closed, ask your administrator to give 30 days&apos;
+        written notice under clause 6 of our <a href="/terms">Terms and conditions</a>.
       </p>
     </section>
 

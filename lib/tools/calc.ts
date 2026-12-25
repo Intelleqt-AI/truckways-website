@@ -84,7 +84,9 @@ export function costPerKm(i: CpkInput) {
   const fixed = i.kmPerMonth > 0 ? i.fixedPerMonth / i.kmPerMonth : 0;
   const total = cents(cents(diesel) + i.tyresPerKm + i.maintenancePerKm + cents(fixed));
   const perLoadedKm = i.loadedSharePct > 0 ? cents(total / (i.loadedSharePct / 100)) : 0;
-  return { diesel: cents(diesel), fixed: cents(fixed), tyres: i.tyresPerKm, maintenance: i.maintenancePerKm, total, perLoadedKm, perMonth: cents(total * i.kmPerMonth) };
+  return { diesel: cents(diesel), fixed: cents(fixed), tyres: i.tyresPerKm, maintenance: i.maintenancePerKm, total, perLoadedKm,
+    // From the unrounded diesel figure, so a month matches the budget worked line by line.
+    perMonth: cents((diesel + i.tyresPerKm + i.maintenancePerKm) * i.kmPerMonth + (i.kmPerMonth > 0 ? i.fixedPerMonth : 0)) };
 }
 
 export type SurchargeInput = { basePrice: number; newPrice: number; fuelSharePct: number; rate: number; thresholdPct: number };

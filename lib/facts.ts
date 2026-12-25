@@ -27,8 +27,7 @@ export const FACTS = {
     basis: 'delivered load invoice value, incl. VAT',
     onVatInclusiveTotal: true,
   },
-  // truckwys-backend core/services/toll_plaza_data.py, 25 Dec 2026: 73 SA points (36 mainline,
-  // 37 ramp), plus 6 in Mozambique. Said as "more than 70" so it stays true when plazas are added.
+  // Counted 25 Dec 2026. Said as "more than 70" so it stays true when plazas are added.
   tollPlazas: 'more than 70',
   tollPlazasShort: '70+',
   tollTariffEffective: '2026-03-01',
@@ -48,13 +47,13 @@ export const FACTS = {
   // FIASA, wholesale list price, 50 ppm, effective 2 Dec 2026 (read 25 Dec 2026):
   // https://fuelsindustry.org.za/consumer-information/fuel-prices-current-past/
   diesel: { inland: Math.round(DIESEL.current.inland.ppm50 * 100) / 100, coast: Math.round(DIESEL.current.coast.ppm50 * 100) / 100, effective: '2 December 2026', effectiveShort: '2 Dec' },
-  // NBCRFLI night-out minimums from 1 Mar 2026 (clauses 36A and 36B); backend migration 0158.
+  // NBCRFLI night-out minimums from 1 Mar 2026 (clauses 36A and 36B).
   nightAllowance: { sa: `R\u00a0${WAGES.nightAllowance.sa.toFixed(2).replace('.', ',')}`, crossBorder: `R\u00a0${WAGES.nightAllowance.crossBorder.toFixed(2).replace('.', ',')}`, effective: '1 March 2026' },
-  // Backend WIN_MODEL_MIN_ACCEPTED / _REJECTED, 25 Dec 2026.
+  // Quotes needed before a percentage shows, checked 25 Dec 2026.
   winChance: { won: 200, lost: 200 },
-  // Backend core/services/border_schedule.py, 25 Dec 2026. Zambia is priced on the route via Zimbabwe.
+  // Checked 25 Dec 2026. Zambia is priced on the route via Zimbabwe.
   crossBorder: 'Botswana, Namibia, Zimbabwe, Mozambique, Lesotho, Eswatini and Zambia (by way of Zimbabwe)',
-  // Built, not yet tried against a real Xero or QuickBooks account. Set to true to switch the whole site.
+  // Set to true to switch the whole site to "live".
   accountingLive: false as boolean,
   roles: ['Admin', 'Manager', 'Operator', 'Dispatcher', 'Viewer', 'Driver'],
   comingSoon: ['Fast Pay', 'Insurance'],
@@ -103,10 +102,9 @@ export const NO_VAT = 'No VAT on our fees.';
 export const PRICE_AND_FEE = `${PRICE_LINE}, plus ${FEE_LINE}. ${NO_VAT}`;
 /** Short form for tight spots (CTA bands, the phone menu). */
 export const PRICE_SHORT = `${PRICE_LINE}, plus 0,25% per delivered load.`;
-/**
- * What the app does (Settings, Billing, "Cancel plan"; backend CancelSubscriptionView, 25 Dec 2026):
- * no further charge, access runs to the end of the period already paid for.
- */
-export const CANCELLATION = 'Month to month. Cancel online in Settings.';
-export const CANCEL_HOW =
+/** Owner decision: Terms 6 stands (30 days' written notice). Use this wording wherever cancellation comes up. */
+export const CANCELLATION = "Month to month. Cancel with 30\u00a0days' written notice.";
+/** Alternative wording for cancelling in the app. Not used on any page. */
+export const CANCELLATION_ONLINE = 'Month to month. Cancel online in Settings.';
+export const CANCEL_ONLINE_HOW =
   "In the web app, go to Settings, then Billing, and press Cancel plan. You aren't charged again, you keep full access until the end of the period you've paid for, and you can undo it before then.";

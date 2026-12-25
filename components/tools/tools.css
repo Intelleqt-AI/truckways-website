@@ -10,15 +10,17 @@
 .tool__fig { font: 600 40px/48px var(--font-sans); letter-spacing: -0.02em; color: var(--accent-primary); overflow-wrap: anywhere; }
 .tool__fig--bad { color: var(--status-danger-text, var(--status-danger)); }
 .tool__note { font: 400 15px/22px var(--font-sans); color: var(--text-secondary); }
-.tool__old { margin-bottom: 20px; padding: 12px 16px; border-radius: var(--radius-control); border: 1px solid var(--status-danger); color: var(--text-primary); }
+.tool__old { margin-bottom: 20px; padding: 16px 20px; border-radius: var(--radius-control); border: 1px solid var(--status-danger); color: var(--text-primary); }
 .tool__hint { font: 400 13px/18px var(--font-sans); color: var(--text-tertiary); }
 .tool__more { margin-top: 20px; }
+.tool__more summary::before { content: ''; width: 7px; height: 7px; margin: 0 10px 0 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+.tool__more[open] summary::before { transform: rotate(45deg); }
 .tool__more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font: 500 15px/22px var(--font-sans); color: var(--link); }
 .tool__more .calc__inputs { margin-top: 12px; }
 .tool__more fieldset { border: 0; padding: 0; margin: 8px 0 0; }
 .tool__more fieldset label { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: center; min-height: 44px; border-bottom: 1px solid var(--border-row); }
 .tool__more input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--accent-primary); }
-.tool__copy { margin-top: 24px; padding: 16px; border-radius: var(--radius-control); background: var(--bg-deep); }
+.tool__copy { margin-top: 24px; padding: 20px; border-radius: var(--radius-control); background: var(--bg-deep); }
 .tool__copy h3 { font: 600 15px/22px var(--font-sans); }
 .tool__copy p { margin: 8px 0 12px; font: 400 15px/23px var(--font-sans); color: var(--text-secondary); }
 .tool__btn { min-height: 44px; padding: 0 18px; border-radius: var(--radius-control); border: 1px solid var(--border-default); background: var(--bg-surface); color: var(--text-primary); font: 500 14px/20px var(--font-sans); cursor: pointer; }
@@ -41,3 +43,31 @@
 .toolgroup { margin-top: 40px; }
 .toolgroup > h2 { font: 600 20px/28px var(--font-sans); margin-bottom: 16px; }
 @media (max-width: 639px) { .tool-head { padding-top: 32px; } .tool-sec { padding-block: 24px 48px; } .tool__fig { font-size: 32px; line-height: 40px; } }
+
+.tool__ask { font: 600 20px/28px var(--font-sans); color: var(--text-primary); }
+.tool .calc__out > div > span:last-child { white-space: nowrap; }
+.tool__inputs { min-width: 0; }
+.tool__lines .calc__out { margin-top: 24px; }
+/* Phones and tablets: answer, inputs, breakdown, then anything to copy. */
+.tool { display: flex; flex-direction: column; }
+.tool__result, .tool__stick { display: contents; }
+.tool__warn { order: 0; }
+.tool__top { order: 1; }
+.tool__inputs { order: 2; }
+.tool__lines { order: 3; }
+.tool__after { order: 4; }
+@media (min-width: 1024px) {
+  .tool--split { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: stretch; }
+  .tool--split > .tool__warn { grid-column: 1 / -1; grid-row: 1; }
+  .tool--split > .tool__after { grid-column: 1 / -1; grid-row: 3; }
+  .tool--split > .tool__inputs { grid-column: 1; grid-row: 2; }
+  .tool--split > .tool__result { display: block; grid-column: 2; grid-row: 2; padding: 24px; border-radius: var(--radius-control); background: var(--bg-deep); }
+  .tool--split .tool__stick { display: block; position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow: auto; }
+  .tool--split .tool__answer { margin-bottom: 0; }
+  .tool--split > .tool__after { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .tool--split .calc__out > .calc__total { padding-bottom: 0; }
+  .tool--pair { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; align-items: start; }
+  .tool--pair > .tool__old { grid-column: 1 / -1; }
+  .tool--pair > .tool__answer { border-bottom: 0; margin: 0; padding: 0; }
+  .tool--pair > .tool__hint { grid-column: 1 / -1; margin-top: 16px; }
+}

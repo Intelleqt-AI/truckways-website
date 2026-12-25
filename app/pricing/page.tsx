@@ -6,7 +6,7 @@ import { ButtonLink, TextLink, TwoTone, SectionHeader } from '../../components/u
 import { Breadcrumbs, PageHero, Closing } from '../../components/Blocks';
 import Faq, { type QA } from '../../components/Faq';
 import FeeCalc from '../../components/FeeCalc';
-import { FACTS, PRICE, CANCELLATION, CANCEL_HOW, FEE_LINE, NO_VAT, VAT_ANSWER } from '../../lib/facts';
+import { FACTS, PRICE, CANCELLATION, FEE_LINE, NO_VAT, VAT_ANSWER } from '../../lib/facts';
 import { FEE_EXAMPLE } from '../../content/demo-data';
 import { rand } from '../../lib/format';
 import { OG_BASE, SITE_URL, CONTACT_EMAIL, signupUrl, demoUrl, jsonLd } from '../../lib/site';
@@ -54,15 +54,25 @@ const FAQ: QA[] = [
     a: 'No. The fee is charged once, when a delivered load is invoiced, and it is not reversed if that invoice is later cancelled, disputed or changed. Every charge is listed in Billing history.',
   },
   { id: 'vat', q: 'Do you charge VAT?', a: VAT_ANSWER },
+  // Owner decision: Terms 6 (30 days' written notice) stands.
   {
     id: 'cancel',
     q: 'Is there a contract?',
-    a: `${CANCELLATION} ${CANCEL_HOW}`,
+    a: `${CANCELLATION} To give notice, email ${CONTACT_EMAIL}.`,
+    rich: (
+      <>
+        {CANCELLATION} To give notice, email{' '}
+        <a className="ulink" href={`mailto:${CONTACT_EMAIL}`}>
+          {CONTACT_EMAIL}
+        </a>
+        .
+      </>
+    ),
   },
   {
     id: 'data',
     q: 'What happens to my data if I cancel?',
-    a: 'Cancelling does not delete it. When the period you have paid for ends, quoting and invoicing stop. You can still sign in, see your loads, invoices and customers, and export reports as CSV.',
+    a: 'Cancelling does not delete it. When your notice period ends, quoting and invoicing stop. You can still sign in, see your loads, invoices and customers, and export reports as CSV.',
   },
   {
     id: 'popia',
@@ -193,7 +203,7 @@ export default function PricingPage() {
         positionPhone="50% 60%"
         a="Your whole team."
         b="Month to month."
-        line={`Unlimited users and every module on the one plan. ${CANCELLATION}`}
+        line="Unlimited users and every module on the one plan. Cancel with 30 days' written notice."
         place="R556, North West"
       />
 

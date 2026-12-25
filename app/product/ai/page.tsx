@@ -38,7 +38,7 @@ const RULES = [
 ];
 
 const DATA_ANSWER =
-  'The language models come from OpenAI and Anthropic, outside South Africa. To answer, Copilot sends them your question and a summary of your company’s records, which can include customer contact details, driver details, quotes and invoices. A typed or spoken load is sent to be read. Under our agreements with them, your data is not used to train their models. Our own win chance model does learn from your won and lost quotes. It is pooled with other companies’ results only if you switch sharing on in Settings.';
+  'The language models come from OpenAI and Anthropic, outside South Africa. To answer, Copilot sends them your question and a summary of your company’s records, which can include customer contact details, driver details, quotes and invoices. A typed or spoken load is sent to be read. Under our agreements with them, your data is not used to train their models. Our own win chance model does learn from your won and lost quotes.';
 
 const FAQ: QA[] = [
   {
@@ -68,7 +68,7 @@ const FAQ: QA[] = [
   {
     id: 'ai-win',
     q: 'Why does win chance say it needs more outcomes?',
-    a: `A percentage needs ${FACTS.winChance.won} won and ${FACTS.winChance.lost} lost quotes to learn from. Until then you see Likely, Even chance or Less likely on lanes with enough to compare with, not a percentage. It learns from your own quotes, or from pooled results if you switch on sharing in Settings, which is off until you do.`,
+    a: `A percentage needs ${FACTS.winChance.won} won and ${FACTS.winChance.lost} lost quotes to learn from. Until then you see Likely, Even chance or Less likely on lanes with enough to compare with, not a percentage. It learns from won and lost quotes.`,
   },
 ];
 

@@ -38,9 +38,9 @@ const S = {
 
 const post: Post = {
   slug: 'true-cost-running-truck-fleet-south-africa-2026',
-  h1: { a: 'Truck fleet budget.', b: 'By the month and the year.' },
-  title: 'Truck fleet budget: monthly and yearly costs in South Africa',
-  seoTitle: 'Truck fleet budget: monthly and yearly costs',
+  h1: { a: 'Cost of running a truck.', b: 'The monthly budget.' },
+  title: 'Cost of running a truck in South Africa: monthly budget',
+  seoTitle: 'Cost of running a truck: monthly budget (SA)',
   description:
     'The full 2026 budget to own and run a heavy truck in South Africa: finance, driver, insurance, COF, diesel, tyres, overheads, and when each cost changes.',
   summary:
@@ -178,7 +178,7 @@ const post: Post = {
         <li>
           <strong>First Wednesday of every month:</strong> the regulated diesel price changes (<A s={SRC.dmprPrices}>DMPR</A>). On 2 September
           2026, 50 ppm diesel rose by 314,90 cents a litre (<A s={SRC.dmprSep}>DMPR</A>), to R&nbsp;29,56 a litre inland (
-          <A s={SRC.fiasa}>FIASA</A>). From 2 December 2026 it is R&nbsp;30,66 (<A s={SRC.fiasa}>FIASA</A>). Check the new price each month before you quote.
+          <A s={SRC.fiasa}>FIASA</A>). From 2 December 2026 it is R&nbsp;30,66 (<A s={SRC.fiasa}>FIASA</A>). Check <a href="/tools/diesel-price">the new price</a> each month before you quote.
         </li>
         <li>
           <strong>1 March:</strong> SANRAL&apos;s current toll tariffs took effect on 1 March 2026 (<A s={SRC.sanralPoster}>SANRAL</A>), and the

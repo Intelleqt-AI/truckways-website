@@ -93,12 +93,18 @@ export const PLAZAS: Plaza[] = [
   { road: 'R30', name: 'Brandfort', ramp: false, class2: 125, class3: 188, class4: 265 },
 ];
 
-/** Set routes: the mainline plazas a truck passes. The same plazas and tariffs apply in both directions. */
+/** Set routes: the mainline plazas a truck passes, both directions. km and hours only where we have a figure to offer. */
 export const CORRIDORS = [
-  { id: 'jhb-dbn', name: 'Johannesburg to Durban (N3)', road: 'N3', km: 570, plazas: ['De Hoek', 'Wilge', 'Tugela', 'Mooi', 'Mariannhill'] },
-  { id: 'jhb-cpt', name: 'Johannesburg to Cape Town (N1)', road: 'N1', km: null, plazas: ['Grasmere', 'Vaal', 'Verkeerdevlei', 'Huguenot'] },
-  { id: 'pta-musina', name: 'Pretoria to Musina (N1)', road: 'N1', km: null, plazas: ['Pumulani', 'Carousel', 'Kranskop', 'Nyl', 'Capricorn', 'Baobab'] },
-  { id: 'pta-komatipoort', name: 'Pretoria to Komatipoort (N4)', road: 'N4', km: null, plazas: ['Diamond Hill', 'Middelburg', 'Machadodorp', 'Nkomazi'] },
-  { id: 'jhb-ermelo', name: 'Johannesburg to Ermelo (N17)', road: 'N17', km: null, plazas: ['Gosforth', 'Dalpark', 'Leandra', 'Trichardt', 'Ermelo'] },
-  { id: 'dbn-rcb', name: 'Durban to Richards Bay (N2)', road: 'N2', km: null, plazas: ['Othongathi', 'Mvoti', 'Mtunzini'] },
-] as const satisfies readonly { id: string; name: string; road: string; km: number | null; plazas: readonly string[] }[];
+  { id: 'jhb-dbn', name: 'Johannesburg to Durban (N3)', road: 'N3', km: 570, hours: 8, plazas: ['De Hoek', 'Wilge', 'Tugela', 'Mooi', 'Mariannhill'] },
+  { id: 'jhb-cpt', name: 'Johannesburg to Cape Town (N1)', road: 'N1', km: null, hours: null, plazas: ['Grasmere', 'Vaal', 'Verkeerdevlei', 'Huguenot'] },
+  { id: 'pta-musina', name: 'Pretoria to Musina (N1)', road: 'N1', km: null, hours: null, plazas: ['Pumulani', 'Carousel', 'Kranskop', 'Nyl', 'Capricorn', 'Baobab'] },
+  { id: 'pta-komatipoort', name: 'Pretoria to Komatipoort (N4)', road: 'N4', km: null, hours: null, plazas: ['Diamond Hill', 'Middelburg', 'Machadodorp', 'Nkomazi'] },
+  { id: 'jhb-ermelo', name: 'Johannesburg to Ermelo (N17)', road: 'N17', km: null, hours: null, plazas: ['Gosforth', 'Dalpark', 'Leandra', 'Trichardt', 'Ermelo'] },
+  { id: 'dbn-rcb', name: 'Durban to Richards Bay (N2)', road: 'N2', km: null, hours: null, plazas: ['Othongathi', 'Mvoti', 'Mtunzini'] },
+] as const satisfies readonly { id: string; name: string; road: string; km: number | null; hours: number | null; plazas: readonly string[] }[];
+
+/** What picking a route fills in: its own figures, or nothing. Never the last route's. */
+export function routeDefaults(id: string) {
+  const c = CORRIDORS.find((x) => x.id === id);
+  return { km: c?.km ? String(c.km) : '', hours: c?.hours ? String(c.hours) : '' };
+}

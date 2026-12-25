@@ -2,7 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { tripCost, costPerKm, surcharge, tollExclVat, nightsAway, burnLoaded, cents } from '../lib/tools/calc.ts';
-import { PLAZAS, CORRIDORS } from '../lib/data/tolls.ts';
+import { PLAZAS, CORRIDORS, routeDefaults } from '../lib/data/tolls.ts';
+import { parseNumber, formatGrouped, check, readForm } from '../lib/tools/input.ts';
+import { PROFIT_RULES, CPK_RULES, SURCHARGE_RULES } from '../lib/tools/forms.ts';
 import { DIESEL } from '../lib/data/diesel.ts';
 import { WAGES } from '../lib/data/wages.ts';
 
@@ -93,4 +95,56 @@ test('data files carry dates that make sense', () => {
   assert.ok(DIESEL.effective < DIESEL.validUntil);
   assert.equal(WAGES.nightAllowance.sa, cents(67.83 + 3 * 58.6));
   assert.equal(WAGES.nightAllowance.crossBorder, cents(170.7 + 3 * 105.45));
+});
+
+test('typed rand and km: three digits after a comma or point are thousands', () => {
+  const rand = (s) => parseNumber(s, true).value;
+  for (const s of ['1250', '1,250', '1 250', '1.250', 'R 1 250', 'R1,250', '1\u00a0250']) assert.equal(rand(s), 1250, s);
+  for (const s of ['30,000.50', '30 000,50', '30.000,50', 'R 30 000,50']) assert.equal(rand(s), 30000.5, s);
+  assert.equal(rand('R 30 000'), 30000);
+  assert.equal(rand('1,250,000'), 1250000);
+  assert.equal(rand('1,25'), 1.25);
+  assert.equal(rand('0,125'), 0.125);
+  assert.equal(parseNumber('1,250', true).guessed, true);
+  assert.equal(parseNumber('1 250', true).guessed, false);
+  assert.equal(formatGrouped('30000'), '30 000');
+  assert.equal(formatGrouped('1,250.5'), '1 250,50');
+});
+
+test('typed litres, percentages and tonnes stay decimal', () => {
+  assert.equal(parseNumber('46,125').value, 46.125);
+  assert.equal(parseNumber('32.799').value, 32.799);
+});
+
+test('unreadable text is never read as zero', () => {
+  for (const s of ['abc', '12abc', '30 00', '1,2,5', 'R', '--5']) {
+    assert.equal(parseNumber(s, true).value, null, s);
+    assert.match(check(s, PROFIT_RULES.price).message, /can't read/, s);
+  }
+});
+
+test('no answer while a needed field is missing, zero or below zero', () => {
+  assert.equal(check('', PROFIT_RULES.burn).message, 'Enter your fuel use');
+  for (const rule of [PROFIT_RULES.price, PROFIT_RULES.km, PROFIT_RULES.hours, PROFIT_RULES.burn, PROFIT_RULES.op, CPK_RULES.loaded, SURCHARGE_RULES.rate, SURCHARGE_RULES.own])
+    for (const s of ['', '0', '-500']) assert.ok(check(s, rule).message, `${rule.name} ${s}`);
+  // Zero is a real answer here.
+  assert.equal(check('0', SURCHARGE_RULES.threshold).message, null);
+  assert.equal(check('0', PROFIT_RULES.tolls).message, null);
+  // Optional when empty, but not when zero or below.
+  assert.equal(check('', PROFIT_RULES.diesel).message, null);
+  assert.equal(check('', PROFIT_RULES.load).message, null);
+  assert.ok(check('0', PROFIT_RULES.diesel).message);
+  assert.ok(check('-5', PROFIT_RULES.diesel).message);
+  assert.ok(check('101', SURCHARGE_RULES.share).message);
+  assert.equal(readForm({ a: { raw: '1', rule: CPK_RULES.km }, b: { raw: '', rule: CPK_RULES.burn } }).problem, 'Enter your fuel use');
+});
+
+test('a route fills in its own distance and hours, or neither', () => {
+  assert.deepEqual(routeDefaults('jhb-dbn'), { km: '570', hours: '8' });
+  for (const id of ['jhb-cpt', 'pta-musina', 'other']) assert.deepEqual(routeDefaults(id), { km: '', hours: '' });
+});
+
+test('a month of running matches the budget worked line by line', () => {
+  const r = costPerKm({ fixedPerMonth: 81600, kmPerMonth: 12000, litresPer100: 46, dieselPrice: 30.66, tyresPerKm: 2.4, maintenancePerKm: 1.8, loadedSharePct: 80 });
+  assert.equal(r.perMonth, 301243.2);
 });

@@ -16,7 +16,8 @@ const move = (now: number, before: number) => `${now < before ? '−' : '+'}${r(
 export default function Page() {
   const c = DIESEL.current;
   const p = DIESEL.previous;
-  const perKm = 0.46 * c.inland.ppm50;
+  // Rounded to the cent first, as the price is shown, so the sums match the guides.
+  const perKm = 0.46 * (Math.round(c.inland.ppm50 * 100) / 100);
   const rows = [
     ['50 ppm inland', c.inland.ppm50, p.inland.ppm50],
     ['50 ppm coast', c.coast.ppm50, p.coast.ppm50],
@@ -29,11 +30,12 @@ export default function Page() {
       name="Diesel price"
       description={DESCRIPTION}
       app={false}
+      cta="Price a load at this month's diesel"
       a="Wholesale diesel price."
       b={`${DIESEL.month}.`}
-      lead={`Rand per litre from ${date(DIESEL.effective)}. Next change: ${date(DIESEL.nextChange)}.`}
+      lead={`Rand per litre, ${date(DIESEL.effective)} to ${date(DIESEL.validUntil)}.`}
       tool={
-        <div className="calc__box tool">
+        <div className="calc__box tool tool--pair">
           <OldFigures stale={todaySA() > DIESEL.validUntil} validUntil={DIESEL.validUntil} what="diesel prices" />
           <div className="tool__answer">
             <span className="tool__label">50 ppm inland, per litre, {DIESEL.month}</span>

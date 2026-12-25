@@ -61,7 +61,7 @@ export default function ReportsPage() {
         eyebrow="Reports and insights"
         a="P&L, margin by lane"
         b="and output VAT."
-        lead="Profit, margin per kilometre on every lane and the VAT you charged, from your own invoices, payments and approved expenses, so every report agrees with the others."
+        lead="Profit, margin per kilometre on every lane and your output VAT, from your own invoices, payments and expenses, so every report agrees with the others."
         frame={
           <Stage photo="n3-gillitts" label="The reports library: nine reports, each with the question it answers, a 12-month figure and the latest entry.">
             <ReportsIndex />
@@ -90,7 +90,7 @@ export default function ReportsPage() {
             id="detail-h"
             a={`${FACTS.reports} reports.`}
             b="One set of numbers."
-            line="Every report is built from the same invoices, payments and approved expenses, and names its basis and period."
+            line="Every report is built from the same invoices, payments and expenses, and names its basis and period."
           />
           <div className="b-rows">
             <FeatureRow

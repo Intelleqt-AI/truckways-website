@@ -171,3 +171,6 @@
 .cover { margin: 32px 0 0; }
 .cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-card); background: var(--bg-deep); }
 .cover figcaption { margin-top: 8px; font: 400 13px/18px var(--font-sans); color: var(--text-tertiary); }
+
+/* A calculator under the byline sits where the cover picture would. */
+.tool { margin-top: 32px; }

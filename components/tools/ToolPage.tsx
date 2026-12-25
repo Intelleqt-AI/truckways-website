@@ -23,7 +23,7 @@ export function ToolHead({ a, b, lead }: { a: string; b: string; lead: ReactNode
 
 /** A calculator page: short heading, the tool, then the method and the figures. */
 export default function ToolPage({
-  path, name, description, a, b, lead, tool, children, app = true,
+  path, name, description, a, b, lead, tool, children, app = true, cta = 'TruckWys does this on every load',
 }: {
   path: string;
   name: string;
@@ -34,6 +34,7 @@ export default function ToolPage({
   tool: ReactNode;
   children: ReactNode;
   app?: boolean;
+  cta?: string;
 }) {
   const crumbs = [
     { name: 'Home', path: '/' },
@@ -62,7 +63,7 @@ export default function ToolPage({
           {tool}
           {app ? <p className="tool__hint tool__aside">What you type stays on this device. Nothing is sent to us.</p> : null}
           <p className="tool__aside">
-            <TextLink href={signupUrl(`tool-${slug}`)}>TruckWys does this on every load</TextLink>
+            <TextLink href={signupUrl(`tool-${slug}`)}>{cta}</TextLink>
           </p>
         </div>
       </section>
