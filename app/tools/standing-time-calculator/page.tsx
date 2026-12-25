@@ -20,7 +20,8 @@ export default function Page() {
     >
       <h2>How it is worked out</h2>
       <p>
-        Cost per hour = fixed costs a month ÷ working days ÷ working hours a day. Only the hours after your free hours are charged, with
+        Cost per hour = fixed costs a month ÷ working days ÷ working hours a day. Only the time after your free hours is charged: the free
+        hours cover loading and offloading together, and a part hour counts as a full one. The rate has
         your margin on top. In the example: R&nbsp;81&nbsp;600 ÷ 22 days ÷ 10 hours = R&nbsp;370,91 an hour.
       </p>
 

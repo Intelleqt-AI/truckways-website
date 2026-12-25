@@ -153,25 +153,12 @@ export default function InvoicingPage() {
       <section className="sec b-faqsec" aria-label="Questions about invoicing">
         <div className="wrap">
           <Faq a="Invoicing" b="questions." items={FAQ} />
-        </div>
-      </section>
-
-      <section className="sec" aria-label="Free invoice template">
-
-        <div className="wrap">
-
-          <p>
-
+          <p style={{ marginTop: 32 }}>
             Not ready for software? Use the free <a className="ulink" href="/tools/transport-invoice-template">transport invoice template</a> or the{' '}
-
             <a className="ulink" href="/blog/proof-of-delivery-invoice-on-delivery">proof of delivery form</a>.
-
           </p>
-
         </div>
-
       </section>
-
 
       <NextCards
         next={{ href: '/product/debtors', title: 'Debtors', line: 'Once it is sent, see who owes you and chase what is late.' }}
