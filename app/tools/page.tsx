@@ -13,7 +13,7 @@ import { date, rand } from '../../lib/format';
 
 export const revalidate = 3600;
 const PATH = '/tools';
-const DESCRIPTION = 'Free calculators for South African truck owners: load profit, tolls, fuel surcharge, cost per km and this month’s diesel price. No sign-up.';
+const DESCRIPTION = 'Free calculators and templates for South African truck owners: tolls, diesel, cost per km, surcharges, quotes and invoices. No sign-up.';
 export const metadata = toolMeta(PATH, 'Free tools for South African transporters', DESCRIPTION);
 
 export default function ToolsPage() {
@@ -29,7 +29,7 @@ export default function ToolsPage() {
           ),
         )}
       />
-      <ToolHead a="Free tools" b="for transporters." lead="Work out a load, a toll bill or a surcharge. No sign-up, and nothing you type leaves your device." />
+      <ToolHead a="Free tools" b="for transporters." lead="Work out a load, a toll bill or a surcharge, or fill in a quote. No sign-up, and nothing you type leaves your device." />
       <section className="tool-sec">
         <div className="wrap">
           <OldFigures stale={todaySA() > DIESEL.validUntil} validUntil={DIESEL.validUntil} what="diesel prices" />

@@ -1,10 +1,13 @@
 // Run: pnpm test  (Node 22.18 or newer reads the .ts files directly).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tripCost, costPerKm, surcharge, tollExclVat, nightsAway, burnLoaded, cents } from '../lib/tools/calc.ts';
+import { standingTime, driverCost, tripCost, costPerKm, surcharge, tollExclVat, nightsAway, burnLoaded, cents } from '../lib/tools/calc.ts';
 import { PLAZAS, CORRIDORS, routeDefaults } from '../lib/data/tolls.ts';
 import { parseNumber, formatGrouped, check, readForm } from '../lib/tools/input.ts';
-import { PROFIT_RULES, CPK_RULES, SURCHARGE_RULES } from '../lib/tools/forms.ts';
+import { PROFIT_RULES, CPK_RULES, SURCHARGE_RULES, PAPER_RULES } from '../lib/tools/forms.ts';
+import { readCharges } from '../lib/tools/input.ts';
+import { chargePaper, podDoc, budgetSheet, totalsOf, QUOTE_TERMS } from '../lib/tools/paper.ts';
+import { pdf, docx, xlsx } from '../lib/tools/files.ts';
 import { DIESEL } from '../lib/data/diesel.ts';
 import { WAGES } from '../lib/data/wages.ts';
 
@@ -147,4 +150,85 @@ test('a route fills in its own distance and hours, or neither', () => {
 test('a month of running matches the budget worked line by line', () => {
   const r = costPerKm({ fixedPerMonth: 81600, kmPerMonth: 12000, litresPer100: 46, dieselPrice: 30.66, tyresPerKm: 2.4, maintenancePerKm: 1.8, loadedSharePct: 80 });
   assert.equal(r.perMonth, 301243.2);
+});
+
+test('standing time: fixed costs over working hours, after the free hours', () => {
+  const r = standingTime({ fixedPerMonth: 81600, daysPerMonth: 22, hoursPerDay: 10, hoursWaited: 6, freeHours: 2, marginPct: 10 });
+  assert.deepEqual([r.perHour, r.perDay, r.ratePerHour, r.charge], [370.91, 3709.09, 412.12, 1648.48]);
+  assert.equal(standingTime({ fixedPerMonth: 81600, daysPerMonth: 22, hoursPerDay: 10, hoursWaited: 1, freeHours: 2, marginPct: 10 }).charge, 0);
+});
+
+test('driver cost: the circular wage, 52 weeks over 12 months, plus nights', () => {
+  assert.equal(WAGES.weekly.find((w) => w.id === 'heavy').rand, 3383.37);
+  const r = driverCost({ weekly: 3383.37, nightsSa: 8, nightsOutside: 0, allowanceSa: 243.63, allowanceOutside: 487.05, otherPerMonth: 0, tripsPerMonth: 8 });
+  assert.deepEqual([r.wage, r.sa, r.month, r.perTrip], [14661.27, 1949.04, 16610.31, 2076.29]);
+});
+
+const sample = (vat) =>
+  chargePaper({
+    title: 'Tax invoice', meta: [['Invoice number', 'INV-1']], parties: [{ heading: 'From', lines: ['A & <B> Hauliers'] }, { heading: 'Bill to', lines: ['Customer’s (Pty) Ltd'] }],
+    lines: [{ desc: 'Transport', qty: 1, price: 28000 }, { desc: 'Waiting', qty: 4, price: 412.12 }, { desc: 'Fuel surcharge', qty: 1, price: null }],
+    vat, totalLabel: 'Amount due', notes: [{ heading: 'Pay to', text: 'Bank\nAccount' }],
+  });
+
+test('invoice sums, and empty lines drop off', () => {
+  assert.deepEqual(totalsOf([{ desc: '', qty: 1, price: 28000 }, { desc: '', qty: 4, price: 412.12 }], 'standard'), { sub: 29648.48, tax: 4447.27, total: 34095.75 });
+  assert.equal(sample('standard').doc.table.rows.length, 2);
+  assert.equal(sample('none').doc.totals.length, 1);
+  assert.equal(sample('zero').doc.totals[1][1], 'R\u00a00,00');
+});
+
+// The files are stored, not compressed, so their text can be read directly.
+const text = (b) => Buffer.from(b).toString('latin1');
+
+test('downloads are well formed and carry no author details', () => {
+  const p = sample('standard');
+  const out = { pdf: pdf(p.doc), docx: docx(p.doc), xlsx: xlsx(p.sheet.rows, p.sheet.widths) };
+  assert.ok(text(out.pdf).startsWith('%PDF-1.4') && text(out.pdf).trimEnd().endsWith('%%EOF'));
+  for (const [k, b] of Object.entries(out)) assert.doesNotMatch(text(b), /docProps|creator|lastModifiedBy|\/Author|\/Producer|CreationDate|<Company/i, k);
+  assert.equal(text(out.docx).slice(0, 2), 'PK');
+  assert.match(text(out.docx), /A &amp; &lt;B&gt; Hauliers/);
+  assert.match(text(out.xlsx), /<f>IF\(COUNT\(D\d+:D\d+\)=0,&quot;&quot;,SUM\(D\d+:D\d+\)\)<\/f>/);
+  assert.ok(pdf(podDoc({ number: '', reference: '', date: '', truck: '', driver: '', from: '', to: '' })).length > 1000);
+});
+
+test('budget sheet totals match the worked budget', () => {
+  const s = budgetSheet({ finance: 38000, wage: 24000, insurance: 9500, admin: 8000, licences: 1500, tracking: 600, km: 12000, litres: 46, diesel: 30.66, tyres: 2.4, maintenance: 1.8 });
+  const total = s.rows.find((r) => r[0]?.v === 'Total before tolls');
+  assert.equal(total[1].v, 301243);
+  assert.equal(total[2].v, 3614916);
+});
+
+test('a line break in a note stays a line break in the PDF', () => {
+  assert.doesNotMatch(text(pdf(sample('standard').doc)), /Bank\?Account/);
+});
+
+const charges = (o) => readCharges({ transport: '', fuel: '', otherName: '', other: '', ...o }, PAPER_RULES.money, PAPER_RULES.qty, PAPER_RULES.days);
+
+test('an amount that cannot be read, is negative or is half filled is named, never dropped', () => {
+  assert.deepEqual(charges({ transport: '12 a' }).fix, ['the transport charge']);
+  assert.deepEqual(charges({ transport: '-5', tolls: 'x' }).fix, ['the transport charge', 'the tolls']);
+  assert.deepEqual(charges({ rate: '412,12' }).fix, ['the waiting hours']);
+  assert.deepEqual(charges({ hours: '4' }).fix, ['the waiting rate']);
+  assert.deepEqual(charges({ hours: 'four', rate: '400' }).fix, ['the waiting hours']);
+  assert.deepEqual(charges({ otherName: 'Escort' }).fix, ['the amount for "Escort"']);
+  assert.deepEqual(charges({ days: 'abc' }).fix, ['the days the quote is valid']);
+  assert.deepEqual(charges({}).fix, []);
+  assert.equal(charges({ hours: '4,5', rate: '400' }).hours, 5);
+});
+
+test('one standing time rule: part hours round up, and the quote terms say the same', () => {
+  const r = standingTime({ fixedPerMonth: 81600, daysPerMonth: 22, hoursPerDay: 10, hoursWaited: 6.5, freeHours: 2, marginPct: 10 });
+  assert.equal(r.chargeable, 5);
+  assert.match(QUOTE_TERMS, /loading and offloading together.*part of an hour/);
+  assert.doesNotMatch(QUOTE_TERMS, /attorney|sample/i);
+});
+
+test('South African names print in the PDF', () => {
+  const p = sample('standard');
+  p.doc.parties[0].lines = ['Tšhwane Ntšhêba é ô ë Ž', 'Ḓivhuwo Muṅwe'];
+  const out = text(pdf(p.doc));
+  assert.ok(out.includes('T\x9ahwane Nt\x9ah\xeaba \xe9 \xf4 \xeb \x8e'));
+  assert.match(out, /ActualText <feff1e12/);
+  assert.doesNotMatch(out, /\(\?|\?hwane/);
 });

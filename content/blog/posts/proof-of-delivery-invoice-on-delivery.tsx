@@ -1,4 +1,6 @@
 import { SRC } from '../sources';
+import { PodTool } from '../../../components/tools/PaperTool';
+import '../../../components/tools/tools.css';
 import { A, type Post, type Source } from '../types';
 
 /** Sources only this post cites. Checked 1 Oct 2026. */
@@ -12,17 +14,17 @@ const S = {
 
 const post: Post = {
   slug: 'proof-of-delivery-invoice-on-delivery',
-  h1: { a: 'Proof of delivery, invoice the same day.', b: 'Because waiting costs you.' },
-  title: 'Proof of delivery and invoicing on delivery: a guide for South African transporters',
-  seoTitle: 'Proof of delivery: invoice the day you deliver',
+  h1: { a: 'Proof of delivery.', b: 'Free template and rules.' },
+  title: 'Proof of delivery template and rules for South African transporters',
+  seoTitle: 'Proof of delivery template for transporters',
   description:
-    'What a proof of delivery should show, what SARS requires on a tax invoice, paper vs electronic POD, short deliveries, and a same-day invoicing routine.',
+    'Free proof of delivery form to print, as PDF or Word, plus what a POD should show, what SARS requires on the invoice and how to handle shorts.',
   summary:
     'What a good POD shows, what a valid tax invoice must contain, how to handle shorts and disputes, and a routine that gets the invoice raised on the day the load delivers.',
   category: 'Getting paid',
-  keyword: 'proof of delivery invoice on delivery',
+  keyword: 'proof of delivery template South Africa',
   published: '2026-10-01',
-  reviewed: '2026-10-01',
+  reviewed: '2026-12-25',
   readingMinutes: 7,
   related: { href: '/product/invoicing', label: 'How TruckWys raises the invoice on delivery' },
   sources: [SRC.vat404, S.sarsInvoices, S.ectAct],
@@ -44,6 +46,7 @@ const post: Post = {
       a: 'No. Once a tax invoice is issued, you may not issue a second one for the same supply. If you agree to reduce your charge, issue a credit note that refers to the original invoice.',
     },
   ],
+  tool: <PodTool />,
   body: (
     <>
       <p>
@@ -274,6 +277,9 @@ const post: Post = {
       </p>
 
       <h2>A same-day invoicing routine</h2>
+      <p>
+        Start with the form at the top of this page, then raise the invoice with the <a href="/tools/transport-invoice-template">invoice template</a>.
+      </p>
       <ol>
         <li>
           <strong>Before the load:</strong> the driver has the customer&apos;s order or waybill number, and knows what the customer

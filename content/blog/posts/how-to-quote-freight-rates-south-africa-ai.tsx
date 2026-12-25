@@ -49,7 +49,8 @@ const post: Post = {
 
       <p>
         Free tools for the sums: <a href="/tools/load-profit-calculator">load profit</a>,{' '}
-        <a href="/tools/truck-toll-calculator">tolls by plaza</a> and <a href="/tools/fuel-surcharge-calculator">fuel surcharge</a>.
+        <a href="/tools/truck-toll-calculator">tolls by plaza</a> and <a href="/tools/fuel-surcharge-calculator">fuel surcharge</a>. To send the price, use the{' '}
+        <a href="/tools/transport-quote-template">quote template</a>.
       </p>
 
       <h2>Step 1: diesel for the loaded leg</h2>

@@ -82,3 +82,33 @@ export function readForm<K extends string>(fields: Record<K, { raw: string; rule
   }
   return { values, problem };
 }
+
+export type ChargeRaw = { transport: string; fuel: string; otherName: string; other: string; tolls?: string; hours?: string; rate?: string; days?: string };
+
+/**
+ * The amounts on a quote or invoice. `fix` names everything that would otherwise drop off the document:
+ * while it holds anything there is no total and no filled-in download. Nothing is assumed for waiting time.
+ */
+export function readCharges(raw: ChargeRaw, money: Rule, qty: Rule, days: Rule) {
+  const fix: string[] = [];
+  const read = (text: string | undefined, rule: Rule, name: string) => {
+    const r = check(text ?? '', rule);
+    if (r.message) fix.push(name);
+    return r.value;
+  };
+  const transport = read(raw.transport, money, 'the transport charge');
+  const tolls = read(raw.tolls, money, 'the tolls');
+  const typedHours = read(raw.hours, qty, 'the waiting hours');
+  const rate = read(raw.rate, money, 'the waiting rate');
+  if (raw.hours?.trim() && !raw.rate?.trim()) fix.push('the waiting rate');
+  if (raw.rate?.trim() && !raw.hours?.trim()) fix.push('the waiting hours');
+  const fuel = read(raw.fuel, money, 'the fuel surcharge');
+  const otherLabel = raw.otherName.trim() ? `the amount for "${raw.otherName.trim()}"` : 'the other charge';
+  const other = read(raw.other, money, otherLabel);
+  if (raw.otherName.trim() && !raw.other.trim()) fix.push(otherLabel);
+  const valid = read(raw.days, days, 'the days the quote is valid');
+  if (valid !== null && !Number.isInteger(valid)) fix.push('the days the quote is valid');
+  // A part hour counts as a full one, the same rule as the standing time calculator.
+  const hours = typedHours === null ? null : Math.ceil(typedHours - 1e-9);
+  return { transport, tolls, hours, rate, fuel, other, fix };
+}

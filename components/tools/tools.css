@@ -79,3 +79,70 @@
 @media (min-width: 1280px) { .tool--split { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
 @media (max-width: 389px) { .tool select.input { padding-right: 33px; } }
 @media (max-width: 374px) { .tool select.input { font-size: 15px; padding-right: 32px; } }
+
+/* A missing figure: the desktop answer panel shrinks to the question instead of standing empty. */
+@media (min-width: 1024px) { .tool--split > .tool__result:has(.tool__ask) { align-self: start; } }
+
+/* Templates */
+.tool__downloads { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.tool__downloads > span { grid-column: 1 / -1; grid-row: 1; font: 500 13px/18px var(--font-sans); color: var(--text-secondary); }
+.tool__downloads > button { grid-row: 2; }
+.tool__btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.paperform { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
+.paperform__fields { min-width: 0; }
+.fgroup { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fgroup + .fgroup { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-subtle); }
+.fgroup legend { float: left; width: 100%; margin-bottom: 12px; font: 600 16px/22px var(--font-sans); color: var(--text-primary); }
+.fgroup legend + * { clear: left; }
+.paperform__page { min-width: 0; }
+.paperform__page .paper { margin-top: 8px; }
+.paperform__bar { position: sticky; bottom: 0; z-index: 2; margin: 0 -24px -24px; padding: 12px 24px; border-top: 1px solid var(--border-subtle); border-radius: 0 0 var(--radius-card) var(--radius-card); background: var(--bg-surface); display: flex; flex-direction: column; gap: 4px; }
+.paperform__status .tool__label { font-weight: 600; color: var(--text-primary); }
+@media (max-width: 639px) { .paperform__bar { margin: 0 -20px -20px; padding: 10px 20px; } }
+@media (min-width: 1024px) {
+  .paperform { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .paperform__page { position: sticky; top: 88px; }
+  .paperform__bar { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: end; gap: 12px 32px; }
+  .paperform__status { flex: 1 1 240px; align-self: center; }
+  .paperform__bar .tool__downloads { margin-top: 0; width: 300px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .paperform .calc__inputs { grid-template-columns: minmax(0, 1fr); } }
+/* A field in use always clears the download bar. */
+.paperform__fields :is(input, select, textarea) { scroll-margin: 120px 0 230px; }
+@media (min-width: 1024px) { .paperform__fields :is(input, select, textarea) { scroll-margin-bottom: 150px; } }
+/* Printing a template page prints the document alone. */
+@media print {
+  body:has(.paper) *:not(:has(.paper)):not(.paper):not(.paper *) { display: none !important; }
+  body:has(.paper) *:has(.paper) { display: block !important; margin: 0 !important; padding: 0 !important; border: 0 !important; min-height: 0 !important; }
+  html, body { min-height: 0 !important; height: auto !important; background: none !important; }
+  .paperform__page { position: static !important; }
+  body .paper { border: 0; padding: 0; margin: 0; overflow: visible; }
+}
+.tool__wide { grid-column: 1 / -1; }
+.tool textarea.input { min-height: 72px; }
+.paper { margin-top: 16px; padding: 20px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); font: 400 13px/19px var(--font-sans); color: var(--text-primary); overflow-x: auto; }
+.paper__title { font: 600 20px/28px var(--font-sans); color: var(--accent-primary); margin-bottom: 8px; }
+.paper dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; }
+.paper dt, .paper__note p { color: var(--text-secondary); }
+.paper dd { margin: 0; overflow-wrap: anywhere; }
+.paper__parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.paper__parties span { display: block; overflow-wrap: anywhere; }
+.paper table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+.paper th { background: var(--bg-deep); font-weight: 600; text-align: left; padding: 6px; }
+.paper td { border-bottom: 1px solid var(--border-subtle); padding: 6px; height: 31px; vertical-align: top; }
+.paper .r { text-align: right; }
+.paper td.r { white-space: nowrap; }
+.paper__total { display: flex; justify-content: flex-end; gap: 16px; margin: 4px 0 0; }
+.paper__total:last-of-type { font-weight: 600; }
+.paper__note { margin-top: 12px; }
+.paper__note p { white-space: pre-line; margin: 2px 0 0; overflow-wrap: anywhere; }
+.paper__sign { margin: 20px 0 0; border-bottom: 1px solid var(--border-subtle); }
+.tool__answer:has(+ .tool__more) { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.tool__answer + .tool__more { margin-top: 8px; }
+
+/* 320px phones: give the longest route name the room it needs. */
+@media (max-width: 359px) {
+  .calc__box.tool { padding: 12px; }
+  .tool select.input { font-size: 14px; padding-left: 8px; padding-right: 26px; }
+  .paperform__bar { margin: 0 -12px -12px; padding: 10px 12px; }
+}

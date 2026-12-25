@@ -13,17 +13,13 @@ export const FACTS = {
   price: {
     monthly: 4499,
     currency: 'ZAR',
-    // VAT-2 decided by the owner: TruckWys is not registered for VAT, so no VAT is
-    // charged on the subscription or the fee. R 4 499 is the full amount, which is
-    // what billing charges (paystack.py MONTHLY_FEE, subscription_billing.py,
-    // delivery_fee_billing.py). The Offer JSON-LD carries no VAT flag (see schema.ts).
+    // TruckWys is not registered for VAT, so R 4 499 is the full amount. The Offer JSON-LD
+    // carries no VAT flag (see schema.ts).
     vatBasis: 'not-registered' as const,
   },
   fee: {
     pct: 0.25,
-    // Q2 answered by the owner: the fee is charged on the delivered load's
-    // invoice total incl. VAT (truckwys-backend delivery_fee_billing.py uses
-    // invoice.total_amount, which includes VAT).
+    // Charged on the delivered load's invoice total, which includes VAT.
     basis: 'delivered load invoice value, incl. VAT',
     onVatInclusiveTotal: true,
   },

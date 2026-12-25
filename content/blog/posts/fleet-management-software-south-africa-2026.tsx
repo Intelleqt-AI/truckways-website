@@ -161,6 +161,40 @@ const post: Post = {
         delivered load&apos;s invoice total (including the VAT on your customer&apos;s invoice), with no VAT on our fees (<a href="/pricing">pricing</a>).
       </p>
 
+      <table className="wide">
+        <caption>Published prices, read 25 December 2026. Confirm with the supplier: prices and terms change.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Product</th>
+            <th scope="col">What it is</th>
+            <th scope="col">Published price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://cartrack.co.za/blog/gps-tracking-software-price-features-and-benefits">Cartrack</a></td>
+            <td>Basic vehicle tracking, from its guide</td>
+            <td>
+              R&nbsp;149 to R&nbsp;260 per vehicle a month, plus R&nbsp;1&nbsp;699 to R&nbsp;3&nbsp;299 upfront per installation; rental
+              packages R&nbsp;199 to R&nbsp;335 a month, usually 36 months. The page does not say whether VAT is included.
+            </td>
+          </tr>
+          <tr>
+            <td><a href="https://www.netstar.co.za/small-fleet-tracking">Netstar</a></td>
+            <td>Vehicle recovery plans and a fleet tracker</td>
+            <td>
+              Recovery plans R&nbsp;99 to R&nbsp;199 a month on 36-month rental; fleet tracker R&nbsp;199 on a 48-month contract, a
+              limited-time offer. The page does not say whether VAT is included.
+            </td>
+          </tr>
+          <tr>
+            <td><a href="/pricing">TruckWys</a></td>
+            <td>Load-to-cash, not tracking</td>
+            <td>R&nbsp;4&nbsp;499 a month for unlimited users, plus 0,25% of each delivered load&apos;s invoice total. No VAT on our fees.</td>
+          </tr>
+        </tbody>
+      </table>
+
       <h3>How long is the contract?</h3>
       <p>
         Tracking contracts in particular can run for years, sometimes tied to the hardware. Read the term, the notice period and what
