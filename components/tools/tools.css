@@ -79,3 +79,30 @@
 @media (min-width: 1280px) { .tool--split { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } }
 @media (max-width: 389px) { .tool select.input { padding-right: 33px; } }
 @media (max-width: 374px) { .tool select.input { font-size: 15px; padding-right: 32px; } }
+
+/* A missing figure: the desktop answer panel shrinks to the question instead of standing empty. */
+@media (min-width: 1024px) { .tool--split > .tool__result:has(.tool__ask) { align-self: start; } }
+
+/* Templates */
+.tool__downloads { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.tool__wide { grid-column: 1 / -1; }
+.tool textarea.input { min-height: 72px; }
+.paper { margin-top: 16px; padding: 20px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--bg-surface); font: 400 13px/19px var(--font-sans); color: var(--text-primary); overflow-x: auto; }
+.paper__title { font: 600 20px/28px var(--font-sans); color: var(--accent-primary); margin-bottom: 8px; }
+.paper dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; }
+.paper dt, .paper__note p { color: var(--text-secondary); }
+.paper dd { margin: 0; overflow-wrap: anywhere; }
+.paper__parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+.paper__parties span { display: block; overflow-wrap: anywhere; }
+.paper table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+.paper th { background: var(--bg-deep); font-weight: 600; text-align: left; padding: 6px; }
+.paper td { border-bottom: 1px solid var(--border-subtle); padding: 6px; height: 31px; vertical-align: top; }
+.paper .r { text-align: right; }
+.paper td.r { white-space: nowrap; }
+.paper__total { display: flex; justify-content: flex-end; gap: 16px; margin: 4px 0 0; }
+.paper__total:last-of-type { font-weight: 600; }
+.paper__note { margin-top: 12px; }
+.paper__note p { white-space: pre-line; margin: 2px 0 0; overflow-wrap: anywhere; }
+.paper__sign { margin: 20px 0 0; border-bottom: 1px solid var(--border-subtle); }
+.tool__answer:has(+ .tool__more) { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.tool__answer + .tool__more { margin-top: 8px; }

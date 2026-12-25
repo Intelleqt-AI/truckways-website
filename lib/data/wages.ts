@@ -13,4 +13,13 @@ export const WAGES = {
   effective: '2026-03-01',
   validUntil: '2027-02-28',
   nightAllowance: { sa: 243.63, crossBorder: 487.05 },
+  /** General freight and furniture removal: minimum wage per week, same circular. */
+  weekly: [
+    { id: 'light', label: 'Light vehicle driver', grade: 2, rand: 2495.03 },
+    { id: 'medium', label: 'Medium vehicle driver', grade: 3, rand: 3016.09 },
+    { id: 'heavy', label: 'Heavy or extra-heavy driver', grade: 4, rand: 3383.37 },
+    { id: 'ultra', label: 'Ultra-heavy driver', grade: 5, rand: 4031.63 },
+    { id: 'tanker', label: 'Petroleum tanker driver', grade: 6, rand: 4112.66 },
+    { id: 'abnormal', label: 'Abnormal load driver', grade: 6, rand: 4909.2 },
+  ],
 } as const;

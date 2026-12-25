@@ -99,3 +99,25 @@ export function surcharge(i: SurchargeInput) {
   const amount = Math.sign(pct) * cents((i.rate * Math.abs(pct)) / 100);
   return { movePct, applies, pct, amount, newRate: cents(i.rate + amount) };
 }
+
+export type StandingInput = { fixedPerMonth: number; daysPerMonth: number; hoursPerDay: number; hoursWaited: number; freeHours: number; marginPct: number };
+
+/** What a waiting truck costs: the month's fixed costs spread over its working hours. */
+export function standingTime(i: StandingInput) {
+  const perDay = cents(i.fixedPerMonth / i.daysPerMonth);
+  const perHour = cents(i.fixedPerMonth / i.daysPerMonth / i.hoursPerDay);
+  const ratePerHour = cents(perHour / (1 - i.marginPct / 100));
+  const chargeable = Math.max(i.hoursWaited - i.freeHours, 0);
+  return { perDay, perHour, ratePerHour, chargeable, cost: cents(chargeable * perHour), charge: cents(chargeable * ratePerHour) };
+}
+
+export type DriverInput = { weekly: number; nightsSa: number; nightsOutside: number; allowanceSa: number; allowanceOutside: number; otherPerMonth: number; tripsPerMonth: number };
+
+export function driverCost(i: DriverInput) {
+  // 52 weeks over 12 months.
+  const wage = cents((i.weekly * 52) / 12);
+  const sa = cents(i.nightsSa * i.allowanceSa);
+  const outside = cents(i.nightsOutside * i.allowanceOutside);
+  const month = cents(wage + sa + outside + i.otherPerMonth);
+  return { wage, sa, outside, month, perTrip: i.tripsPerMonth > 0 ? cents(month / i.tripsPerMonth) : null };
+}
