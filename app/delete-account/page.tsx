@@ -21,10 +21,8 @@ export const metadata: Metadata = {
 // to delete an account and what is erased vs retained. Section 11 of the
 // privacy policy covers the same ground, so keep the two in step.
 //
-// What the code does today (truckwys-backend core/views.py DeleteAccountView):
-// is_active=False, status INACTIVE, email and username prefixed "deleted-<tag>",
-// all sessions deleted. Nothing else is removed. Do not describe erasure here
-// until the backend actually erases data.
+// Deleting an account deactivates it; other records are kept. Do not describe erasure here
+// unless the product erases data.
 export default function DeleteAccountPage() {
   return (
     <LegalPage title="Delete your account" updated="1 October 2026">
