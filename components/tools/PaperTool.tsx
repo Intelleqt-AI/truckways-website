@@ -56,13 +56,13 @@ function PaperForm({ fields, paper, blank, name, total, fix, missing }: { fields
       <div className="paperform__page">
         {missing ? <p className="tool__hint">{missing}</p> : null}
         <Preview paper={paper} />
+        {fix.length ? <Downloads name={`blank-${name}`} make={blank} label="Blank template" /> : null}
       </div>
       <div className="paperform__bar">
         <div className="paperform__status" aria-live="polite">
           {fix.length ? <span className="field__err">Still to fix: {fix.join(', ')}.</span> : <span className="tool__label">{total}</span>}
         </div>
         <Downloads name={name} make={() => paper} held={fix.length > 0} />
-        {fix.length ? <Downloads name={`blank-${name}`} make={blank} label="Blank template" /> : null}
       </div>
     </div>
   );

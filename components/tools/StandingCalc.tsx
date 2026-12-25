@@ -62,7 +62,7 @@ export default function StandingCalc() {
               title="Sample clause (have an attorney check it)"
               text={`The rate includes ${show(v.free!)} free hours for loading and offloading together. After that, standing time is charged at ${money(r.ratePerHour)} for each hour or part of an hour, excluding VAT, counted from the arrival time written on the proof of delivery or gate record.`}
             />
-            <CopyBox title="Invoice line" text={`Standing time: ${show(Math.round(r.chargeable * 100) / 100)} hours at ${money(r.ratePerHour)} = ${money(r.charge)} excl. VAT (waited ${show(v.waited!)} hours, ${show(v.free!)} free for loading and offloading together, part hours rounded up).`} />
+            <CopyBox title="Invoice line" text={`Standing time: ${show(Math.round(r.chargeable * 100) / 100)} ${r.chargeable === 1 ? 'hour' : 'hours'} at ${money(r.ratePerHour)} = ${money(r.charge)} excl. VAT (waited ${show(v.waited!)} hours, ${show(v.free!)} free for loading and offloading together, part hours rounded up).`} />
           </>
         ) : null
       }

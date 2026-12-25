@@ -87,9 +87,11 @@ export function docx(doc: Doc): Uint8Array {
   const table = (widths: number[], rows: { cells: string[]; fill?: string }[], border: string) => {
     const sum = widths.reduce((a, b) => a + b, 0);
     const cols = widths.map((w) => Math.floor((w / sum) * TOTAL));
-    const side = (s: string) => `<w:${s} w:val="nil"/>`;
-    return `<w:tbl><w:tblPr><w:tblW w:w="${TOTAL}" w:type="dxa"/><w:tblBorders>${side('top')}${side('left')}<w:bottom w:val="${border ? 'single' : 'nil'}" w:sz="4" w:color="${border || 'auto'}"/>${side('right')}<w:insideH w:val="${border ? 'single' : 'nil'}" w:sz="4" w:color="${border || 'auto'}"/>${side('insideV')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${cols.map((w) => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows
-      .map((r) => `<w:tr>${r.cells.map((c, i) => `<w:tc><w:tcPr><w:tcW w:w="${cols[i]}" w:type="dxa"/>${r.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${r.fill}"/>` : ''}</w:tcPr>${c}</w:tc>`).join('')}</w:tr>`)
+    const NONE = 'w:val="none" w:sz="0" w:space="0" w:color="auto"';
+    const side = (s: string) => `<w:${s} ${NONE}/>`;
+    const line = (s: string) => (border ? `<w:${s} w:val="single" w:sz="4" w:space="0" w:color="${border}"/>` : side(s));
+    return `<w:tbl><w:tblPr><w:tblW w:w="${TOTAL}" w:type="dxa"/><w:tblBorders>${side('top')}${side('left')}${line('bottom')}${side('right')}${line('insideH')}${side('insideV')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${cols.map((w) => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows
+      .map((r) => `<w:tr>${r.cells.map((c, i) => `<w:tc><w:tcPr><w:tcW w:w="${cols[i]}" w:type="dxa"/>${r.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${r.fill}"/>` : ''}<w:tcMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tcMar></w:tcPr>${c}</w:tc>`).join('')}</w:tr>`)
       .join('')}</w:tbl>`;
   };
   const right = (i: number) => doc.table.right.includes(i);
