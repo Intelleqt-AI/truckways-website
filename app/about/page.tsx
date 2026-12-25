@@ -140,7 +140,7 @@ export default function AboutPage() {
                   ['Sessions', 'See where you are signed in, and log out any session.'],
                   ['Roles', `${ROLE_COUNT}: ${FACTS.roles.join(', ')}. Each person has one.`],
                   ['Integrations', 'Passwords and keys for connected systems are encrypted at rest. All traffic is over TLS.'],
-                  ['Hosting', `${FACTS.hosting}. Your data stays in South Africa.`],
+                  ['Hosting', `${FACTS.hosting}. Some features, such as Copilot and email, send what they need to providers outside South Africa: see the Privacy policy.`],
                   [
                     'Your data',
                     <>

@@ -9,6 +9,7 @@
 import type { ReactNode } from 'react';
 import { ChevronRight, ChevronDown, Download, Printer, Search, Info, Check, Mic, MessageCircle, Plus, KeyRound, Webhook, Calendar, Satellite } from 'lucide-react';
 import { COMPANY, INVOICE, KPIS, QUOTE, AGEING, TODAY, OVERDUE } from '../../content/demo-data';
+import { FACTS } from '../../lib/facts';
 import { rand, date, num } from '../../lib/format';
 import {
   BOARD, BOARD_COUNT, DEBTORS, DEBTOR_STATS, DEBTORS_TOTAL, DEBTOR_CUSTOMERS, DEBTOR_INVOICES, STATEMENT, STATEMENT_BALANCE, PNL_MONTHS, PNL_TOTAL, VAT_ROWS, VAT_TOTAL,
@@ -123,7 +124,7 @@ export function QuoteForm({ compact }: { compact?: boolean } = {}) {
   const fields: [string, string, boolean, boolean][] = [
     ['Client', QUOTE.customer, true, true],
     ['Weight (t)', String(QUOTE.weightT), true, false],
-    ['Valid until', '07/10/2026', false, false],
+    ['Valid until', '05/01/2027', false, false],
     ['Collection', 'City Deep, Johannesburg, Gauteng', true, true],
     ['Delivery', 'Prospecton, Durban, KwaZulu-Natal', true, true],
     ['Pickup date', 'DD/MM/YYYY', false, false],
@@ -988,7 +989,7 @@ export function FuelLine() {
     ['Distance', `${q.from} to ${q.to}, one way`, `${num(q.km)} km`],
     ['Consumption', `${q.vehicle} at ${q.weightT} t`, `${num(q.burn, 1)} L/100 km`],
     ['Litres', 'Distance times consumption', `${num(q.litres, 2)} L`],
-    ['Diesel', '50ppm inland, FIASA, effective 2 Sep 2026', rand(q.dieselPerL, { cents: true })],
+    ['Diesel', `50ppm inland, FIASA, effective ${FACTS.diesel.effective}`, rand(q.dieselPerL, { cents: true })],
   ];
   return (
     <div className="frag tw-card cq">

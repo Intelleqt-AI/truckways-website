@@ -6,8 +6,8 @@
  * dashes in reader-facing text; banned words and wrong or overstated facts;
  * any statement that VAT is added to, or computed on, the TruckWys price
  * (owner decision: TruckWys is not VAT registered, so R 4 499 and the 0,25%
- * are the full amounts); cancellation wording other than 30 days' written
- * notice (owner decision: Terms 6 stands); JSON-LD that is invalid, carries
+ * are the full amounts); the old 30-days-notice cancellation wording (the
+ * app cancels from Settings); JSON-LD that is invalid, carries
  * the wrong price, states a VAT flag on the Offer, or lists
  * Fast Pay or Insurance as a feature or offer; sample-data captions; the
  * company address or Information Officer outside the legal pages (owner R4).
@@ -54,11 +54,12 @@ const BANNED = [
   [/\bodometer\b/i, 'odometer: cartrack_sync stores location, speed, ignition, not odometer'],
   [/invoice goes out/i, 'the invoice is raised, ready to send (nothing is emailed automatically)'],
   [/Driver costs?\s+0\s+0\s+0/i, 'zero P&L row'],
-  [/every SANRAL (mainline )?(toll )?plaza/i, 'overclaim: say "the 31 SANRAL mainline plazas"'],
+  [/every SANRAL (mainline )?(toll )?plaza/i, 'overclaim: say "more than 70 toll plazas and ramps"'],
+  [/\b31 (SANRAL|mainline|toll)/i, 'old toll count'],
+  [/30 days'? (written )?notice/i, 'the app cancels from Settings; only the Terms speak of 30 days notice'],
   [/\blive diesel\b/i, 'live diesel (it is this month\'s FIASA diesel)'],
   [/Terms for notice/i, 'say the notice period on the page: "Cancel with 30 days\' written notice."'],
   [/pricing excludes VAT|excl(usive of|\.?) VAT where applicable/i, 'VAT note on the TruckWys price (TruckWys is not VAT registered)'],
-  [/cancel (at )?any ?time|no notice (period|needed|required)|without notice/i, 'cancellation needs 30 days\' written notice (Terms 6)'],
   [/Cartrack login|with your login/i, 'Cartrack takes API credentials, not the normal login'],
   // Owner R4: no sample-data captions anywhere.
   [/Sample data from a fictional|Figures are illustrative/i, 'sample-data caption (owner R4: removed site-wide)'],
@@ -148,12 +149,6 @@ for (const page of PAGES) {
         if (n.aggregateRating) fail(page, 'aggregateRating present');
       }
     }
-  }
-  // Cancellation: wherever a page talks about the contract or cancelling the
-  // subscription, it must give the 30-day notice wording (owner decision, Terms 6).
-  if (!LEGAL.includes(page) && /long-term contract|month to month|Is there a contract|cancel (your|the) subscription/i.test(text) && !/30 days' written notice/i.test(text)) {
-    failedPages.add(page);
-    fail(page, "mentions the contract or cancelling but not \"Cancel with 30 days' written notice.\"");
   }
   console.log(`ok   ${page} (${blocks.length} JSON-LD block${blocks.length === 1 ? '' : 's'})`);
 }

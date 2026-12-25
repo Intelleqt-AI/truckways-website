@@ -6,6 +6,7 @@ import { FeatureHero, Stage, Split, NextCards } from '../../components/pages/blo
 import { IntegrationsSettings } from '../../components/pages/frags';
 import { pageMeta } from '../../components/pages/meta';
 import { jsonLd, signupUrl } from '../../lib/site';
+import { FACTS } from '../../lib/facts';
 import { graph, breadcrumbSchema } from '../../lib/schema';
 
 const PATH = '/integrations';
@@ -57,12 +58,12 @@ const CARDS: Card[] = [
     line: 'Bring your customers and vehicles across from Excel. Paste the rows, or upload an Excel, CSV or PDF file, check the columns, then import.',
     points: ['Customers and vehicles', 'Trip data imports separately', 'Nothing is saved until you confirm'],
   },
-  // Owner (R7): Xero and QuickBooks are the next integrations. Switch to Available only once each is live.
+  // One switch: FACTS.accountingLive.
   {
     name: 'Xero and QuickBooks',
-    status: 'Coming soon',
-    line: 'Invoices and payments sent to your accounting system, for your accountant. Until then, every report exports to CSV.',
-    points: ['Xero and QuickBooks connections are coming soon', 'Every report exports to CSV today'],
+    status: FACTS.accountingLive ? 'Available' : 'Coming soon',
+    line: `Invoices and payments sent to your accounting system, for your accountant.${FACTS.accountingLive ? '' : ' Until then, every report exports to CSV.'}`,
+    points: [FACTS.accountingLive ? 'Connect from Settings' : 'Xero and QuickBooks connections are coming soon', 'Every report exports to CSV'],
   },
 ];
 

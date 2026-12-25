@@ -150,7 +150,7 @@ export const INVOICE_TILES = {
 /* ------------------------------------------------------------ reports index (S9) */
 export const REPORTS_INDEX = [
   { name: 'Profit and loss', q: 'Did you make a profit, month by month?', fig: 2_391_759, note: 'Net profit, cash basis' },
-  { name: 'Sales by month', q: 'How much you invoiced each month, and what is paid.', fig: 19_849_049, note: 'Invoiced incl. VAT' },
+  { name: 'Sales by month', q: 'How much you invoiced each month, and what is paid.', fig: 17_260_043, note: 'Invoiced excl. VAT' },
   { name: 'Cash movement', q: 'What money came in and went out?', fig: 4_955_029, note: 'Net movement' },
   { name: 'Debtors age analysis', q: 'Who owes you, and how late is it?', fig: KPIS.owed, note: 'Owed to you now' },
   { name: 'Customer statement', q: 'What one customer owes, invoice by invoice.', count: DEBTOR_CUSTOMERS, note: 'Customers owe you' },

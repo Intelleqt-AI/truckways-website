@@ -15,6 +15,7 @@
  * Quotes QT-YYYYMMDD-NNNN, loads LOAD-YYYYMMDD-NNNN and expenses
  * EXP-YYYYMMDD-NNNN are in the app's production format.
  */
+import { FACTS } from '../lib/facts';
 import { addDays, daysBetween } from '../lib/format';
 
 export const TODAY = '2026-09-30';
@@ -64,17 +65,17 @@ export const N3_TOTAL_EX = Math.round(N3_PLAZAS.reduce((s, p) => s + p.exVat, 0)
  * suggestion as the markup.
  */
 const km = 570;
-const dieselPerL = 30.05; // 50ppm inland, FIASA, effective 2 Sep 2026 (the demo DB's fuel row)
-const fuel = 6388; // as the builder shows it: 37,3 L/100 km x 570 km x R 30,05, to the rand
-const litres = Math.round((fuel / dieselPerL) * 100) / 100; // 212,58
-const burn = Math.round((litres / km) * 1000) / 10; // 37,3 L/100 km
+const dieselPerL = FACTS.diesel.inland; // the current official inland price, not the demo database's September row
+const burn = 37.3; // L/100 km, superlink at 28 t
+const litres = Math.round(burn * km) / 100; // 212,61
+const fuel = Math.round(litres * dieselPerL); // to the rand: R 6 519
 const tolls = Math.round(N3_TOTAL_EX); // R 1 108
 const allowance = 480;
 const ratePerKm = 24;
 const base = km * ratePerKm; // 13 680
-const costs = fuel + tolls + allowance + base; // 21 656
+const costs = fuel + tolls + allowance + base; // 21 787
 const quotePrice = 25_800; // "Suggested: R 25 800,00 (from your quotes)"
-const markup = quotePrice - costs; // 4 144
+const markup = quotePrice - costs; // 4 013
 const marginPct = Math.round((markup / quotePrice) * 100); // 16
 const r2 = (n: number) => Math.round(n * 100) / 100;
 const vat = r2(quotePrice * 0.15);
@@ -95,7 +96,7 @@ export const QUOTE = {
   km,
   burn,
   dieselPerL,
-  dieselNote: 'FIASA 50ppm inland, effective 2 Sep',
+  dieselNote: `FIASA 50ppm inland, effective ${FACTS.diesel.effectiveShort}`,
   litres,
   fuel,
   tolls,
@@ -111,7 +112,7 @@ export const QUOTE = {
   totalIncl,
   costFloor: costs,
   perKm: r2(quotePrice / km),
-  validUntil: '2026-10-07',
+  validUntil: '2027-01-05', // the day before the next diesel adjustment
   status: 'Draft',
 };
 
@@ -296,5 +297,4 @@ export const COPILOT = {
   question: 'Who owes me the most right now?',
   answerLead: `${CUSTOMERS.kaapse} owes you the most: R 296 963 across 5 open invoices.`,
   answerDetail: `The oldest is ${OVERDUE[1].number} (R 57 805), ${OVERDUE[1].daysLate} days past its due date.`,
-  source: 'From your invoices, 30 Sep 2026',
 };

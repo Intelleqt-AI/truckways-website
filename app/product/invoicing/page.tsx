@@ -9,6 +9,7 @@ import { INVOICE } from '../../../content/demo-data';
 import { rand, date } from '../../../lib/format';
 import { pageMeta } from '../../../components/pages/meta';
 import { jsonLd } from '../../../lib/site';
+import { FACTS } from '../../../lib/facts';
 import { graph, breadcrumbSchema, faqSchema } from '../../../lib/schema';
 
 const PATH = '/product/invoicing';
@@ -41,7 +42,9 @@ const FAQ: QA[] = [
   {
     id: 'invoicing-accountant',
     q: 'Can my accountant get the invoices?',
-    a: 'Yes. Xero and QuickBooks connections are coming soon; until then every report exports to CSV.',
+    a: FACTS.accountingLive
+      ? 'Yes. Send invoices to Xero or QuickBooks, or export any report to CSV.'
+      : 'Yes. Xero and QuickBooks connections are coming soon; until then every report exports to CSV.',
   },
 ];
 
