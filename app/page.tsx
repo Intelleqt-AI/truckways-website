@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { Calculator, Receipt, Users, FileBarChart, MessageSquareText, Plug, ArrowRight, Check } from 'lucide-react';
-import { ButtonLink, TextLink, SectionHeader, TwoTone } from '../components/ui';
+import { Calculator, Receipt, Users, FileBarChart, MessageSquareText, Plug, ArrowRight } from 'lucide-react';
+import { TextLink, SectionHeader } from '../components/ui';
 import { Closing } from '../components/Blocks';
 import StepSwitcher from '../components/StepSwitcher';
 import Backdrop from '../components/Backdrop';
@@ -17,11 +17,9 @@ import {
 } from '../components/fragments/Money';
 import { TOOL_LINKS } from '../lib/tools/list';
 import '../components/tools/tools.css';
-import { FACTS, PRICE, FEE_LINE, NO_VAT, CANCELLATION } from '../lib/facts';
-import { signupUrl, jsonLd, SITE_URL, DEMO_LINE, OG_BASE } from '../lib/site';
-import { graph, softwareSchema, offerSchema, faqSchema } from '../lib/schema';
-import { FEE_EXAMPLE } from '../content/demo-data';
-import { rand } from '../lib/format';
+import { FACTS } from '../lib/facts';
+import { jsonLd, SITE_URL, DEMO_LINE, OG_BASE } from '../lib/site';
+import { graph, softwareSchema, faqSchema } from '../lib/schema';
 
 const TITLE = 'TruckWys: trucking software for South African fleets';
 const DESCRIPTION =
@@ -46,7 +44,7 @@ const FACTS_ROW = [
   { fig: FACTS.tollPlazasShort, label: 'South African toll plazas and ramps, priced by vehicle class at 2026 tariffs' },
   { fig: String(FACTS.reports), label: 'Reports, all reconciled to your invoices, payments and expenses' },
   { fig: String(FACTS.roles.length), label: 'User roles, with unlimited users on one plan' },
-  { fig: '0,25%', label: 'Only on loads that deliver. Nothing on quotes you lose.' },
+  { fig: '7', label: 'Southern African countries, with border, permit and foreign toll fees in the quote' },
 ];
 
 const STEPS = [
@@ -85,7 +83,7 @@ const CARDS = [
   { icon: Plug, name: 'Integrations', line: 'Cartrack, CtrlFleet, API and CSV', href: '/integrations', fact: 'Nothing to install' },
 ];
 
-/* Five questions on Home (owner R6); cost and the 0,25% are answered by the pricing band above and on /pricing. */
+/* Five questions on Home (owner R6); cost is answered on /pricing. */
 const FAQ: QA[] = [
   { id: 'tms', q: 'Is TruckWys a TMS?', a: 'No. It does not dispatch, route or schedule. It works next to your TMS, your spreadsheets and your tracking, and handles the money on each load.' },
   { id: 'try', q: 'Can I try it first?', a: `Yes. Open the demo: a working company with its quotes, invoices and reports. ${DEMO_LINE}` },
@@ -113,7 +111,7 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLd(graph(softwareSchema, offerSchema, faqSchema(FAQ)))}
+        dangerouslySetInnerHTML={jsonLd(graph({ ...softwareSchema, offers: undefined }, faqSchema(FAQ)))}
       />
 
       {/* 1. Hero: approved photo hero (lab variant C, 1 Oct 2026) with three product cross-sections. */}
@@ -270,50 +268,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 9. Pricing (G). The price is the figure and one worked example (the onboarding steps live on /pricing only). */}
-      <section className="sec sec--grey" aria-labelledby="price-h">
-        <div className="wrap psplit">
-          <div className="psplit__lead reveal">
-            <TwoTone id="price-h" a="One plan. One price." b="Everything in it." />
-            <p className="body psplit__intro">One subscription for your whole team, month to month. The only other charge is on loads that deliver.</p>
-          </div>
-          <div className="psplit__offer reveal">
-            <p className="psplit__fig">
-              <span className="figure-big">{PRICE}</span>
-              <span>per month</span>
-            </p>
-            <p className="psplit__fee">plus {FEE_LINE}. {NO_VAT}</p>
-            <p className="small psplit__eg">
-              A load invoiced at {rand(FEE_EXAMPLE.invoice, { cents: true })} adds {rand(FEE_EXAMPLE.fee, { cents: true })}.
-            </p>
-            <ul className="psplit__list list-reset">
-              {['Unlimited loads, quotes, invoices and users', 'Reports, Copilot, integrations and API', 'Nothing on quotes you lose', CANCELLATION].map((t) => (
-                <li key={t}>
-                  <Check strokeWidth={1.75} aria-hidden="true" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div className="btn-row psplit__cta">
-              <ButtonLink href={signupUrl('home-pricing')} cta="get_started" loc="pricing_section">
-                Get started
-              </ButtonLink>
-              <TextLink href="/pricing" cta="see_pricing" loc="pricing_section">
-                See full pricing
-              </TextLink>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 10. FAQ (W). Ref: flott-1440-full-3 "Before you get started." */}
-      <section className="sec" aria-label="Questions">
+      {/* 9. FAQ (G). No price anywhere on Home: it lives on /pricing. */}
+      <section className="sec sec--grey" aria-label="Questions">
         <div className="wrap">
           <Faq a="Before you" b="get started." line="The questions fleet owners ask first." items={FAQ} />
         </div>
       </section>
 
-      {/* 11. Closing (W). Owner R4: no panel, no screenshot; the demo is a link only. */}
+      {/* 10. Closing (W). Owner R4: no panel, no screenshot; the demo is a link only. */}
       <Closing page="home" />
     </>
   );
